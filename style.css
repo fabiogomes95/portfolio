@@ -520,7 +520,7 @@ body {
     font-size: 1rem;
 }
 
-/* ---- Cartões em destaque (os 2 primeiros) ----
+/* ---- Cartões em destaque (hoje os 3 primeiros) ----
    Ficam no topo ocupando a largura inteira, os outros 4 seguem na grade normal.
    Pra promover/rebaixar um projeto: só adicionar ou tirar a classe
    "cartao-destaque" no <li> do HTML. Nada mais precisa mudar. */
@@ -659,6 +659,44 @@ body {
 .botao-demo::after {
     content: "↗";
     margin-left: 0.4rem;
+}
+
+
+/* Prints do projeto. Grade que vira uma coluna só no celular — no desktop
+   as duas imagens ficam lado a lado, no telefone empilham. Sem media query:
+   o auto-fit com minmax já resolve sozinho. */
+.prints-projeto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.prints-projeto img {
+    display: block;      /* tira o vão fantasma que o inline deixa embaixo */
+    width: 100%;
+    height: auto;        /* com o width/height no HTML, mantém a proporção */
+
+    border: 1px solid #233328;
+    border-radius: 6px;
+}
+
+/* Credenciais da conta de demonstração. Discreto de propósito: é apoio do
+   botão "Ver ao vivo", não concorre com ele. */
+.nota-demo {
+    margin-top: 0.9rem;
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+.nota-demo code {
+    padding: 0.15rem 0.4rem;
+
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    background-color: #0f1712;
+    border: 1px solid #233328;
+    border-radius: 3px;
 }
 
 

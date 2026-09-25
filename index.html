@@ -252,6 +252,42 @@
                 </li>
 
                 <li class="cartao-projeto cartao-destaque">
+                    <span class="selo-destaque">Ao vivo</span>
+                    <h3 class="titulo-projeto">CoTrip — Quadro de viagens compartilhado</h3>
+                    <p class="descricao-projeto">
+                        Aplicação full-stack para planejar viagens em grupo. Cada viagem percorre um
+                        fluxo de status (Ideia → Planejando → Reservado → Feita), com época, orçamento
+                        por pessoa e anotações. Contas próprias, quadros compartilhados por convite e
+                        isolamento multi-tenant validado no servidor a cada requisição.
+                    </p>
+                    <!-- Prints em .webp, 1440px de largura: ~50 KB cada, contra ~350 KB
+                         do PNG original. O width/height declarado reserva o espaço antes
+                         da imagem chegar, então a página não "pula" durante o load. -->
+                    <div class="prints-projeto">
+                        <img src="imagens/cotrip-quadro.webp" width="1440" height="1000" loading="lazy"
+                             alt="Quadro do CoTrip: linha do tempo por ano com cartões de viagem, status e orçamento estimado.">
+                        <img src="imagens/cotrip-compartilhar.webp" width="1440" height="1000" loading="lazy"
+                             alt="Janela de compartilhamento do quadro, listando os membros e o campo para convidar alguém por email.">
+                    </div>
+                    <ul class="tags-projeto">
+                        <li>Next.js 15</li>
+                        <li>TypeScript</li>
+                        <li>React 19</li>
+                        <li>Prisma</li>
+                        <li>PostgreSQL</li>
+                        <li>Auth.js</li>
+                        <li>Zod</li>
+                    </ul>
+                    <div class="acoes-projeto">
+                        <a href="https://cotrip-chi.vercel.app" target="_blank" rel="noopener noreferrer" class="botao-demo">Ver ao vivo</a>
+                        <a href="https://github.com/fabiogomes95/cotrip" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
+                    </div>
+                    <!-- Conta de demonstração semeada no banco de produção. Se um dia
+                         eu limpar esse banco, apagar esta linha junto. -->
+                    <p class="nota-demo">Entra sem cadastro: <code>demo@cotrip.app</code> · senha <code>demo1234</code></p>
+                </li>
+
+                <li class="cartao-projeto cartao-destaque">
                     <span class="selo-destaque">Projeto principal</span>
                     <h3 class="titulo-projeto">BarrioERP — Sistema SaaS Multi-tenant</h3>
                     <p class="descricao-projeto">
