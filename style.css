@@ -568,7 +568,7 @@ body {
     margin-top: 3.5rem;
 }
 
-/* ---- Cartões em destaque (os 4 da primeira lista) ----
+/* ---- Cartões em destaque (todos os da primeira lista) ----
    Ocupam a largura inteira, um embaixo do outro.
    Pra promover/rebaixar um projeto: só adicionar ou tirar a classe
    "cartao-destaque" no <li> do HTML. Nada mais precisa mudar. */
@@ -797,6 +797,18 @@ body {
     margin-top: 0.9rem;
     font-size: 0.9rem;
     color: #94a3b8;
+}
+
+/* Link dentro da nota (ex.: "Chapa Delivery" na nota do BarrioERP).
+   Sublinhado de propósito: num texto corrido, sem sublinhado ninguém
+   percebe que dá pra clicar. */
+.link-nota {
+    color: #10b981;
+    text-underline-offset: 3px;
+}
+
+.link-nota:hover {
+    color: #34d399;
 }
 
 .nota-demo code {

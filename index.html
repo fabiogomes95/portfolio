@@ -239,7 +239,7 @@
             <h3 class="subtitulo-projetos">Em destaque</h3>
 
             <!-- Usei <ul> e não um monte de <div> porque isso É uma lista de
-                 itens equivalentes. Leitor de tela anuncia "lista com 4 itens". -->
+                 itens equivalentes. Leitor de tela anuncia "lista com 6 itens". -->
             <ul class="grade-projetos">
 
                 <!-- ============ HMPCF ============ -->
@@ -248,17 +248,20 @@
                     <h4 class="titulo-projeto">HMPCF Automation System</h4>
                     <p class="descricao-projeto">
                         Sistema interno em produção no Hospital Municipal Pres. Café Filho, em
-                        Extremoz/RN. Centraliza a recepção, a gestão e o faturamento ambulatorial
-                        junto ao SUS em uma única aplicação, usada diariamente pela equipe do hospital.
+                        Extremoz/RN. Reúne recepção digital, painel gerencial e faturamento
+                        ambulatorial do SUS em uma única aplicação, com menu por perfil
+                        (recepção, faturamento e TI) e usada diariamente pela equipe do hospital.
                     </p>
                     <!-- Lista de impacto: é o que o recrutador lê primeiro.
                          Regra pra escrever item novo: começar com VERBO no
-                         passado (Automatizou, Eliminou...) e dizer o resultado,
-                         não a tecnologia. A tecnologia já está nas tags. -->
+                         passado e dizer o resultado, não a tecnologia (ela já
+                         está nas tags). Tudo aqui conferido no README do repo. -->
                     <ul class="destaques-projeto">
-                        <li>Automatizou a geração do arquivo BPA/SUS do faturamento ambulatorial, antes montado à mão.</li>
+                        <li>Automatizou a geração do arquivo BPA-I do faturamento ambulatorial, validado byte a byte contra o layout do DATASUS.</li>
                         <li>Eliminou o passivo de digitação manual de dezenas de milhares de registros.</li>
-                        <li>Entregou um painel gerencial em tempo real para a gestão acompanhar os atendimentos.</li>
+                        <li>Entregou um painel gerencial em tempo real, incluindo a saúde dos backups para a TI.</li>
+                        <li>Garantiu rastreabilidade e recuperação: toda escrita é auditada e o backup noturno é criptografado, com restauração testada.</li>
+                        <li>Manteve a qualidade com testes em pytest rodando a cada push no GitHub Actions.</li>
                     </ul>
 
                     <!-- PRINTS DO HMPCF: mesma estrutura do CoTrip, pronta pra usar.
@@ -271,27 +274,30 @@
                            2. Converter pra .webp com 1440px de largura e salvar em
                               imagens/hmpcf-painel.webp e imagens/hmpcf-recepcao.webp
                            3. Conferir o height real da imagem e ajustar abaixo.
-                           4. Tirar o <!- - e o - -> em volta do bloco.
+                           4. Tirar a abertura e o fechamento deste comentário.
                            5. Fazer o mesmo no en/index.html (lá o caminho é ../imagens/).
                     <div class="prints-projeto">
-                        <img src="imagens/hmpcf-painel.webp" width="1440" height="1000" loading="lazy"
+                        <img src="imagens/hmpcf-painel.webp" width="1440" height="900" loading="lazy"
                              alt="Painel gerencial do HMPCF com os atendimentos do dia em tempo real.">
-                        <img src="imagens/hmpcf-recepcao.webp" width="1440" height="1000" loading="lazy"
-                             alt="Tela da recepção digital do HMPCF com o cadastro de atendimento.">
+                        <img src="imagens/hmpcf-recepcao.webp" width="1440" height="900" loading="lazy"
+                             alt="Tela da recepção digital do HMPCF com a ficha de atendimento.">
                     </div>
                     -->
 
-                    <!-- Stack conferida no README do repositório.
-                         ATENÇÃO: os topics do GitHub deste repo (eel, sqlite)
-                         são do sistema LEGADO, descontinuado em 2025. A versão
-                         atual é FastAPI + PostgreSQL + React. Não usar os
-                         topics como fonte — atualizar eles lá. -->
+                    <!-- Stack conferida no README do repositório em 09/12/2026.
+                         O Streamlit e o Docker SAÍRAM: o sistema antigo em Streamlit
+                         foi aposentado em 12/11/2026 (tag legado-streamlit) e o
+                         servidor roda como serviço do Windows, sem Docker.
+                         Firebird = banco do BPA Magnético, nos notebooks do faturamento. -->
                     <ul class="tags-projeto">
                         <li>FastAPI</li>
-                        <li>PostgreSQL</li>
+                        <li>PostgreSQL 16</li>
+                        <li>Alembic</li>
                         <li>React</li>
-                        <li>Streamlit</li>
-                        <li>Docker</li>
+                        <li>Vite</li>
+                        <li>Firebird</li>
+                        <li>pytest</li>
+                        <li>GitHub Actions</li>
                         <li>BPA/SUS</li>
                     </ul>
                     <!-- Todo link externo leva target="_blank" + rel="noopener noreferrer".
@@ -358,17 +364,17 @@
                         <li>Optimistic locking nas comandas, evitando que duas edições simultâneas corrompam valores.</li>
                     </ul>
 
-                    <!-- PRINTS DO BARRIOERP: mesma estrutura do CoTrip, pronta pra usar.
-                         Pra ativar: salvar em imagens/barrioerp-comandas.webp e
-                         imagens/barrioerp-painel.webp (1440px, .webp), conferir o
-                         height e tirar o comentário em volta. Repetir no en/index.html.
+                    <!-- Prints tirados de ~/Documentos/BarrioERP-prints/desktop-escuro
+                         (02-mesas e 04-comanda), convertidos pra .webp. Escolhi o tema
+                         escuro porque conversa com o fundo do site. Dados fictícios.
+                         NÃO usar o 12-admin: mostra telefone e endereço que podem
+                         ser do bar real. -->
                     <div class="prints-projeto">
-                        <img src="imagens/barrioerp-comandas.webp" width="1440" height="1000" loading="lazy"
-                             alt="Tela de comandas do BarrioERP com as mesas abertas e os valores em aberto.">
-                        <img src="imagens/barrioerp-painel.webp" width="1440" height="1000" loading="lazy"
-                             alt="Painel administrativo do BarrioERP com o resumo de vendas do estabelecimento.">
+                        <img src="imagens/barrioerp-mesas.webp" width="1440" height="900" loading="lazy"
+                             alt="Mapa de mesas do BarrioERP: vinte mesas com status de livre, ocupada ou aguardando conta.">
+                        <img src="imagens/barrioerp-comanda.webp" width="1440" height="900" loading="lazy"
+                             alt="Comanda aberta no BarrioERP com os itens pedidos, o status de cada um na cozinha e o total com taxa de serviço.">
                     </div>
-                    -->
 
                     <ul class="tags-projeto">
                         <li>FastAPI</li>
@@ -379,8 +385,70 @@
                         <li>Docker</li>
                         <li>RBAC</li>
                     </ul>
+                    <!-- Repositório PRIVADO: botão do GitHub daria 404 pra quem não
+                         sou eu. No lugar, aviso discreto e ponte pro Chapa Delivery,
+                         que é público e usa a mesma arquitetura.
+                         Se um dia eu abrir o repo, voltar o botão (copiar do HMPCF). -->
+                    <p class="nota-demo">Código em repositório privado, com demonstração sob pedido. A mesma arquitetura está aberta no <a href="#chapa-delivery" class="link-nota">Chapa Delivery</a>.</p>
+                </li>
+
+                <!-- ============ Chapa Delivery ============ -->
+                <!-- O id existe pro link da nota do BarrioERP ter destino. -->
+                <li class="cartao-projeto cartao-destaque" id="chapa-delivery">
+                    <span class="selo-destaque">Protótipo</span>
+                    <h4 class="titulo-projeto">Chapa Delivery</h4>
+                    <p class="descricao-projeto">
+                        Delivery próprio para hamburgueria: o cliente monta o pedido pelo celular, paga
+                        com Pix e acompanha o status em tempo real, enquanto a loja recebe tudo num
+                        painel com alerta sonoro e comanda impressa. Derivado do BarrioERP, com a mesma
+                        arquitetura em camadas e código aberto.
+                    </p>
+                    <ul class="destaques-projeto">
+                        <li>Preço sempre recalculado no back-end: o navegador envia só ids e quantidades, garantido por teste.</li>
+                        <li>Pix confirmado consultando a API do gateway, nunca só pelo webhook, que também tem a assinatura validada.</li>
+                        <li>Painel da cozinha em tempo real via SSE e LISTEN/NOTIFY do PostgreSQL.</li>
+                        <li>Controle de concorrência para que dois atendentes não sobrescrevam o mesmo pedido.</li>
+                    </ul>
+                    <ul class="tags-projeto">
+                        <li>FastAPI</li>
+                        <li>PostgreSQL</li>
+                        <li>Alembic</li>
+                        <li>React 19</li>
+                        <li>TypeScript</li>
+                        <li>TailwindCSS</li>
+                        <li>SSE</li>
+                        <li>Mercado Pago</li>
+                        <li>pytest</li>
+                    </ul>
                     <div class="acoes-projeto">
-                        <a href="https://github.com/fabiogomes95/BarrioERP" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
+                        <a href="https://github.com/fabiogomes95/chapa-delivery" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
+                    </div>
+                </li>
+
+                <!-- ============ CadÚnico ============ -->
+                <!-- Entrou em uso na recepção do CadÚnico em 10/12/2026. -->
+                <li class="cartao-projeto cartao-destaque">
+                    <span class="selo-destaque">Em produção</span>
+                    <h4 class="titulo-projeto">Controle de Atendimentos do Cadastro Único</h4>
+                    <p class="descricao-projeto">
+                        Aplicativo desktop que substitui a planilha do Word usada na recepção do
+                        Cadastro Único de Extremoz/RN. Registra cada atendimento, mostra o histórico
+                        da pessoa no ano e gera relatórios por período e tipo, com exportação para Excel.
+                    </p>
+                    <ul class="destaques-projeto">
+                        <li>Funciona totalmente offline, com banco SQLite em arquivo único no computador da recepção.</li>
+                        <li>Gravação atômica e backup automático diário, para não perder dados numa queda de energia.</li>
+                        <li>Trava de instância única, impedindo que duas janelas sobrescrevam o mesmo banco.</li>
+                    </ul>
+                    <ul class="tags-projeto">
+                        <li>Electron</li>
+                        <li>JavaScript</li>
+                        <li>SQLite</li>
+                        <li>sql.js</li>
+                        <li>Excel/CSV</li>
+                    </ul>
+                    <div class="acoes-projeto">
+                        <a href="https://github.com/fabiogomes95/cadunico-extremoz" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
                     </div>
                 </li>
 
@@ -455,17 +523,18 @@
                 </li>
 
                 <li class="cartao-projeto cartao-compacto">
-                    <h4 class="titulo-projeto">Controle de Estoque CLI</h4>
+                    <h4 class="titulo-projeto">Driver POS80 para Arch Linux</h4>
                     <p class="descricao-projeto">
-                        Aplicação de console em Python para cadastrar itens, validar entradas e
-                        calcular o total armazenado, usando dicionários e funções modulares.
+                        Pacote AUR que adapta o driver CUPS da impressora térmica Zijiang do modelo
+                        POS58 para o POS80.
                     </p>
                     <ul class="tags-projeto">
-                        <li>Python</li>
-                        <li>CLI</li>
+                        <li>Arch Linux</li>
+                        <li>PKGBUILD</li>
+                        <li>CUPS</li>
                     </ul>
                     <div class="acoes-projeto">
-                        <a href="https://github.com/fabiogomes95/pti-controle-de-estoque" target="_blank" rel="noopener noreferrer" class="botao-projeto">GitHub</a>
+                        <a href="https://github.com/fabiogomes95/zijiang-pos80-aur-driver" target="_blank" rel="noopener noreferrer" class="botao-projeto">GitHub</a>
                     </div>
                 </li>
             </ul>

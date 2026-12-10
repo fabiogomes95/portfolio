@@ -185,32 +185,38 @@
                     <h4 class="titulo-projeto">HMPCF Automation System</h4>
                     <p class="descricao-projeto">
                         Internal system running in production at Hospital Municipal Pres. Café Filho,
-                        in Extremoz/RN, Brazil. It brings reception, management and outpatient billing
-                        with SUS (Brazil's public health system) into a single application used daily
-                        by the hospital staff.
+                        in Extremoz/RN, Brazil. It brings digital reception, a management dashboard and
+                        outpatient billing with SUS (Brazil's public health system) into a single
+                        application, with role-based menus (reception, billing and IT), used daily by
+                        the hospital staff.
                     </p>
                     <ul class="destaques-projeto">
-                        <li>Automated generation of the BPA/SUS outpatient billing file, previously assembled by hand.</li>
+                        <li>Automated generation of the BPA-I outpatient billing file, validated byte by byte against the DATASUS layout.</li>
                         <li>Eliminated a manual data-entry backlog of tens of thousands of records.</li>
-                        <li>Delivered a real-time management dashboard for tracking patient visits.</li>
+                        <li>Delivered a real-time management dashboard, including backup health for IT.</li>
+                        <li>Built in traceability and recovery: every write is audited, and nightly backups are encrypted and restore-tested.</li>
+                        <li>Kept quality in check with pytest suites running on every push via GitHub Actions.</li>
                     </ul>
 
                     <!-- PRINTS DO HMPCF: ver instruções na versão em português.
                          Aqui o caminho começa com ../imagens/.
                     <div class="prints-projeto">
-                        <img src="../imagens/hmpcf-painel.webp" width="1440" height="1000" loading="lazy"
+                        <img src="../imagens/hmpcf-painel.webp" width="1440" height="900" loading="lazy"
                              alt="HMPCF management dashboard showing the day's patient visits in real time.">
-                        <img src="../imagens/hmpcf-recepcao.webp" width="1440" height="1000" loading="lazy"
-                             alt="HMPCF digital reception screen with the patient check-in form.">
+                        <img src="../imagens/hmpcf-recepcao.webp" width="1440" height="900" loading="lazy"
+                             alt="HMPCF digital reception screen with the patient intake form.">
                     </div>
                     -->
 
                     <ul class="tags-projeto">
                         <li>FastAPI</li>
-                        <li>PostgreSQL</li>
+                        <li>PostgreSQL 16</li>
+                        <li>Alembic</li>
                         <li>React</li>
-                        <li>Streamlit</li>
-                        <li>Docker</li>
+                        <li>Vite</li>
+                        <li>Firebird</li>
+                        <li>pytest</li>
+                        <li>GitHub Actions</li>
                         <li>BPA/SUS</li>
                     </ul>
                     <div class="acoes-projeto">
@@ -267,16 +273,14 @@
                         <li>Role-based access control (RBAC), with permissions defined per role.</li>
                         <li>Optimistic locking on open tabs, so two simultaneous edits can't corrupt totals.</li>
                     </ul>
-
-                    <!-- PRINTS DO BARRIOERP: ver instruções na versão em português.
+                    <!-- Mesmos prints da versão em português (a interface do sistema
+                         é em português mesmo; o alt explica em inglês). -->
                     <div class="prints-projeto">
-                        <img src="../imagens/barrioerp-comandas.webp" width="1440" height="1000" loading="lazy"
-                             alt="BarrioERP open tabs screen listing tables and outstanding amounts.">
-                        <img src="../imagens/barrioerp-painel.webp" width="1440" height="1000" loading="lazy"
-                             alt="BarrioERP admin dashboard with the business's sales summary.">
+                        <img src="../imagens/barrioerp-mesas.webp" width="1440" height="900" loading="lazy"
+                             alt="BarrioERP table map: twenty tables marked as free, occupied or waiting for the bill.">
+                        <img src="../imagens/barrioerp-comanda.webp" width="1440" height="900" loading="lazy"
+                             alt="Open tab in BarrioERP listing ordered items, each item's kitchen status, and the total with service charge.">
                     </div>
-                    -->
-
                     <ul class="tags-projeto">
                         <li>FastAPI</li>
                         <li>SQLAlchemy 2.0</li>
@@ -286,8 +290,65 @@
                         <li>Docker</li>
                         <li>RBAC</li>
                     </ul>
+                    <p class="nota-demo">Source code is in a private repository; demo available on request. The same architecture is open in <a href="#chapa-delivery" class="link-nota">Chapa Delivery</a>.</p>
+                </li>
+
+                <!-- ============ Chapa Delivery ============ -->
+                <li class="cartao-projeto cartao-destaque" id="chapa-delivery">
+                    <span class="selo-destaque">Prototype</span>
+                    <h4 class="titulo-projeto">Chapa Delivery</h4>
+                    <p class="descricao-projeto">
+                        In-house delivery app for a burger shop: customers build their order on their
+                        phone, pay with Pix (Brazil's instant payment system) and track its status in real
+                        time, while the shop gets everything on a dashboard with sound alerts and printed
+                        tickets. Derived from BarrioERP, with the same layered architecture, open source.
+                    </p>
+                    <ul class="destaques-projeto">
+                        <li>Prices always recalculated on the back-end: the browser only sends ids and quantities, enforced by a test.</li>
+                        <li>Pix payments confirmed by querying the gateway API, never by the webhook alone, whose signature is also validated.</li>
+                        <li>Real-time kitchen board via SSE and PostgreSQL LISTEN/NOTIFY.</li>
+                        <li>Concurrency control so two staff members can't overwrite the same order.</li>
+                    </ul>
+                    <ul class="tags-projeto">
+                        <li>FastAPI</li>
+                        <li>PostgreSQL</li>
+                        <li>Alembic</li>
+                        <li>React 19</li>
+                        <li>TypeScript</li>
+                        <li>TailwindCSS</li>
+                        <li>SSE</li>
+                        <li>Mercado Pago</li>
+                        <li>pytest</li>
+                    </ul>
                     <div class="acoes-projeto">
-                        <a href="https://github.com/fabiogomes95/BarrioERP" target="_blank" rel="noopener noreferrer" class="botao-projeto">View on GitHub</a>
+                        <a href="https://github.com/fabiogomes95/chapa-delivery" target="_blank" rel="noopener noreferrer" class="botao-projeto">View on GitHub</a>
+                    </div>
+                </li>
+
+                <!-- ============ CadÚnico ============ -->
+                <li class="cartao-projeto cartao-destaque">
+                    <span class="selo-destaque">In production</span>
+                    <h4 class="titulo-projeto">Cadastro Único Service Log</h4>
+                    <p class="descricao-projeto">
+                        Desktop app that replaces the Word spreadsheet used at the front desk of
+                        Extremoz's Cadastro Único, the federal registry for social programs. It logs each
+                        visit, shows the person's history for the year and builds reports by period and
+                        type, with Excel export.
+                    </p>
+                    <ul class="destaques-projeto">
+                        <li>Runs fully offline, with a single-file SQLite database on the front-desk computer.</li>
+                        <li>Atomic writes and automatic daily backups, so a power outage can't lose data.</li>
+                        <li>Single-instance lock, preventing two windows from overwriting the same database.</li>
+                    </ul>
+                    <ul class="tags-projeto">
+                        <li>Electron</li>
+                        <li>JavaScript</li>
+                        <li>SQLite</li>
+                        <li>sql.js</li>
+                        <li>Excel/CSV</li>
+                    </ul>
+                    <div class="acoes-projeto">
+                        <a href="https://github.com/fabiogomes95/cadunico-extremoz" target="_blank" rel="noopener noreferrer" class="botao-projeto">View on GitHub</a>
                     </div>
                 </li>
 
@@ -351,17 +412,18 @@
                 </li>
 
                 <li class="cartao-projeto cartao-compacto">
-                    <h4 class="titulo-projeto">Inventory Control CLI</h4>
+                    <h4 class="titulo-projeto">POS80 Driver for Arch Linux</h4>
                     <p class="descricao-projeto">
-                        Python console application to register items, validate input and calculate
-                        the stored total, using dictionaries and modular functions.
+                        AUR package that adapts the CUPS driver for the Zijiang thermal printer from
+                        the POS58 model to the POS80.
                     </p>
                     <ul class="tags-projeto">
-                        <li>Python</li>
-                        <li>CLI</li>
+                        <li>Arch Linux</li>
+                        <li>PKGBUILD</li>
+                        <li>CUPS</li>
                     </ul>
                     <div class="acoes-projeto">
-                        <a href="https://github.com/fabiogomes95/pti-controle-de-estoque" target="_blank" rel="noopener noreferrer" class="botao-projeto">GitHub</a>
+                        <a href="https://github.com/fabiogomes95/zijiang-pos80-aur-driver" target="_blank" rel="noopener noreferrer" class="botao-projeto">GitHub</a>
                     </div>
                 </li>
             </ul>
