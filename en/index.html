@@ -85,10 +85,10 @@
 
             <div class="texto-sobre">
                 <p>
-                    My name is Fábio Gomes. I build operational automation and internal systems, with a focus on the digitalization of hospital processes — and I'm studying Systems Analysis and Development.
+                    I'm a Python developer focused on back-end and automation. I build and maintain internal systems and automations in production that remove real operational bottlenecks: processes that relied on spreadsheets, paper and manual data entry now run reliably and traceably.
                 </p>
                 <p>
-                    At Hospital Pres. Café Filho, in Extremoz/RN, Brazil, I started out writing Python scripts to automate SUS billing — SUS is Brazil's public health system — and building practical web applications. Here you'll find the projects I took from idea to production, along with personal projects still in development.
+                    At Hospital Municipal Pres. Café Filho, in Extremoz/RN, Brazil, I'm responsible for the system behind reception, the management dashboard and outpatient billing with SUS, Brazil's public health system. Alongside that, I build full-stack applications with FastAPI, React, Next.js and PostgreSQL, and I'm studying Systems Analysis and Development.
                 </p>
             </div>
         </section>
@@ -104,11 +104,14 @@
                     <p class="descricao-tempo">
                         Responsible for the internal system of Hospital Municipal Pres. Café Filho
                         and for outpatient billing with SUS, Brazil's public health system. I develop
-                        and maintain the hospital automation system in production — digital reception,
-                        real-time management dashboard and BPA/SUS billing file generation — and
-                        I use Python to automate routines that previously relied on spreadsheets and
-                        manual data entry.
+                        and maintain the HMPCF Automation System in production (FastAPI, PostgreSQL, React).
                     </p>
+                    <ul class="impactos-tempo">
+                        <li>Automated BPA/SUS outpatient billing, which was previously assembled by hand.</li>
+                        <li>Eliminated a manual data-entry backlog of tens of thousands of records.</li>
+                        <li>Delivered a real-time management dashboard for the hospital's leadership.</li>
+                        <li>Digitalized reception, replacing spreadsheet routines with a web system.</li>
+                    </ul>
                 </li>
 
                 <li class="item-tempo">
@@ -140,9 +143,9 @@
                 <div class="categoria-habilidade">
                     <h3 class="titulo-categoria">Front-end</h3>
                     <ul class="lista-habilidades">
-                        <li>Semantic HTML5 &amp; CSS3</li>
-                        <li>React &amp; TailwindCSS (basics)</li>
-                        <li>Responsive Design (Flexbox/Grid)</li>
+                        <li>TypeScript &amp; JavaScript (ES6+)</li>
+                        <li>React &amp; Next.js</li>
+                        <li>HTML5, CSS3 &amp; TailwindCSS</li>
                     </ul>
                 </div>
 
@@ -169,15 +172,39 @@
         <section id="projects" class="secao-projetos">
             <h2 class="titulo-secao">Projects</h2>
 
+            <!-- Mesma divisão em dois níveis da versão em português:
+                 "Featured" (sistemas reais) e "Other projects & studies"
+                 (exercícios e MVPs, em grade compacta). Ver comentários lá. -->
+            <h3 class="subtitulo-projetos">Featured</h3>
+
             <ul class="grade-projetos">
+
+                <!-- ============ HMPCF ============ -->
                 <li class="cartao-projeto cartao-destaque">
                     <span class="selo-destaque">In production</span>
-                    <h3 class="titulo-projeto">HMPCF Automation System</h3>
+                    <h4 class="titulo-projeto">HMPCF Automation System</h4>
                     <p class="descricao-projeto">
-                        Hospital automation system covering digital reception, a real-time management
-                        dashboard and BPA/SUS billing. Built for Hospital Municipal Pres. Café Filho —
-                        Extremoz/RN, Brazil.
+                        Internal system running in production at Hospital Municipal Pres. Café Filho,
+                        in Extremoz/RN, Brazil. It brings reception, management and outpatient billing
+                        with SUS (Brazil's public health system) into a single application used daily
+                        by the hospital staff.
                     </p>
+                    <ul class="destaques-projeto">
+                        <li>Automated generation of the BPA/SUS outpatient billing file, previously assembled by hand.</li>
+                        <li>Eliminated a manual data-entry backlog of tens of thousands of records.</li>
+                        <li>Delivered a real-time management dashboard for tracking patient visits.</li>
+                    </ul>
+
+                    <!-- PRINTS DO HMPCF: ver instruções na versão em português.
+                         Aqui o caminho começa com ../imagens/.
+                    <div class="prints-projeto">
+                        <img src="../imagens/hmpcf-painel.webp" width="1440" height="1000" loading="lazy"
+                             alt="HMPCF management dashboard showing the day's patient visits in real time.">
+                        <img src="../imagens/hmpcf-recepcao.webp" width="1440" height="1000" loading="lazy"
+                             alt="HMPCF digital reception screen with the patient check-in form.">
+                    </div>
+                    -->
+
                     <ul class="tags-projeto">
                         <li>FastAPI</li>
                         <li>PostgreSQL</li>
@@ -186,18 +213,24 @@
                         <li>Docker</li>
                         <li>BPA/SUS</li>
                     </ul>
-                    <a href="https://github.com/fabiogomes95/HMPCF-Automation-System" target="_blank" rel="noopener noreferrer" class="botao-projeto">View on GitHub</a>
+                    <div class="acoes-projeto">
+                        <a href="https://github.com/fabiogomes95/HMPCF-Automation-System" target="_blank" rel="noopener noreferrer" class="botao-projeto">View on GitHub</a>
+                    </div>
                 </li>
 
+                <!-- ============ CoTrip ============ -->
                 <li class="cartao-projeto cartao-destaque">
                     <span class="selo-destaque">Live</span>
-                    <h3 class="titulo-projeto">CoTrip — Shared trip board</h3>
+                    <h4 class="titulo-projeto">CoTrip: shared trip board</h4>
                     <p class="descricao-projeto">
                         Full-stack app for planning trips as a group. Every trip moves through a status
                         flow (Idea → Planning → Booked → Done), with season, per-person budget and notes.
-                        Real accounts, boards shared by invitation, and multi-tenant isolation enforced
-                        server-side on every request.
                     </p>
+                    <ul class="destaques-projeto">
+                        <li>Real accounts and boards shared by invitation.</li>
+                        <li>Multi-tenant isolation enforced server-side on every request.</li>
+                        <li>Deployed on Vercel with an open demo account.</li>
+                    </ul>
                     <div class="prints-projeto">
                         <img src="../imagens/cotrip-quadro.webp" width="1440" height="1000" loading="lazy"
                              alt="CoTrip board: a per-year timeline of trip cards showing status and estimated budget.">
@@ -220,15 +253,30 @@
                     <p class="nota-demo">Sign in without registering: <code>demo@cotrip.app</code> · password <code>demo1234</code></p>
                 </li>
 
+                <!-- ============ BarrioERP ============ -->
                 <li class="cartao-projeto cartao-destaque">
-                    <span class="selo-destaque">Main project</span>
-                    <h3 class="titulo-projeto">BarrioERP — Multi-tenant SaaS</h3>
+                    <span class="selo-destaque">Multi-tenant SaaS</span>
+                    <h4 class="titulo-projeto">BarrioERP</h4>
                     <p class="descricao-projeto">
-                        Full ERP for restaurant management with data isolation (multi-tenancy).
-                        Async backend in FastAPI and PostgreSQL, React front-end, running on Docker.
-                        Implements role-based access control (RBAC) and optimistic locking to protect
-                        the financial integrity of open tabs.
+                        Restaurant management ERP built as SaaS: many businesses share one deployment,
+                        and each one only ever sees its own data. Async back-end in FastAPI and
+                        PostgreSQL, React front-end, all running on Docker.
                     </p>
+                    <ul class="destaques-projeto">
+                        <li>Multi-tenant isolation: each business's data is kept separate on the back-end.</li>
+                        <li>Role-based access control (RBAC), with permissions defined per role.</li>
+                        <li>Optimistic locking on open tabs, so two simultaneous edits can't corrupt totals.</li>
+                    </ul>
+
+                    <!-- PRINTS DO BARRIOERP: ver instruções na versão em português.
+                    <div class="prints-projeto">
+                        <img src="../imagens/barrioerp-comandas.webp" width="1440" height="1000" loading="lazy"
+                             alt="BarrioERP open tabs screen listing tables and outstanding amounts.">
+                        <img src="../imagens/barrioerp-painel.webp" width="1440" height="1000" loading="lazy"
+                             alt="BarrioERP admin dashboard with the business's sales summary.">
+                    </div>
+                    -->
+
                     <ul class="tags-projeto">
                         <li>FastAPI</li>
                         <li>SQLAlchemy 2.0</li>
@@ -238,15 +286,19 @@
                         <li>Docker</li>
                         <li>RBAC</li>
                     </ul>
-                    <a href="https://github.com/fabiogomes95/BarrioERP" target="_blank" rel="noopener noreferrer" class="botao-projeto">View on GitHub</a>
+                    <div class="acoes-projeto">
+                        <a href="https://github.com/fabiogomes95/BarrioERP" target="_blank" rel="noopener noreferrer" class="botao-projeto">View on GitHub</a>
+                    </div>
                 </li>
 
-                <li class="cartao-projeto">
-                    <h3 class="titulo-projeto">Student Dropout Prediction</h3>
+                <!-- ============ Evasão acadêmica ============ -->
+                <li class="cartao-projeto cartao-destaque">
+                    <span class="selo-destaque">Data Science</span>
+                    <h4 class="titulo-projeto">Student Dropout Prediction</h4>
                     <p class="descricao-projeto">
-                        Data Science project focused on identifying patterns of university dropout.
-                        I worked on the data engineering side — extraction, cleaning and transformation
-                        of the dataset with Python and Pandas — feeding an interactive Streamlit dashboard.
+                        Team project to identify patterns of university dropout. I owned the data
+                        engineering: extraction, cleaning and transformation of the dataset with Python
+                        and Pandas, feeding an interactive Streamlit dashboard.
                     </p>
                     <ul class="tags-projeto">
                         <li>Python</li>
@@ -259,56 +311,58 @@
                         <a href="https://github.com/Senac-EAD-PTI-Grupo/senac-pi-grupo03-2026" target="_blank" rel="noopener noreferrer" class="botao-projeto">View on GitHub</a>
                     </div>
                 </li>
+            </ul>
 
-                <li class="cartao-projeto">
-                    <h3 class="titulo-projeto">Sheet2Zap MVP</h3>
+            <h3 class="subtitulo-projetos">Other projects &amp; studies</h3>
+            <p class="intro-estudos">Coursework and MVPs, kept here as a record of progress.</p>
+
+            <ul class="grade-projetos grade-estudos">
+                <li class="cartao-projeto cartao-compacto">
+                    <h4 class="titulo-projeto">Sheet2Zap MVP</h4>
                     <p class="descricao-projeto">
-                        Reads products from a Google Sheets spreadsheet and closes the order by sending
-                        a formatted summary to the shop owner's WhatsApp. No database, no admin panel,
-                        no payment gateway.
+                        Catalog that reads products from a Google Sheets spreadsheet and sends the
+                        formatted order to the shop owner's WhatsApp. No database, no admin panel.
                     </p>
                     <ul class="tags-projeto">
                         <li>Flask</li>
                         <li>Google Sheets</li>
                         <li>WhatsApp</li>
-                        <li>LocalStorage</li>
                     </ul>
-                    <a href="https://github.com/fabiogomes95/Sheet2Zap-MVP" target="_blank" rel="noopener noreferrer" class="botao-projeto">View on GitHub</a>
+                    <div class="acoes-projeto">
+                        <a href="https://github.com/fabiogomes95/Sheet2Zap-MVP" target="_blank" rel="noopener noreferrer" class="botao-projeto">GitHub</a>
+                    </div>
                 </li>
 
-                <li class="cartao-projeto">
-                    <h3 class="titulo-projeto">Sanji.Fit — Responsive Landing Page</h3>
+                <li class="cartao-projeto cartao-compacto">
+                    <h4 class="titulo-projeto">Sanji.Fit</h4>
                     <p class="descricao-projeto">
-                        Sales page built as a practical assignment for a web development course, aimed at
-                        attracting students, written with semantic markup and pure CSS. Conversion-focused
-                        layout, responsiveness via Flexbox and native animations, with no libraries or
-                        frameworks.
+                        Responsive landing page built for a web development course, with semantic
+                        HTML and pure CSS, no libraries.
                     </p>
                     <ul class="tags-projeto">
                         <li>HTML5</li>
                         <li>CSS3</li>
                         <li>Flexbox</li>
-                        <li>Responsive</li>
                     </ul>
                     <div class="acoes-projeto">
-                        <a href="https://fabiogomes95.github.io/landing-page-sanji-fit/" target="_blank" rel="noopener noreferrer" class="botao-demo">View live</a>
-                        <a href="https://github.com/fabiogomes95/landing-page-sanji-fit" target="_blank" rel="noopener noreferrer" class="botao-projeto">View on GitHub</a>
+                        <a href="https://fabiogomes95.github.io/landing-page-sanji-fit/" target="_blank" rel="noopener noreferrer" class="botao-demo">Live</a>
+                        <a href="https://github.com/fabiogomes95/landing-page-sanji-fit" target="_blank" rel="noopener noreferrer" class="botao-projeto">GitHub</a>
                     </div>
                 </li>
 
-                <li class="cartao-projeto">
-                    <h3 class="titulo-projeto">Inventory Control CLI (Python)</h3>
+                <li class="cartao-projeto cartao-compacto">
+                    <h4 class="titulo-projeto">Inventory Control CLI</h4>
                     <p class="descricao-projeto">
-                        A practical project on data structures: a console application that uses dictionaries
-                        and modular functions to register items, validate user input and calculate the
-                        stored total.
+                        Python console application to register items, validate input and calculate
+                        the stored total, using dictionaries and modular functions.
                     </p>
                     <ul class="tags-projeto">
                         <li>Python</li>
                         <li>CLI</li>
-                        <li>Data Structures</li>
                     </ul>
-                    <a href="https://github.com/fabiogomes95/pti-controle-de-estoque" target="_blank" rel="noopener noreferrer" class="botao-projeto">View on GitHub</a>
+                    <div class="acoes-projeto">
+                        <a href="https://github.com/fabiogomes95/pti-controle-de-estoque" target="_blank" rel="noopener noreferrer" class="botao-projeto">GitHub</a>
+                    </div>
                 </li>
             </ul>
         </section>
@@ -316,8 +370,8 @@
         <section id="contact" class="secao-contato">
             <h2 class="titulo-secao">Contact</h2>
             <p class="texto-contato">
-                Open to opportunities in Python, automation and internal systems.
-                Send me a message and I'll get back to you.
+                Open to opportunities in back-end development, Python and automation.
+                Get in touch through the form below or the direct channels in the footer.
             </p>
 
             <a href="../cv-fabio-gomes.pdf" download class="botao-curriculo botao-curriculo-contato">

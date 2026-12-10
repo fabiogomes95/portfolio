@@ -405,6 +405,36 @@ body {
     max-width: 65ch; /* mesma trava de leitura dos cartões em destaque */
 }
 
+/* Resultados do cargo. Mesmo marcador "▹" das Habilidades, pra página
+   inteira falar a mesma língua visual. */
+.impactos-tempo,
+.destaques-projeto {
+    list-style: none;
+    margin-top: 0.8rem;
+    max-width: 65ch;
+}
+
+.impactos-tempo li,
+.destaques-projeto li {
+    color: #cbd5e1;      /* um tom mais claro que a descrição: é o que importa */
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+
+    /* Mesmo truque da lista de habilidades: a segunda linha alinha com o
+       texto, não embaixo do marcador. */
+    display: flex;
+    align-items: flex-start;
+}
+
+.impactos-tempo li::before,
+.destaques-projeto li::before {
+    content: "▹";
+    color: #10b981;
+    margin-right: 8px;
+    font-weight: bold;
+    flex-shrink: 0;      /* o marcador nunca encolhe quando a linha aperta */
+}
+
 
 /* =========================================
    9. Habilidades
@@ -520,8 +550,26 @@ body {
     font-size: 1rem;
 }
 
-/* ---- Cartões em destaque (hoje os 3 primeiros) ----
-   Ficam no topo ocupando a largura inteira, os outros 4 seguem na grade normal.
+/* ---- Subtítulos dos dois níveis da seção ----
+   "Em destaque" e "Outros projetos e estudos". Discretos de propósito:
+   são rótulos de grupo, não concorrem com o "Projetos" (h2) acima. */
+.subtitulo-projetos {
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+}
+
+/* O segundo subtítulo precisa de distância da grade de cima,
+   senão parece legenda do último cartão em destaque. */
+.grade-projetos + .subtitulo-projetos {
+    margin-top: 3.5rem;
+}
+
+/* ---- Cartões em destaque (os 4 da primeira lista) ----
+   Ocupam a largura inteira, um embaixo do outro.
    Pra promover/rebaixar um projeto: só adicionar ou tirar a classe
    "cartao-destaque" no <li> do HTML. Nada mais precisa mudar. */
 .cartao-destaque {
@@ -549,6 +597,11 @@ body {
     border: 1px solid rgba(16, 185, 129, 0.35);
     border-radius: 999px;
     padding: 0.25rem 0.75rem;
+}
+
+/* Lista de destaques dentro do cartão: respiro maior que na linha do tempo. */
+.destaques-projeto {
+    margin-top: 1rem;
 }
 
 /* O título do destaque cresce, pra hierarquia ficar óbvia à distância. */
@@ -679,6 +732,63 @@ body {
 
     border: 1px solid #233328;
     border-radius: 6px;
+}
+
+/* ---- Outros projetos e estudos (grade compacta) ----
+   Mesma .cartao-projeto, só que menor em tudo: padding, título, texto,
+   botões. Colunas mais estreitas (240px) = 3 lado a lado no notebook. */
+.intro-estudos {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    margin-top: -0.6rem;   /* cola no subtítulo, que já tem margem embaixo */
+    margin-bottom: 1.2rem;
+}
+
+.grade-estudos {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+}
+
+.cartao-compacto {
+    padding: 1.3rem;
+    background-color: #111a14;  /* um tom mais apagado que o cartão normal */
+
+    /* Coluna flex pra empurrar os botões pro fim do cartão: assim, em
+       cartões com textos de tamanhos diferentes, os botões ficam alinhados. */
+    display: flex;
+    flex-direction: column;
+}
+
+.cartao-compacto .titulo-projeto {
+    font-size: 1.05rem;
+    margin-bottom: 0.6rem;
+}
+
+.cartao-compacto .descricao-projeto {
+    font-size: 0.9rem;
+}
+
+.cartao-compacto .tags-projeto {
+    margin-top: 0.9rem;
+}
+
+/* margin-top: auto = "ocupe todo o espaço que sobrar acima de mim".
+   É isso que joga os botões pro rodapé do cartão. */
+.cartao-compacto .acoes-projeto {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+.cartao-compacto .botao-projeto,
+.cartao-compacto .botao-demo {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.85rem;
+}
+
+/* No compacto o hover sobe menos: é coadjuvante, não precisa pular. */
+.cartao-compacto:hover {
+    transform: translateY(-3px);
+    box-shadow: none;
 }
 
 /* Credenciais da conta de demonstração. Discreto de propósito: é apoio do

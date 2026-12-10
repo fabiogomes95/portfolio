@@ -117,13 +117,13 @@
                      Antes começava por "sou estudante de ADS", que é a informação
                      mais fraca da frase ocupando o lugar mais forte. -->
                 <p>
-                    Meu nome é Fábio Gomes. Trabalho com automação operacional, sistemas internos e digitalização de processos hospitalares — e sou estudante de Análise e Desenvolvimento de Sistemas.
+                    Sou desenvolvedor Python com foco em back-end e automação. Desenvolvo e mantenho sistemas internos e automações em produção que eliminam gargalos operacionais reais: processos que dependiam de planilha, papel e digitação manual passam a rodar de forma confiável e rastreável.
                 </p>
                 <!-- Tinha um <br> aqui pra separar os parágrafos. Tirei: espaçamento
                      é trabalho do CSS. Quem separa agora é ".texto-sobre p" no style.css.
                      Se eu quiser mudar esse respiro, é lá, não aqui. -->
                 <p>
-                    Atuando no Hospital Pres. Café Filho, em Extremoz/RN, comecei desenvolvendo automações em Python para o faturamento do SUS e criando aplicações web práticas. Aqui você encontra os projetos que tirei do papel e que já estão em produção, além de alguns projetos pessoais que ainda estão em desenvolvimento.
+                    No Hospital Municipal Pres. Café Filho, em Extremoz/RN, sou responsável pelo sistema que sustenta a recepção, o painel gerencial e o faturamento ambulatorial junto ao SUS. Em paralelo, construo aplicações full-stack com FastAPI, React, Next.js e PostgreSQL, e curso Análise e Desenvolvimento de Sistemas.
                 </p>
             </div>
         </section>
@@ -145,10 +145,17 @@
                     <p class="descricao-tempo">
                         Responsável pelo sistema interno do Hospital Municipal Pres. Café Filho
                         e pelo faturamento ambulatorial junto ao SUS. Desenvolvo e mantenho em
-                        produção o sistema de automação hospitalar — recepção digital, painel
-                        gerencial em tempo real e geração do BPA/SUS — e automatizo em Python
-                        rotinas que antes dependiam de planilha e digitação manual.
+                        produção o HMPCF Automation System (FastAPI, PostgreSQL, React).
                     </p>
+                    <!-- Resultados em lista, um por linha: recrutador escaneia, não lê.
+                         Cada item = verbo no passado + resultado concreto.
+                         Só colocar aqui o que eu consigo sustentar numa entrevista. -->
+                    <ul class="impactos-tempo">
+                        <li>Automatizei o faturamento ambulatorial BPA/SUS, que antes era montado manualmente.</li>
+                        <li>Eliminei o passivo de digitação manual de dezenas de milhares de registros.</li>
+                        <li>Entreguei um painel gerencial em tempo real para a gestão do hospital.</li>
+                        <li>Digitalizei a recepção, substituindo rotinas de planilha por um sistema web.</li>
+                    </ul>
                 </li>
 
                 <li class="item-tempo">
@@ -186,9 +193,11 @@
                 <div class="categoria-habilidade">
                     <h3 class="titulo-categoria">Front-end</h3>
                     <ul class="lista-habilidades">
-                        <li>HTML5 & CSS3 Semântico</li>
-                        <li>React & TailwindCSS (Base)</li>
-                        <li>Design Responsivo (Flexbox/Grid)</li>
+                        <!-- Só o que está entregue nos projetos acima
+                             (CoTrip: Next.js + TS; BarrioERP: React + TS). -->
+                        <li>TypeScript &amp; JavaScript (ES6+)</li>
+                        <li>React &amp; Next.js</li>
+                        <li>HTML5, CSS3 &amp; TailwindCSS</li>
                     </ul>
                 </div>
 
@@ -217,20 +226,61 @@
         <section id="projetos" class="secao-projetos">
             <h2 class="titulo-secao">Projetos</h2>
 
+            <!-- A seção tem DOIS níveis de propósito:
+                   1. "Em destaque": sistemas reais (produção, ao vivo, SaaS,
+                      dados). Cartão largo, selo, prints, lista de destaques.
+                   2. "Outros projetos e estudos": exercícios de curso e MVPs.
+                      Grade compacta, sem selo, peso visual menor.
+                 Motivo: com tudo no mesmo tamanho, a landing page de curso
+                 "valia" o mesmo que o sistema do hospital. Agora não.
+                 Como os subtítulos são <h3>, os títulos dos cartões viraram
+                 <h4> (hierarquia de títulos não pode pular nível). O visual
+                 vem da classe .titulo-projeto, então a troca não muda nada. -->
+            <h3 class="subtitulo-projetos">Em destaque</h3>
+
             <!-- Usei <ul> e não um monte de <div> porque isso É uma lista de
-                 itens equivalentes. Leitor de tela anuncia "lista com 6 itens".
-                 Visualmente não muda nada: o CSS vira grid e tira as bolinhas. -->
+                 itens equivalentes. Leitor de tela anuncia "lista com 4 itens". -->
             <ul class="grade-projetos">
-                <!-- Molde do cartão: h3 + p + link. Copiar um bloco desses
-                     pra adicionar projeto novo. -->
+
+                <!-- ============ HMPCF ============ -->
                 <li class="cartao-projeto cartao-destaque">
                     <span class="selo-destaque">Em produção</span>
-                    <h3 class="titulo-projeto">HMPCF Automation System</h3>
+                    <h4 class="titulo-projeto">HMPCF Automation System</h4>
                     <p class="descricao-projeto">
-                        Sistema de automação hospitalar para recepção digital, painel gerencial
-                        em tempo real e faturamento BPA/SUS. Desenvolvido para o Hospital Municipal
-                        Pres. Café Filho — Extremoz/RN, Brasil.
+                        Sistema interno em produção no Hospital Municipal Pres. Café Filho, em
+                        Extremoz/RN. Centraliza a recepção, a gestão e o faturamento ambulatorial
+                        junto ao SUS em uma única aplicação, usada diariamente pela equipe do hospital.
                     </p>
+                    <!-- Lista de impacto: é o que o recrutador lê primeiro.
+                         Regra pra escrever item novo: começar com VERBO no
+                         passado (Automatizou, Eliminou...) e dizer o resultado,
+                         não a tecnologia. A tecnologia já está nas tags. -->
+                    <ul class="destaques-projeto">
+                        <li>Automatizou a geração do arquivo BPA/SUS do faturamento ambulatorial, antes montado à mão.</li>
+                        <li>Eliminou o passivo de digitação manual de dezenas de milhares de registros.</li>
+                        <li>Entregou um painel gerencial em tempo real para a gestão acompanhar os atendimentos.</li>
+                    </ul>
+
+                    <!-- PRINTS DO HMPCF: mesma estrutura do CoTrip, pronta pra usar.
+                         Deixei comentada porque cartão com "imagem em breve" num
+                         portfólio passa impressão de coisa inacabada.
+                         Pra ativar:
+                           1. Tirar os prints e ANONIMIZAR (nome de paciente, CPF,
+                              CNS, prontuário: borrar ou usar dados fictícios).
+                              Sistema de hospital, isso não é opcional.
+                           2. Converter pra .webp com 1440px de largura e salvar em
+                              imagens/hmpcf-painel.webp e imagens/hmpcf-recepcao.webp
+                           3. Conferir o height real da imagem e ajustar abaixo.
+                           4. Tirar o <!- - e o - -> em volta do bloco.
+                           5. Fazer o mesmo no en/index.html (lá o caminho é ../imagens/).
+                    <div class="prints-projeto">
+                        <img src="imagens/hmpcf-painel.webp" width="1440" height="1000" loading="lazy"
+                             alt="Painel gerencial do HMPCF com os atendimentos do dia em tempo real.">
+                        <img src="imagens/hmpcf-recepcao.webp" width="1440" height="1000" loading="lazy"
+                             alt="Tela da recepção digital do HMPCF com o cadastro de atendimento.">
+                    </div>
+                    -->
+
                     <!-- Stack conferida no README do repositório.
                          ATENÇÃO: os topics do GitHub deste repo (eel, sqlite)
                          são do sistema LEGADO, descontinuado em 2025. A versão
@@ -246,20 +296,26 @@
                     </ul>
                     <!-- Todo link externo leva target="_blank" + rel="noopener noreferrer".
                          O rel é trava de segurança: sem ele a página aberta consegue
-                         mexer na minha aba original (window.opener). Não esquecer
-                         nos próximos que eu adicionar. -->
-                    <a href="https://github.com/fabiogomes95/HMPCF-Automation-System" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
+                         mexer na minha aba original (window.opener). -->
+                    <div class="acoes-projeto">
+                        <a href="https://github.com/fabiogomes95/HMPCF-Automation-System" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
+                    </div>
                 </li>
 
+                <!-- ============ CoTrip ============ -->
                 <li class="cartao-projeto cartao-destaque">
                     <span class="selo-destaque">Ao vivo</span>
-                    <h3 class="titulo-projeto">CoTrip — Quadro de viagens compartilhado</h3>
+                    <h4 class="titulo-projeto">CoTrip: quadro de viagens compartilhado</h4>
                     <p class="descricao-projeto">
                         Aplicação full-stack para planejar viagens em grupo. Cada viagem percorre um
                         fluxo de status (Ideia → Planejando → Reservado → Feita), com época, orçamento
-                        por pessoa e anotações. Contas próprias, quadros compartilhados por convite e
-                        isolamento multi-tenant validado no servidor a cada requisição.
+                        por pessoa e anotações.
                     </p>
+                    <ul class="destaques-projeto">
+                        <li>Contas próprias e quadros compartilhados por convite.</li>
+                        <li>Isolamento multi-tenant validado no servidor a cada requisição.</li>
+                        <li>Publicado na Vercel com conta de demonstração aberta.</li>
+                    </ul>
                     <!-- Prints em .webp, 1440px de largura: ~50 KB cada, contra ~350 KB
                          do PNG original. O width/height declarado reserva o espaço antes
                          da imagem chegar, então a página não "pula" durante o load. -->
@@ -284,19 +340,36 @@
                     </div>
                     <!-- Conta de demonstração semeada no banco de produção. Se um dia
                          eu limpar esse banco, apagar esta linha junto. -->
-                    <p class="nota-demo">Entra sem cadastro: <code>demo@cotrip.app</code> · senha <code>demo1234</code></p>
+                    <p class="nota-demo">Entre sem cadastro: <code>demo@cotrip.app</code> · senha <code>demo1234</code></p>
                 </li>
 
+                <!-- ============ BarrioERP ============ -->
                 <li class="cartao-projeto cartao-destaque">
-                    <span class="selo-destaque">Projeto principal</span>
-                    <h3 class="titulo-projeto">BarrioERP — Sistema SaaS Multi-tenant</h3>
+                    <span class="selo-destaque">SaaS Multi-tenant</span>
+                    <h4 class="titulo-projeto">BarrioERP</h4>
                     <p class="descricao-projeto">
-                        ERP completo para gestão de restaurantes com isolamento de dados (multi-tenancy).
-                        Backend assíncrono em FastAPI e PostgreSQL, front-end em React, operando com Docker.
-                        Implementa controle de acesso por papéis (RBAC) e optimistic locking para garantir
-                        a integridade financeira das comandas.
+                        ERP para gestão de restaurantes no modelo SaaS: vários estabelecimentos na
+                        mesma instalação, cada um enxergando apenas os próprios dados. Back-end
+                        assíncrono em FastAPI e PostgreSQL, front-end em React, tudo em Docker.
                     </p>
-                    <!-- "Multi-tenant" saiu daqui: já está no título do projeto. -->
+                    <ul class="destaques-projeto">
+                        <li>Isolamento multi-tenant: os dados de cada estabelecimento ficam separados no back-end.</li>
+                        <li>Controle de acesso por papéis (RBAC), com permissões definidas por função.</li>
+                        <li>Optimistic locking nas comandas, evitando que duas edições simultâneas corrompam valores.</li>
+                    </ul>
+
+                    <!-- PRINTS DO BARRIOERP: mesma estrutura do CoTrip, pronta pra usar.
+                         Pra ativar: salvar em imagens/barrioerp-comandas.webp e
+                         imagens/barrioerp-painel.webp (1440px, .webp), conferir o
+                         height e tirar o comentário em volta. Repetir no en/index.html.
+                    <div class="prints-projeto">
+                        <img src="imagens/barrioerp-comandas.webp" width="1440" height="1000" loading="lazy"
+                             alt="Tela de comandas do BarrioERP com as mesas abertas e os valores em aberto.">
+                        <img src="imagens/barrioerp-painel.webp" width="1440" height="1000" loading="lazy"
+                             alt="Painel administrativo do BarrioERP com o resumo de vendas do estabelecimento.">
+                    </div>
+                    -->
+
                     <ul class="tags-projeto">
                         <li>FastAPI</li>
                         <li>SQLAlchemy 2.0</li>
@@ -306,15 +379,19 @@
                         <li>Docker</li>
                         <li>RBAC</li>
                     </ul>
-                    <a href="https://github.com/fabiogomes95/BarrioERP" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
+                    <div class="acoes-projeto">
+                        <a href="https://github.com/fabiogomes95/BarrioERP" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
+                    </div>
                 </li>
 
-                <li class="cartao-projeto">
-                    <h3 class="titulo-projeto">Análise Preditiva de Evasão Acadêmica</h3>
+                <!-- ============ Evasão acadêmica ============ -->
+                <li class="cartao-projeto cartao-destaque">
+                    <span class="selo-destaque">Ciência de Dados</span>
+                    <h4 class="titulo-projeto">Análise Preditiva de Evasão Acadêmica</h4>
                     <p class="descricao-projeto">
-                        Projeto de Ciência de Dados focado na identificação de padrões de abandono universitário.
-                        Atuei na engenharia de dados, realizando a extração, limpeza e tratamento da base
-                        com Python e Pandas para alimentar um dashboard interativo em Streamlit.
+                        Projeto em grupo para identificar padrões de abandono universitário. Fiquei com
+                        a engenharia de dados: extração, limpeza e tratamento da base com Python e
+                        Pandas, alimentando um dashboard interativo em Streamlit.
                     </p>
                     <ul class="tags-projeto">
                         <li>Python</li>
@@ -331,13 +408,22 @@
                         <a href="https://github.com/Senac-EAD-PTI-Grupo/senac-pi-grupo03-2026" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
                     </div>
                 </li>
+            </ul>
 
-                <li class="cartao-projeto">
-                    <h3 class="titulo-projeto">Sheet2Zap MVP</h3>
+            <!-- Segundo nível: estudos. Mesma classe .cartao-projeto (pra animação
+                 de entrada do script.js continuar pegando), mais o modificador
+                 .cartao-compacto que encolhe padding, fonte e botões.
+                 Pra promover um estudo a destaque: mover o <li> pra lista de cima,
+                 trocar .cartao-compacto por .cartao-destaque e pôr um selo. -->
+            <h3 class="subtitulo-projetos">Outros projetos e estudos</h3>
+            <p class="intro-estudos">Exercícios de curso e MVPs, mantidos aqui como registro de evolução.</p>
+
+            <ul class="grade-projetos grade-estudos">
+                <li class="cartao-projeto cartao-compacto">
+                    <h4 class="titulo-projeto">Sheet2Zap MVP</h4>
                     <p class="descricao-projeto">
-                        Lê os produtos de uma planilha do Google Sheets e finaliza o pedido enviando
-                        um resumo formatado para o WhatsApp da lojista. Sem banco de dados, sem painel
-                        admin, sem gateway de pagamento.
+                        Catálogo que lê os produtos de uma planilha do Google Sheets e envia o pedido
+                        formatado para o WhatsApp da lojista. Sem banco nem painel admin.
                     </p>
                     <!-- Não é "Google Sheets API": a planilha é publicada como CSV
                          e o app lê direto. Conferido no README. -->
@@ -345,45 +431,42 @@
                         <li>Flask</li>
                         <li>Google Sheets</li>
                         <li>WhatsApp</li>
-                        <li>LocalStorage</li>
                     </ul>
-                    <a href="https://github.com/fabiogomes95/Sheet2Zap-MVP" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
+                    <div class="acoes-projeto">
+                        <a href="https://github.com/fabiogomes95/Sheet2Zap-MVP" target="_blank" rel="noopener noreferrer" class="botao-projeto">GitHub</a>
+                    </div>
                 </li>
 
-                <li class="cartao-projeto">
-                    <h3 class="titulo-projeto">Sanji.Fit - Landing Page Responsiva</h3>
+                <li class="cartao-projeto cartao-compacto">
+                    <h4 class="titulo-projeto">Sanji.Fit</h4>
                     <p class="descricao-projeto">
-                        Página de vendas desenvolvida como projeto de estudos prático da disciplina de desenvolvimento web, para captação de alunos
-                        desenvolvida com marcação semântica e CSS puro. Layout focado em conversão, responsividade via Flexbox e animações nativas,
-                        sem uso de bibliotecas ou frameworks.
+                        Landing page responsiva feita na disciplina de desenvolvimento web, com HTML
+                        semântico e CSS puro, sem bibliotecas.
                     </p>
                     <ul class="tags-projeto">
                         <li>HTML5</li>
                         <li>CSS3</li>
                         <li>Flexbox</li>
-                        <li>Responsivo</li>
                     </ul>
-                    <!-- Projeto com demo ao vivo: os dois botões entram na
-                         .acoes-projeto, que cuida do espaçamento entre eles.
-                         Pra somar demo em outro cartão, é copiar esta estrutura. -->
                     <div class="acoes-projeto">
-                        <a href="https://fabiogomes95.github.io/landing-page-sanji-fit/" target="_blank" rel="noopener noreferrer" class="botao-demo">Ver ao vivo</a>
-                        <a href="https://github.com/fabiogomes95/landing-page-sanji-fit" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
+                        <a href="https://fabiogomes95.github.io/landing-page-sanji-fit/" target="_blank" rel="noopener noreferrer" class="botao-demo">Ao vivo</a>
+                        <a href="https://github.com/fabiogomes95/landing-page-sanji-fit" target="_blank" rel="noopener noreferrer" class="botao-projeto">GitHub</a>
                     </div>
                 </li>
 
-                <li class="cartao-projeto">
-                    <h3 class="titulo-projeto">Controle de Estoque CLI (Python)</h3>
+                <li class="cartao-projeto cartao-compacto">
+                    <h4 class="titulo-projeto">Controle de Estoque CLI</h4>
                     <p class="descricao-projeto">
-                        Projeto prático de estruturação de dados. Um sistema de console que utiliza dicionários e funções modulares para cadastrar itens,
-                        validar entradas de usuário e calcular o total armazenado.
+                        Aplicação de console em Python para cadastrar itens, validar entradas e
+                        calcular o total armazenado, usando dicionários e funções modulares.
                     </p>
                     <ul class="tags-projeto">
                         <li>Python</li>
                         <li>CLI</li>
-                        <li>Estrutura de Dados</li>
                     </ul>
-                    <a href="https://github.com/fabiogomes95/pti-controle-de-estoque" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
+                    <div class="acoes-projeto">
+                        <a href="https://github.com/fabiogomes95/pti-controle-de-estoque" target="_blank" rel="noopener noreferrer" class="botao-projeto">GitHub</a>
+                    </div>
                 </li>
             </ul>
         </section>
@@ -391,8 +474,8 @@
         <section id="contato" class="secao-contato">
             <h2 class="titulo-secao">Contato</h2>
             <p class="texto-contato">
-                Aberto a oportunidades em Python, automação e sistemas internos.
-                Manda uma mensagem que eu respondo.
+                Aberto a oportunidades em desenvolvimento back-end, Python e automação.
+                Entre em contato pelo formulário abaixo ou pelos canais diretos no rodapé.
             </p>
 
             <!-- Segunda chance de baixar o currículo: quem rolou até aqui está
