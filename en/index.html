@@ -40,450 +40,356 @@
 
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23080d0a'/><text y='.9em' x='50' font-size='70' text-anchor='middle' fill='%2310b981' font-family='sans-serif' font-weight='bold'>F</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23151617'/><path d='M34 78V24h36M34 51h28' fill='none' stroke='%23eceded' stroke-width='11'/></svg>">
 
     <!-- ".." porque esta página está em /en/ e o CSS fica na raiz.
          Mesma coisa pro script.js e pro PDF do currículo, mais abaixo. -->
+    <meta name="theme-color" content="#151617">
+    <link rel="preload" href="../fontes/geist.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
+    <!-- Primeiro elemento do body: só aparece com Tab, pra quem navega por
+         teclado pular o menu. -->
     <a href="#content" class="link-pular">Skip to content</a>
 
-    <nav class="menu-navegacao">
-        <a href="#top" class="menu-logo">Fábio Gomes</a>
-
-        <ul class="menu-lista">
-            <li><a href="#about"      class="menu-link">About</a></li>
-            <li><a href="#experience" class="menu-link">Experience</a></li>
-            <li><a href="#skills"     class="menu-link">Skills</a></li>
-            <li><a href="#projects"   class="menu-link">Projects</a></li>
-            <li><a href="#contact"    class="menu-link">Contact</a></li>
-            <!-- Troca de idioma. Não leva a classe "menu-link" de propósito:
-                 senão o script.js tentaria achar uma seção "../" na página. -->
-            <li><a href="../" class="menu-idioma" lang="pt-BR" hreflang="pt-BR">PT</a></li>
-        </ul>
+    <!-- O script.js acende o link da seção que está na tela. Seção nova =
+         id nela + link com a classe "menu-link" aqui. -->
+    <nav class="menu-navegacao" aria-label="Main">
+        <div class="largura menu-interno">
+            <a href="#top" class="menu-logo">Fábio Gomes</a>
+            <ul class="menu-lista">
+                <li><a href="#projects" class="menu-link">Projects</a></li>
+                <li><a href="#experience" class="menu-link">Experience</a></li>
+                <li><a href="#skills" class="menu-link">Stack</a></li>
+                <li><a href="#contact" class="menu-link">Contact</a></li>
+            </ul>
+            <!-- Não leva "menu-link": troca de página, não rola até uma seção. -->
+            <p class="menu-idioma">
+                <a href="../" lang="pt-BR" hreflang="pt-BR" aria-label="Versão em português">PT</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="true">EN</span>
+            </p>
+        </div>
     </nav>
 
-    <header class="cabecalho-principal" id="top">
-        <h1 class="titulo-site">Fábio Gomes</h1>
-        <p class="subtitulo-site">Python &amp; Automation Developer — internal systems in production</p>
-
-        <!-- Uso "CV" e não "résumé": CV é entendido no mundo todo, enquanto
-             "résumé" é o termo dos EUA (e lá "CV" significa documento acadêmico).
-             Cada idioma tem seu PDF: cv-fabio-gomes.pdf aqui,
-             curriculo-fabio-gomes.pdf na versão em português. -->
-        <a href="../cv-fabio-gomes.pdf" download class="botao-curriculo">
-            Download CV (PDF)
-        </a>
+    <header class="topo largura" id="top">
+        <p class="disponibilidade"><span class="ponto" aria-hidden="true"></span>Available for remote roles · Back-end &amp; Automation</p>
+        <h1 class="nome">Fábio Gomes</h1>
+        <p class="posicionamento">Python developer for automation and internal systems</p>
+        <p class="resumo">I run the system a public hospital in Brazil uses for reception, management and public health billing. I also build full-stack apps with FastAPI, React and PostgreSQL.</p>
+        <div class="acoes">
+            <!-- "download" baixa o PDF em vez de abrir. Pra trocar o currículo,
+                 basta substituir o arquivo mantendo o nome. -->
+            <a href="../cv-fabio-gomes.pdf" download class="botao botao-principal"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></svg>Download CV (PDF)</a>
+            <a href="mailto:fabiogsilva@disroot.org" class="botao" data-copiar="fabiogsilva@disroot.org"><span class="troca"><span><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg></span><span aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></span><span class="troca"><span>Copy email</span><span aria-hidden="true">Copied!</span></span></a>
+            <a href="https://github.com/fabiogomes95" target="_blank" rel="noopener noreferrer" class="botao">GitHub</a>
+            <a href="https://www.linkedin.com/in/fabiogsilva95/" target="_blank" rel="noopener noreferrer" class="botao">LinkedIn</a>
+        </div>
     </header>
 
-    <main class="conteudo-principal" id="content">
+    <main class="largura" id="content">
 
-        <section id="about" class="secao-sobre">
-            <h2 class="titulo-secao">About Me</h2>
+        <section id="projects" class="secao">
+            <h2 class="titulo-secao">Projects</h2>
 
-            <div class="texto-sobre">
-                <p>
-                    I'm a Python developer focused on back-end and automation. I build and maintain internal systems and automations in production that remove real operational bottlenecks: processes that relied on spreadsheets, paper and manual data entry now run reliably and traceably.
-                </p>
-                <p>
-                    At Hospital Municipal Pres. Café Filho, in Extremoz/RN, Brazil, I'm responsible for the system behind reception, the management dashboard and outpatient billing with SUS, Brazil's public health system. Alongside that, I build full-stack applications with FastAPI, React, Next.js and PostgreSQL, and I'm studying Systems Analysis and Development.
-                </p>
-            </div>
-        </section>
-
-        <section id="experience" class="secao-experiencia">
-            <h2 class="titulo-secao">Experience</h2>
-
-            <ol class="linha-tempo">
-                <li class="item-tempo">
-                    <h3 class="cargo-tempo">IT Supervisor</h3>
-                    <p class="empresa-tempo">Extremoz City Government — Extremoz/RN, Brazil</p>
-                    <p class="periodo-tempo">May 2025 — present</p>
-                    <p class="descricao-tempo">
-                        Responsible for the internal system of Hospital Municipal Pres. Café Filho
-                        and for outpatient billing with SUS, Brazil's public health system. I develop
-                        and maintain the HMPCF Automation System in production (FastAPI, PostgreSQL, React).
-                    </p>
-                    <ul class="impactos-tempo">
-                        <li>Automated BPA/SUS outpatient billing, which was previously assembled by hand.</li>
-                        <li>Eliminated a manual data-entry backlog of tens of thousands of records.</li>
-                        <li>Delivered a real-time management dashboard for the hospital's leadership.</li>
-                        <li>Digitalized reception, replacing spreadsheet routines with a web system.</li>
+            <!-- ============ HMPCF (projeto âncora) ============
+                 PRINTS: colocar na pasta imagens/ os arquivos
+                   hmpcf-desktop.webp    (1440x900)
+                   hmpcf-mobile.webp     (780x1688)
+                   hmpcf-relatorio.webp  (1240x1754)
+                 e mais nada. O script.js procura os três; os que existirem
+                 aparecem na galeria. SÓ DADOS FICTÍCIOS: nome, CPF, CNS,
+                 prontuário, nascimento e endereço identificam paciente. -->
+            <article class="ancora" id="hmpcf">
+                <div class="ancora-texto">
+                    <p class="status"><span class="ponto ponto-ativo" aria-hidden="true"></span>In production</p>
+                    <h3 class="titulo-ancora">HMPCF Automation System</h3>
+                    <p class="descricao">The system behind Hospital Municipal Pres. Café Filho, in Extremoz/RN, Brazil. It brings together reception, a management dashboard and public health (SUS) billing, and hospital staff use it every day.</p>
+                    <ul class="resultados">
+                        <li>Generates the BPA-I billing file, validated byte by byte against the DATASUS layout.</li>
+                        <li>Shows patient visits to management in real time, and backup health to IT.</li>
+                        <li>Audits every write and runs encrypted nightly backups, with restores tested.</li>
+                        <li>Runs its pytest suites on every push, on GitHub Actions.</li>
                     </ul>
+                    <p class="stack">FastAPI, PostgreSQL 16, Alembic, React, Vite, Firebird, pytest, GitHub Actions</p>
+                    <div class="links-projeto">
+                        <a href="https://github.com/fabiogomes95/HMPCF-Automation-System" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+                    </div>
+                </div>
+
+                <!-- O caminho do dado. Conferido no README do repositório. Nunca
+                     pôr aqui IP, porta, usuário ou nome de serviço. -->
+                <figure class="arquitetura">
+                    <figcaption class="legenda">How a patient visit flows</figcaption>
+                    <ol class="fluxo">
+                        <li class="etapa etapa-larga"><strong>Reception</strong><span>Patient intake and printed A4 form</span></li>
+                        <li class="etapa etapa-larga etapa-ligada"><strong>FastAPI + PostgreSQL</strong><span>Hospital server, with every write audited</span></li>
+                        <li class="etapa etapa-alta etapa-ligada"><strong>Dashboard</strong><span>Day, shift and month, hourly volume and backup health</span></li>
+                        <li class="etapa etapa-ligada"><strong>Local BPA + Firebird</strong><span>On the billing laptop, works even offline</span></li>
+                        <li class="etapa etapa-ligada etapa-final"><strong>BPA-I file</strong><span>Ready for SUS billing</span></li>
+                    </ol>
+                </figure>
+
+                <div class="galeria" hidden>
+                    <a class="ampliar" hidden href="../imagens/hmpcf-desktop.webp" data-grupo="hmpcf" data-legenda="HMPCF: the system on the reception computer" data-alt="HMPCF screen on a desktop computer"></a>
+                    <a class="ampliar" hidden href="../imagens/hmpcf-mobile.webp" data-grupo="hmpcf" data-legenda="HMPCF: the director's view on a phone" data-alt="HMPCF screen on a phone"></a>
+                    <a class="ampliar" hidden href="../imagens/hmpcf-relatorio.webp" data-grupo="hmpcf" data-legenda="HMPCF: PDF report" data-alt="Page of the HMPCF PDF report"></a>
+                </div>
+            </article>
+
+            <!-- Cartões: mesma ordem interna em todos (print, status, título,
+                 texto, resultados, stack, nota, links). -->
+            <ul class="grade-projetos">
+
+                <!-- NÃO usar o print 12-admin: mostra telefone e endereço que
+                     podem ser do bar real. -->
+                <li class="cartao">
+                    <a class="ampliar" href="../imagens/barrioerp-mesas.webp" data-grupo="barrioerp" data-legenda="BarrioERP: table map">
+                        <img src="../imagens/barrioerp-mesas.webp" width="1440" height="900" loading="lazy" alt="BarrioERP table map: twenty tables marked as free, occupied or waiting for the bill.">
+                    </a>
+                    <p class="legenda">Table map <a class="ampliar-texto" href="../imagens/barrioerp-comanda.webp" data-grupo="barrioerp" data-legenda="BarrioERP: open tab">View open tab</a></p>
+                    <p class="status">Multi-tenant SaaS</p>
+                    <h3 class="titulo-projeto">BarrioERP</h3>
+                    <p class="descricao">Restaurant ERP where many businesses share one deployment and each one only sees its own data.</p>
+                    <ul class="resultados">
+                        <li>Each business's data is isolated on the back-end.</li>
+                        <li>Permissions defined per role (RBAC).</li>
+                        <li>Optimistic locking on open tabs, so simultaneous edits can't corrupt totals.</li>
+                    </ul>
+                    <p class="stack">FastAPI, SQLAlchemy 2.0, PostgreSQL, React, TypeScript, Docker</p>
+                    <!-- Repositório privado: link do GitHub daria 404. -->
+                    <p class="nota">Private code, demo on request. The same architecture is open in <a href="#chapa-delivery">Chapa Delivery</a>.</p>
                 </li>
 
+                <li class="cartao">
+                    <a class="ampliar" href="../imagens/cotrip-quadro.webp" data-grupo="cotrip" data-legenda="CoTrip: trip board">
+                        <img src="../imagens/cotrip-quadro.webp" width="1440" height="1000" loading="lazy" alt="CoTrip board: a per-year timeline of trip cards showing status and estimated budget.">
+                    </a>
+                    <p class="legenda">Trip board <a class="ampliar-texto" href="../imagens/cotrip-compartilhar.webp" data-grupo="cotrip" data-legenda="CoTrip: inviting members">View invite</a></p>
+                    <p class="status"><span class="ponto ponto-ativo" aria-hidden="true"></span>Live</p>
+                    <h3 class="titulo-projeto">CoTrip</h3>
+                    <p class="descricao">A board for planning group trips, from idea to done, with season, per-person budget and notes.</p>
+                    <ul class="resultados">
+                        <li>Real accounts and boards shared by invitation.</li>
+                        <li>Isolation between boards enforced server-side on every request.</li>
+                        <li>Deployed on Vercel, with an open demo account.</li>
+                    </ul>
+                    <p class="stack">Next.js 15, TypeScript, React 19, Prisma, PostgreSQL, Auth.js, Zod</p>
+                    <!-- Conta semeada no banco de produção. Se eu limpar o banco,
+                         apagar este trecho junto. -->
+                    <div class="nota demo">Sign in without registering:
+                        <button type="button" class="copiavel" data-copiar="demo@cotrip.app" aria-label="Copy demo@cotrip.app"><code>demo@cotrip.app</code><span class="troca"><span><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg></span><span aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></span></button>
+                        <button type="button" class="copiavel" data-copiar="demo1234" aria-label="Copy demo1234"><code>demo1234</code><span class="troca"><span><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg></span><span aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></span></button>
+                    </div>
+                    <div class="links-projeto">
+                        <a href="https://cotrip-chi.vercel.app" target="_blank" rel="noopener noreferrer">View live</a>
+                        <a href="https://github.com/fabiogomes95/cotrip" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+                    </div>
+                </li>
+
+                <!-- O id é o destino do link na nota do BarrioERP. -->
+                <li class="cartao" id="chapa-delivery">
+                    <p class="status">Prototype</p>
+                    <h3 class="titulo-projeto">Chapa Delivery</h3>
+                    <p class="descricao">In-house delivery for a burger shop: customers order by phone, pay with Pix (Brazil's instant payments) and track the order in real time.</p>
+                    <ul class="resultados">
+                        <li>Prices always recalculated on the back-end, enforced by a test.</li>
+                        <li>Pix confirmed with the gateway API, never by the webhook alone.</li>
+                        <li>Real-time kitchen board, with concurrency control between staff.</li>
+                    </ul>
+                    <p class="stack">FastAPI, PostgreSQL, Alembic, React 19, TypeScript, Tailwind CSS, SSE, Mercado Pago, pytest</p>
+                    <div class="links-projeto">
+                        <a href="https://github.com/fabiogomes95/chapa-delivery" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+                    </div>
+                </li>
+
+                <!-- Em uso na recepção do CadÚnico desde 10/12/2026. -->
+                <li class="cartao">
+                    <p class="status"><span class="ponto ponto-ativo" aria-hidden="true"></span>In production</p>
+                    <h3 class="titulo-projeto">Cadastro Único Service Log</h3>
+                    <p class="descricao">Desktop app that replaces a Word spreadsheet at the front desk of Extremoz's federal social registry office, with per-person history and Excel reports.</p>
+                    <ul class="resultados">
+                        <li>Works offline, with the database in a single file.</li>
+                        <li>Atomic writes and daily backups, so a power cut can't lose data.</li>
+                        <li>Single-instance lock, so one window can't overwrite another.</li>
+                    </ul>
+                    <p class="stack">Electron, JavaScript, SQLite, sql.js, Excel/CSV</p>
+                    <div class="links-projeto">
+                        <a href="https://github.com/fabiogomes95/cadunico-extremoz" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+                    </div>
+                </li>
+            </ul>
+
+            <h3 class="subtitulo">Other projects and studies</h3>
+            <ul class="lista-projetos">
+                <!-- releases/latest abre sempre a versão mais nova. -->
+                <li class="linha-projeto">
+                    <h4>io.legenda</h4>
+                    <p>Downloads and syncs subtitles on Linux</p>
+                    <p class="stack">Rust, Tauri, React</p>
+                    <div class="links-projeto">
+                        <a class="ampliar-texto" href="../imagens/iolegenda-episodios.webp" data-grupo="iolegenda" data-legenda="io.legenda: sync status per episode">Screenshot</a>
+                        <a href="https://github.com/fabiogomes95/iolegenda/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
+                        <a href="https://github.com/fabiogomes95/iolegenda" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </li>
+                <li class="linha-projeto">
+                    <h4>Luma Control</h4>
+                    <p>Home screen for LG TVs, in development</p>
+                    <p class="stack">Rust, Tauri, React</p>
+                    <div class="links-projeto">
+                        <a href="https://github.com/fabiogomes95/luma-control" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </li>
+                <!-- O app gratuito do Streamlit hiberna: abrir antes de divulgar. -->
+                <li class="linha-projeto">
+                    <h4>Student Dropout Prediction</h4>
+                    <p>Team project; I did the data engineering</p>
+                    <p class="stack">Python, Pandas, Streamlit</p>
+                    <div class="links-projeto">
+                        <a href="https://senac-pi-grupo03-2026.streamlit.app/" target="_blank" rel="noopener noreferrer">Dashboard</a>
+                        <a href="https://github.com/Senac-EAD-PTI-Grupo/senac-pi-grupo03-2026" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </li>
+                <li class="linha-projeto">
+                    <h4>Sheet2Zap MVP</h4>
+                    <p>Spreadsheet catalog with WhatsApp orders</p>
+                    <p class="stack">Flask, Google Sheets</p>
+                    <div class="links-projeto">
+                        <a href="https://github.com/fabiogomes95/Sheet2Zap-MVP" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </li>
+                <li class="linha-projeto">
+                    <h4>Sanji.Fit</h4>
+                    <p>Responsive landing page, coursework</p>
+                    <p class="stack">HTML, CSS</p>
+                    <div class="links-projeto">
+                        <a href="https://fabiogomes95.github.io/landing-page-sanji-fit/" target="_blank" rel="noopener noreferrer">Live</a>
+                        <a href="https://github.com/fabiogomes95/landing-page-sanji-fit" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </li>
+                <li class="linha-projeto">
+                    <h4>POS80 Driver for Arch Linux</h4>
+                    <p>Package for the Zijiang thermal printer</p>
+                    <p class="stack">PKGBUILD, CUPS</p>
+                    <div class="links-projeto">
+                        <a href="https://github.com/fabiogomes95/zijiang-pos80-aur-driver" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Só colocar aqui o que eu consigo sustentar numa entrevista. -->
+        <section id="experience" class="secao">
+            <h2 class="titulo-secao">Experience</h2>
+            <ol class="linha-tempo">
                 <li class="item-tempo">
-                    <h3 class="cargo-tempo">IT Maintenance and Support Technician</h3>
-                    <p class="empresa-tempo">Extremoz City Government — Extremoz/RN, Brazil</p>
-                    <p class="periodo-tempo">March 2021 — April 2025</p>
-                    <p class="descricao-tempo">
-                        Technical support and infrastructure across the municipality's facilities: workstation
-                        maintenance and setup, installation and upkeep of local networks, and
-                        day-to-day user support.
-                    </p>
+                    <p class="periodo">2025 — present</p>
+                    <div>
+                        <h3 class="titulo-projeto">IT Supervisor</h3>
+                        <p class="descricao">Extremoz City Government, RN, Brazil</p>
+                        <ul class="resultados">
+                            <li>Automated outpatient billing with SUS, which used to be assembled by hand.</li>
+                            <li>Eliminated a manual data-entry backlog of tens of thousands of records.</li>
+                            <li>Delivered a real-time dashboard for the hospital's management.</li>
+                            <li>Replaced the reception's spreadsheets with a web system.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="item-tempo">
+                    <p class="periodo">2021 — 2025</p>
+                    <div>
+                        <h3 class="titulo-projeto">IT Maintenance and Support Technician</h3>
+                        <p class="descricao">Extremoz City Government, RN, Brazil</p>
+                        <ul class="resultados">
+                            <li>Maintained and set up workstations across the city's facilities.</li>
+                            <li>Installed and maintained local networks.</li>
+                            <li>Supported users with day-to-day technical issues.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="item-tempo">
+                    <p class="periodo">2025 — 2027</p>
+                    <div>
+                        <h3 class="titulo-projeto">Systems Analysis and Development</h3>
+                        <p class="descricao">Centro Universitário Senac, technology degree in progress</p>
+                    </div>
                 </li>
             </ol>
         </section>
 
-        <section id="skills" class="secao-habilidades">
-            <h2 class="titulo-secao">Skills and Tools</h2>
+        <section id="skills" class="secao">
+            <h2 class="titulo-secao">Stack</h2>
+            <dl class="matriz">
+                <div><dt>Back-end &amp; Data</dt><dd>Python, FastAPI, Flask, SQLAlchemy, Alembic, PostgreSQL, Pandas</dd></div>
+                <div><dt>Front-end</dt><dd>TypeScript, React, Next.js, Tailwind CSS</dd></div>
+                <div><dt>Infrastructure &amp; Quality</dt><dd>Linux, Docker, Git, GitHub Actions, pytest</dd></div>
+                <div><dt>AI workflow</dt><dd>Claude, NotebookLM</dd></div>
+            </dl>
+        </section>
 
-            <div class="grade-habilidades">
-                <div class="categoria-habilidade">
-                    <h3 class="titulo-categoria">Back-end &amp; Logic</h3>
-                    <ul class="lista-habilidades">
-                        <li>Python (FastAPI, Flask)</li>
-                        <li>Pandas &amp; Data Analysis</li>
-                        <li>Automation Scripts</li>
-                    </ul>
-                </div>
-
-                <div class="categoria-habilidade">
-                    <h3 class="titulo-categoria">Front-end</h3>
-                    <ul class="lista-habilidades">
-                        <li>TypeScript &amp; JavaScript (ES6+)</li>
-                        <li>React &amp; Next.js</li>
-                        <li>HTML5, CSS3 &amp; TailwindCSS</li>
-                    </ul>
-                </div>
-
-                <div class="categoria-habilidade">
-                    <h3 class="titulo-categoria">Infrastructure &amp; OS</h3>
-                    <ul class="lista-habilidades">
-                        <li>GNU/Linux (advanced desktop use)</li>
-                        <li>Docker &amp; Databases (PostgreSQL)</li>
-                        <li>Git &amp; GitHub Actions</li>
-                    </ul>
-                </div>
-
-                <div class="categoria-habilidade">
-                    <h3 class="titulo-categoria">AI Coding &amp; Workflow</h3>
-                    <ul class="lista-habilidades">
-                        <li>Claude (AI Pair Programming)</li>
-                        <li>NotebookLM (analysis and structuring)</li>
-                        <li>VS Code</li>
-                    </ul>
+        <section id="contact" class="secao contato">
+            <div>
+                <h2 class="titulo-secao">Contact</h2>
+                <p class="descricao">Open to opportunities in back-end, Python and automation.</p>
+                <div class="acoes">
+                    <a href="mailto:fabiogsilva@disroot.org" class="botao" data-copiar="fabiogsilva@disroot.org"><span class="troca"><span><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg></span><span aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></span><span class="troca"><span>Copy email</span><span aria-hidden="true">Copied!</span></span></a>
+                    <a href="https://www.linkedin.com/in/fabiogsilva95/" target="_blank" rel="noopener noreferrer" class="botao">LinkedIn</a>
+                    <a href="https://github.com/fabiogomes95" target="_blank" rel="noopener noreferrer" class="botao">GitHub</a>
+                    <a href="../cv-fabio-gomes.pdf" download class="botao"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></svg>CV (PDF)</a>
                 </div>
             </div>
-        </section>
 
-        <section id="projects" class="secao-projetos">
-            <h2 class="titulo-secao">Projects</h2>
-
-            <!-- Mesma divisão em dois níveis da versão em português:
-                 "Featured" (sistemas reais) e "Other projects & studies"
-                 (exercícios e MVPs, em grade compacta). Ver comentários lá. -->
-            <h3 class="subtitulo-projetos">Featured</h3>
-
-            <ul class="grade-projetos">
-
-                <!-- ============ HMPCF ============ -->
-                <li class="cartao-projeto cartao-destaque">
-                    <span class="selo-destaque">In production</span>
-                    <h4 class="titulo-projeto">HMPCF Automation System</h4>
-                    <p class="descricao-projeto">
-                        Internal system running in production at Hospital Municipal Pres. Café Filho,
-                        in Extremoz/RN, Brazil. It brings digital reception, a management dashboard and
-                        outpatient billing with SUS (Brazil's public health system) into a single
-                        application, with role-based menus (reception, billing and IT), used daily by
-                        the hospital staff.
-                    </p>
-                    <ul class="destaques-projeto">
-                        <li>Automated generation of the BPA-I outpatient billing file, validated byte by byte against the DATASUS layout.</li>
-                        <li>Eliminated a manual data-entry backlog of tens of thousands of records.</li>
-                        <li>Delivered a real-time management dashboard, including backup health for IT.</li>
-                        <li>Built in traceability and recovery: every write is audited, and nightly backups are encrypted and restore-tested.</li>
-                        <li>Kept quality in check with pytest suites running on every push via GitHub Actions.</li>
-                    </ul>
-
-                    <!-- PRINTS DO HMPCF: ver instruções na versão em português.
-                         Aqui o caminho começa com ../imagens/.
-                    <div class="prints-projeto">
-                        <img src="../imagens/hmpcf-painel.webp" width="1440" height="900" loading="lazy"
-                             alt="HMPCF management dashboard showing the day's patient visits in real time.">
-                        <img src="../imagens/hmpcf-recepcao.webp" width="1440" height="900" loading="lazy"
-                             alt="HMPCF digital reception screen with the patient intake form.">
-                    </div>
-                    -->
-
-                    <ul class="tags-projeto">
-                        <li>FastAPI</li>
-                        <li>PostgreSQL 16</li>
-                        <li>Alembic</li>
-                        <li>React</li>
-                        <li>Vite</li>
-                        <li>Firebird</li>
-                        <li>pytest</li>
-                        <li>GitHub Actions</li>
-                        <li>BPA/SUS</li>
-                    </ul>
-                    <div class="acoes-projeto">
-                        <a href="https://github.com/fabiogomes95/HMPCF-Automation-System" target="_blank" rel="noopener noreferrer" class="botao-projeto">View on GitHub</a>
-                    </div>
-                </li>
-
-                <!-- ============ CoTrip ============ -->
-                <li class="cartao-projeto cartao-destaque">
-                    <span class="selo-destaque">Live</span>
-                    <h4 class="titulo-projeto">CoTrip: shared trip board</h4>
-                    <p class="descricao-projeto">
-                        Full-stack app for planning trips as a group. Every trip moves through a status
-                        flow (Idea → Planning → Booked → Done), with season, per-person budget and notes.
-                    </p>
-                    <ul class="destaques-projeto">
-                        <li>Real accounts and boards shared by invitation.</li>
-                        <li>Multi-tenant isolation enforced server-side on every request.</li>
-                        <li>Deployed on Vercel with an open demo account.</li>
-                    </ul>
-                    <div class="prints-projeto">
-                        <img src="../imagens/cotrip-quadro.webp" width="1440" height="1000" loading="lazy"
-                             alt="CoTrip board: a per-year timeline of trip cards showing status and estimated budget.">
-                        <img src="../imagens/cotrip-compartilhar.webp" width="1440" height="1000" loading="lazy"
-                             alt="Board sharing dialog listing current members and the field to invite someone by email.">
-                    </div>
-                    <ul class="tags-projeto">
-                        <li>Next.js 15</li>
-                        <li>TypeScript</li>
-                        <li>React 19</li>
-                        <li>Prisma</li>
-                        <li>PostgreSQL</li>
-                        <li>Auth.js</li>
-                        <li>Zod</li>
-                    </ul>
-                    <div class="acoes-projeto">
-                        <a href="https://cotrip-chi.vercel.app" target="_blank" rel="noopener noreferrer" class="botao-demo">View live</a>
-                        <a href="https://github.com/fabiogomes95/cotrip" target="_blank" rel="noopener noreferrer" class="botao-projeto">View on GitHub</a>
-                    </div>
-                    <p class="nota-demo">Sign in without registering: <code>demo@cotrip.app</code> · password <code>demo1234</code></p>
-                </li>
-
-                <!-- ============ BarrioERP ============ -->
-                <li class="cartao-projeto cartao-destaque">
-                    <span class="selo-destaque">Multi-tenant SaaS</span>
-                    <h4 class="titulo-projeto">BarrioERP</h4>
-                    <p class="descricao-projeto">
-                        Restaurant management ERP built as SaaS: many businesses share one deployment,
-                        and each one only ever sees its own data. Async back-end in FastAPI and
-                        PostgreSQL, React front-end, all running on Docker.
-                    </p>
-                    <ul class="destaques-projeto">
-                        <li>Multi-tenant isolation: each business's data is kept separate on the back-end.</li>
-                        <li>Role-based access control (RBAC), with permissions defined per role.</li>
-                        <li>Optimistic locking on open tabs, so two simultaneous edits can't corrupt totals.</li>
-                    </ul>
-                    <!-- Mesmos prints da versão em português (a interface do sistema
-                         é em português mesmo; o alt explica em inglês). -->
-                    <div class="prints-projeto">
-                        <img src="../imagens/barrioerp-mesas.webp" width="1440" height="900" loading="lazy"
-                             alt="BarrioERP table map: twenty tables marked as free, occupied or waiting for the bill.">
-                        <img src="../imagens/barrioerp-comanda.webp" width="1440" height="900" loading="lazy"
-                             alt="Open tab in BarrioERP listing ordered items, each item's kitchen status, and the total with service charge.">
-                    </div>
-                    <ul class="tags-projeto">
-                        <li>FastAPI</li>
-                        <li>SQLAlchemy 2.0</li>
-                        <li>PostgreSQL</li>
-                        <li>React</li>
-                        <li>TypeScript</li>
-                        <li>Docker</li>
-                        <li>RBAC</li>
-                    </ul>
-                    <p class="nota-demo">Source code is in a private repository; demo available on request. The same architecture is open in <a href="#chapa-delivery" class="link-nota">Chapa Delivery</a>.</p>
-                </li>
-
-                <!-- ============ Chapa Delivery ============ -->
-                <li class="cartao-projeto cartao-destaque" id="chapa-delivery">
-                    <span class="selo-destaque">Prototype</span>
-                    <h4 class="titulo-projeto">Chapa Delivery</h4>
-                    <p class="descricao-projeto">
-                        In-house delivery app for a burger shop: customers build their order on their
-                        phone, pay with Pix (Brazil's instant payment system) and track its status in real
-                        time, while the shop gets everything on a dashboard with sound alerts and printed
-                        tickets. Derived from BarrioERP, with the same layered architecture, open source.
-                    </p>
-                    <ul class="destaques-projeto">
-                        <li>Prices always recalculated on the back-end: the browser only sends ids and quantities, enforced by a test.</li>
-                        <li>Pix payments confirmed by querying the gateway API, never by the webhook alone, whose signature is also validated.</li>
-                        <li>Real-time kitchen board via SSE and PostgreSQL LISTEN/NOTIFY.</li>
-                        <li>Concurrency control so two staff members can't overwrite the same order.</li>
-                    </ul>
-                    <ul class="tags-projeto">
-                        <li>FastAPI</li>
-                        <li>PostgreSQL</li>
-                        <li>Alembic</li>
-                        <li>React 19</li>
-                        <li>TypeScript</li>
-                        <li>TailwindCSS</li>
-                        <li>SSE</li>
-                        <li>Mercado Pago</li>
-                        <li>pytest</li>
-                    </ul>
-                    <div class="acoes-projeto">
-                        <a href="https://github.com/fabiogomes95/chapa-delivery" target="_blank" rel="noopener noreferrer" class="botao-projeto">View on GitHub</a>
-                    </div>
-                </li>
-
-                <!-- ============ CadÚnico ============ -->
-                <li class="cartao-projeto cartao-destaque">
-                    <span class="selo-destaque">In production</span>
-                    <h4 class="titulo-projeto">Cadastro Único Service Log</h4>
-                    <p class="descricao-projeto">
-                        Desktop app that replaces the Word spreadsheet used at the front desk of
-                        Extremoz's Cadastro Único, the federal registry for social programs. It logs each
-                        visit, shows the person's history for the year and builds reports by period and
-                        type, with Excel export.
-                    </p>
-                    <ul class="destaques-projeto">
-                        <li>Runs fully offline, with a single-file SQLite database on the front-desk computer.</li>
-                        <li>Atomic writes and automatic daily backups, so a power outage can't lose data.</li>
-                        <li>Single-instance lock, preventing two windows from overwriting the same database.</li>
-                    </ul>
-                    <ul class="tags-projeto">
-                        <li>Electron</li>
-                        <li>JavaScript</li>
-                        <li>SQLite</li>
-                        <li>sql.js</li>
-                        <li>Excel/CSV</li>
-                    </ul>
-                    <div class="acoes-projeto">
-                        <a href="https://github.com/fabiogomes95/cadunico-extremoz" target="_blank" rel="noopener noreferrer" class="botao-projeto">View on GitHub</a>
-                    </div>
-                </li>
-
-                <!-- ============ Evasão acadêmica ============ -->
-                <li class="cartao-projeto cartao-destaque">
-                    <span class="selo-destaque">Data Science</span>
-                    <h4 class="titulo-projeto">Student Dropout Prediction</h4>
-                    <p class="descricao-projeto">
-                        Team project to identify patterns of university dropout. I owned the data
-                        engineering: extraction, cleaning and transformation of the dataset with Python
-                        and Pandas, feeding an interactive Streamlit dashboard.
-                    </p>
-                    <ul class="tags-projeto">
-                        <li>Python</li>
-                        <li>Pandas</li>
-                        <li>Jupyter</li>
-                        <li>Streamlit</li>
-                    </ul>
-                    <div class="acoes-projeto">
-                        <a href="https://senac-pi-grupo03-2026.streamlit.app/" target="_blank" rel="noopener noreferrer" class="botao-demo">View dashboard</a>
-                        <a href="https://github.com/Senac-EAD-PTI-Grupo/senac-pi-grupo03-2026" target="_blank" rel="noopener noreferrer" class="botao-projeto">View on GitHub</a>
-                    </div>
-                </li>
-            </ul>
-
-            <h3 class="subtitulo-projetos">Other projects &amp; studies</h3>
-            <p class="intro-estudos">Coursework and MVPs, kept here as a record of progress.</p>
-
-            <ul class="grade-projetos grade-estudos">
-                <li class="cartao-projeto cartao-compacto">
-                    <h4 class="titulo-projeto">Sheet2Zap MVP</h4>
-                    <p class="descricao-projeto">
-                        Catalog that reads products from a Google Sheets spreadsheet and sends the
-                        formatted order to the shop owner's WhatsApp. No database, no admin panel.
-                    </p>
-                    <ul class="tags-projeto">
-                        <li>Flask</li>
-                        <li>Google Sheets</li>
-                        <li>WhatsApp</li>
-                    </ul>
-                    <div class="acoes-projeto">
-                        <a href="https://github.com/fabiogomes95/Sheet2Zap-MVP" target="_blank" rel="noopener noreferrer" class="botao-projeto">GitHub</a>
-                    </div>
-                </li>
-
-                <li class="cartao-projeto cartao-compacto">
-                    <h4 class="titulo-projeto">Sanji.Fit</h4>
-                    <p class="descricao-projeto">
-                        Responsive landing page built for a web development course, with semantic
-                        HTML and pure CSS, no libraries.
-                    </p>
-                    <ul class="tags-projeto">
-                        <li>HTML5</li>
-                        <li>CSS3</li>
-                        <li>Flexbox</li>
-                    </ul>
-                    <div class="acoes-projeto">
-                        <a href="https://fabiogomes95.github.io/landing-page-sanji-fit/" target="_blank" rel="noopener noreferrer" class="botao-demo">Live</a>
-                        <a href="https://github.com/fabiogomes95/landing-page-sanji-fit" target="_blank" rel="noopener noreferrer" class="botao-projeto">GitHub</a>
-                    </div>
-                </li>
-
-                <li class="cartao-projeto cartao-compacto">
-                    <h4 class="titulo-projeto">POS80 Driver for Arch Linux</h4>
-                    <p class="descricao-projeto">
-                        AUR package that adapts the CUPS driver for the Zijiang thermal printer from
-                        the POS58 model to the POS80.
-                    </p>
-                    <ul class="tags-projeto">
-                        <li>Arch Linux</li>
-                        <li>PKGBUILD</li>
-                        <li>CUPS</li>
-                    </ul>
-                    <div class="acoes-projeto">
-                        <a href="https://github.com/fabiogomes95/zijiang-pos80-aur-driver" target="_blank" rel="noopener noreferrer" class="botao-projeto">GitHub</a>
-                    </div>
-                </li>
-            </ul>
-        </section>
-
-        <section id="contact" class="secao-contato">
-            <h2 class="titulo-secao">Contact</h2>
-            <p class="texto-contato">
-                Open to opportunities in back-end development, Python and automation.
-                Get in touch through the form below or the direct channels in the footer.
-            </p>
-
-            <a href="../cv-fabio-gomes.pdf" download class="botao-curriculo botao-curriculo-contato">
-                Download CV (PDF)
-            </a>
-
-            <!-- Mesmo endpoint do Formspree da versão em português.
-                 O _subject diferente é o que me diz, na caixa de entrada,
-                 por qual idioma a pessoa chegou. -->
-            <form class="formulario-contato" id="formulario-contato"
-                  action="https://formspree.io/f/mvkoqzdr" method="POST">
-
-                <div class="campo-formulario">
+            <!-- Funciona sem JavaScript: o navegador envia direto ao Formspree.
+                 O script.js só mostra o retorno aqui mesmo, sem sair da página.
+                 O name="email" vira o Responder-Para: não renomear. -->
+            <form class="formulario" id="formulario-contato" action="https://formspree.io/f/mvkoqzdr" method="POST">
+                <div class="campo">
                     <label for="campo-nome">Name</label>
-                    <input type="text" id="campo-nome" name="nome" required>
+                    <input type="text" id="campo-nome" name="nome" autocomplete="name" required>
                 </div>
-
-                <div class="campo-formulario">
+                <div class="campo">
                     <label for="campo-email">Email</label>
-                    <input type="email" id="campo-email" name="email" required>
+                    <input type="email" id="campo-email" name="email" autocomplete="email" required>
                 </div>
-
-                <div class="campo-formulario">
+                <div class="campo campo-largo">
                     <label for="campo-mensagem">Message</label>
-                    <textarea id="campo-mensagem" name="mensagem" rows="6" required></textarea>
+                    <textarea id="campo-mensagem" name="mensagem" rows="4" required></textarea>
                 </div>
-
                 <input type="hidden" name="_subject" value="New contact from portfolio (EN)">
-                <input type="text" name="_gotcha" class="campo-armadilha" tabindex="-1" autocomplete="off">
-
-                <button type="submit" class="botao-enviar">Send message</button>
-
+                <!-- Armadilha antispam do Formspree: só robô preenche. -->
+                <input type="text" name="_gotcha" class="campo-armadilha" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <button type="submit" class="botao botao-enviar">Send message</button>
                 <p class="retorno-formulario" id="retorno-formulario" role="status"></p>
             </form>
         </section>
-
     </main>
 
-    <footer class="rodape-principal">
-        <p>Built by Fábio Gomes.</p>
-        <div class="links-contato">
-            <a href="https://github.com/fabiogomes95" target="_blank" rel="noopener noreferrer" class="link-rodape">GitHub</a>
-            <a href="https://www.linkedin.com/in/fabiogsilva95/" target="_blank" rel="noopener noreferrer" class="link-rodape">LinkedIn</a>
-            <a href="mailto:fabiogsilva@disroot.org" class="link-rodape">Email</a>
-        </div>
+    <footer class="rodape">
+        <p class="largura">Built by Fábio Gomes with plain HTML, CSS and JavaScript.</p>
     </footer>
 
-    <a href="#top" class="botao-topo" id="botao-topo" aria-label="Back to top">↑</a>
+    <!-- Lightbox. <dialog> nativo: Esc, foco preso e retorno do foco vêm do
+         navegador. O script.js só troca a imagem e a legenda. -->
+    <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+        <figure>
+            <img alt="">
+            <figcaption>
+                <span class="lightbox-legenda"></span>
+                <span class="lightbox-acoes">
+                    <button type="button" class="botao botao-icone" data-passo="-1" aria-label="Previous image"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                    <button type="button" class="botao botao-icone" data-passo="1" aria-label="Next image"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                    <button type="button" class="botao botao-icone" data-fechar aria-label="Close"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                </span>
+            </figcaption>
+        </figure>
+    </dialog>
+
+    <!-- Anuncia "Copiado!" pra leitor de tela. -->
+    <p class="so-leitor" id="aviso-copia" role="status"></p>
 
     <script src="../script.js" defer></script>
-
 </body>
 </html>

@@ -49,583 +49,354 @@
     <!-- Favicon feito em SVG na própria linha, sem arquivo separado.
          Os %23 são "#" escapado — dentro de uma URL o # tem outro significado
          e quebra tudo. Se um dia eu trocar as cores do tema, mudar aqui também. -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23080d0a'/><text y='.9em' x='50' font-size='70' text-anchor='middle' fill='%2310b981' font-family='sans-serif' font-weight='bold'>F</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23151617'/><path d='M34 78V24h36M34 51h28' fill='none' stroke='%23eceded' stroke-width='11'/></svg>">
 
+    <meta name="theme-color" content="#151617">
+    <link rel="preload" href="fontes/geist.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Link de pular navegação. Tem que ser o PRIMEIRO elemento do body.
-         Fica escondido acima da tela e só aparece quando recebe foco pelo Tab.
-         Serve pra quem navega por teclado não ter que passar pelo menu inteiro
-         em toda visita pra chegar no conteúdo. -->
+    <!-- Primeiro elemento do body: só aparece com Tab, pra quem navega por
+         teclado pular o menu. -->
     <a href="#conteudo" class="link-pular">Pular para o conteúdo</a>
 
-    <!-- Menu. Fica antes do header porque gruda no topo da tela.
-         Cada link aponta pro id de uma seção (#sobre -> id="sobre") — isso é
-         nativo do navegador, não precisa de JS.
-         REGRA: se eu criar uma seção nova, tenho que colocar o id nela E o
-         link aqui. O script.js pega os links daqui automaticamente, então
-         essas duas coisas bastam. -->
-    <nav class="menu-navegacao">
-        <!-- Meu nome como logo: clicar volta pro topo -->
-        <a href="#topo" class="menu-logo">Fábio Gomes</a>
-
-        <ul class="menu-lista">
-            <li><a href="#sobre"       class="menu-link">Sobre</a></li>
-            <li><a href="#experiencia" class="menu-link">Experiência</a></li>
-            <li><a href="#habilidades" class="menu-link">Habilidades</a></li>
-            <li><a href="#projetos"    class="menu-link">Projetos</a></li>
-            <li><a href="#contato"     class="menu-link">Contato</a></li>
-            <!-- Troca de idioma. NÃO leva a classe "menu-link" de propósito:
-                 o script.js pega todos os .menu-link e tenta achar a seção
-                 correspondente na página — com "en/" ele não acharia nada.
-                 O hreflang diz ao navegador e ao buscador o idioma do destino. -->
-            <li><a href="en/" class="menu-idioma" lang="en" hreflang="en">EN</a></li>
-        </ul>
+    <!-- O script.js acende o link da seção que está na tela. Seção nova =
+         id nela + link com a classe "menu-link" aqui. -->
+    <nav class="menu-navegacao" aria-label="Principal">
+        <div class="largura menu-interno">
+            <a href="#topo" class="menu-logo">Fábio Gomes</a>
+            <ul class="menu-lista">
+                <li><a href="#projetos" class="menu-link">Projetos</a></li>
+                <li><a href="#experiencia" class="menu-link">Experiência</a></li>
+                <li><a href="#habilidades" class="menu-link">Stack</a></li>
+                <li><a href="#contato" class="menu-link">Contato</a></li>
+            </ul>
+            <!-- Não leva "menu-link": troca de página, não rola até uma seção. -->
+            <p class="menu-idioma">
+                <span aria-current="true">PT</span>
+                <span aria-hidden="true">/</span>
+                <a href="en/" lang="en" hreflang="en" aria-label="English version">EN</a>
+            </p>
+        </div>
     </nav>
 
-    <!-- O id="topo" existe só pro link do logo ter pra onde voltar. -->
-    <header class="cabecalho-principal" id="topo">
-        <!-- Só um <h1> na página inteira, e é o texto de MAIOR peso pro Google.
-             Não desperdiçar com "Meu Portfólio" (que era o que estava aqui):
-             tem que dizer quem eu sou e o que eu faço, batendo com o <title>,
-             com a og:title e com o meu título do LinkedIn. -->
-        <h1 class="titulo-site">Fábio Gomes</h1>
-        <p class="subtitulo-site">Desenvolvedor Python &amp; Automação — sistemas internos em produção</p>
-
-        <!-- O atributo "download" força o navegador a BAIXAR o PDF em vez de
-             abrir numa aba. Sem ele, o arquivo abre no leitor do navegador e a
-             pessoa tem que salvar na mão.
-             Caminho relativo funciona aqui (é o meu próprio site) — diferente
-             da og:image, que exige URL completa.
-             Pra trocar o currículo depois: substituir o arquivo mantendo o mesmo
-             nome, que aí nada aqui precisa mudar. -->
-        <a href="curriculo-fabio-gomes.pdf" download class="botao-curriculo">
-            Baixar currículo (PDF)
-        </a>
+    <header class="topo largura" id="topo">
+        <p class="disponibilidade"><span class="ponto" aria-hidden="true"></span>Disponível para vagas remotas · Back-end &amp; Automação</p>
+        <h1 class="nome">Fábio Gomes</h1>
+        <p class="posicionamento">Desenvolvedor Python para automação e sistemas internos</p>
+        <p class="resumo">Mantenho em produção o sistema que um hospital municipal usa na recepção, na gestão e no faturamento do SUS. Também construo aplicações full-stack com FastAPI, React e PostgreSQL.</p>
+        <div class="acoes">
+            <!-- "download" baixa o PDF em vez de abrir. Pra trocar o currículo,
+                 basta substituir o arquivo mantendo o nome. -->
+            <a href="curriculo-fabio-gomes.pdf" download class="botao botao-principal"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></svg>Baixar currículo (PDF)</a>
+            <a href="mailto:fabiogsilva@disroot.org" class="botao" data-copiar="fabiogsilva@disroot.org"><span class="troca"><span><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg></span><span aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></span><span class="troca"><span>Copiar e-mail</span><span aria-hidden="true">Copiado!</span></span></a>
+            <a href="https://github.com/fabiogomes95" target="_blank" rel="noopener noreferrer" class="botao">GitHub</a>
+            <a href="https://www.linkedin.com/in/fabiogsilva95/" target="_blank" rel="noopener noreferrer" class="botao">LinkedIn</a>
+        </div>
     </header>
 
-    <!-- O id="conteudo" é o destino do link "pular para o conteúdo" lá em cima. -->
-    <main class="conteudo-principal" id="conteudo">
+    <main class="largura" id="conteudo">
 
-        <section id="sobre" class="secao-sobre">
-            <h2 class="titulo-secao">Sobre Mim</h2>
+        <section id="projetos" class="secao">
+            <h2 class="titulo-secao">Projetos</h2>
 
-            <div class="texto-sobre">
-                <!-- Ordem importa: primeiro o que eu FAÇO, depois a formação.
-                     Antes começava por "sou estudante de ADS", que é a informação
-                     mais fraca da frase ocupando o lugar mais forte. -->
-                <p>
-                    Sou desenvolvedor Python com foco em back-end e automação. Desenvolvo e mantenho sistemas internos e automações em produção que eliminam gargalos operacionais reais: processos que dependiam de planilha, papel e digitação manual passam a rodar de forma confiável e rastreável.
-                </p>
-                <!-- Tinha um <br> aqui pra separar os parágrafos. Tirei: espaçamento
-                     é trabalho do CSS. Quem separa agora é ".texto-sobre p" no style.css.
-                     Se eu quiser mudar esse respiro, é lá, não aqui. -->
-                <p>
-                    No Hospital Municipal Pres. Café Filho, em Extremoz/RN, sou responsável pelo sistema que sustenta a recepção, o painel gerencial e o faturamento ambulatorial junto ao SUS. Em paralelo, construo aplicações full-stack com FastAPI, React, Next.js e PostgreSQL, e curso Análise e Desenvolvimento de Sistemas.
-                </p>
-            </div>
-        </section>
-
-        <!-- Seção nova. Motivo de existir: os projetos mostram o que eu sei fazer,
-             mas não diziam em lugar nenhum que eu faço isso EMPREGADO, hoje.
-             Sistema rodando num hospital com equipe dependendo dele pesa
-             diferente de repositório no GitHub.
-             Deixei a Teleperformance de fora de propósito — está no currículo
-             pra não abrir buraco de data, mas aqui não acrescenta nada. -->
-        <section id="experiencia" class="secao-experiencia">
-            <h2 class="titulo-secao">Experiência</h2>
-
-            <ol class="linha-tempo">
-                <li class="item-tempo">
-                    <h3 class="cargo-tempo">Supervisor de Setor de Informática e Tecnologia</h3>
-                    <p class="empresa-tempo">Prefeitura Municipal de Extremoz — Extremoz/RN</p>
-                    <p class="periodo-tempo">maio de 2025 — atual</p>
-                    <p class="descricao-tempo">
-                        Responsável pelo sistema interno do Hospital Municipal Pres. Café Filho
-                        e pelo faturamento ambulatorial junto ao SUS. Desenvolvo e mantenho em
-                        produção o HMPCF Automation System (FastAPI, PostgreSQL, React).
-                    </p>
-                    <!-- Resultados em lista, um por linha: recrutador escaneia, não lê.
-                         Cada item = verbo no passado + resultado concreto.
-                         Só colocar aqui o que eu consigo sustentar numa entrevista. -->
-                    <ul class="impactos-tempo">
-                        <li>Automatizei o faturamento ambulatorial BPA/SUS, que antes era montado manualmente.</li>
-                        <li>Eliminei o passivo de digitação manual de dezenas de milhares de registros.</li>
-                        <li>Entreguei um painel gerencial em tempo real para a gestão do hospital.</li>
-                        <li>Digitalizei a recepção, substituindo rotinas de planilha por um sistema web.</li>
+            <!-- ============ HMPCF (projeto âncora) ============
+                 PRINTS: colocar na pasta imagens/ os arquivos
+                   hmpcf-desktop.webp    (1440x900)
+                   hmpcf-mobile.webp     (780x1688)
+                   hmpcf-relatorio.webp  (1240x1754)
+                 e mais nada. O script.js procura os três; os que existirem
+                 aparecem na galeria. SÓ DADOS FICTÍCIOS: nome, CPF, CNS,
+                 prontuário, nascimento e endereço identificam paciente. -->
+            <article class="ancora" id="hmpcf">
+                <div class="ancora-texto">
+                    <p class="status"><span class="ponto ponto-ativo" aria-hidden="true"></span>Em produção</p>
+                    <h3 class="titulo-ancora">HMPCF Automation System</h3>
+                    <p class="descricao">Sistema do Hospital Municipal Pres. Café Filho, em Extremoz/RN. Reúne recepção, painel gerencial e faturamento do SUS, e é usado todos os dias pela equipe do hospital.</p>
+                    <ul class="resultados">
+                        <li>Gera o arquivo BPA-I do faturamento, validado byte a byte contra o layout do DATASUS.</li>
+                        <li>Mostra os atendimentos em tempo real para a gestão e a saúde dos backups para a TI.</li>
+                        <li>Registra toda escrita em auditoria e faz backup noturno criptografado, com restauração testada.</li>
+                        <li>Roda os testes em pytest a cada push, no GitHub Actions.</li>
                     </ul>
+                    <p class="stack">FastAPI, PostgreSQL 16, Alembic, React, Vite, Firebird, pytest, GitHub Actions</p>
+                    <div class="links-projeto">
+                        <a href="https://github.com/fabiogomes95/HMPCF-Automation-System" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+                    </div>
+                </div>
+
+                <!-- O caminho do dado. Conferido no README do repositório. Nunca
+                     pôr aqui IP, porta, usuário ou nome de serviço. -->
+                <figure class="arquitetura">
+                    <figcaption class="legenda">O caminho de um atendimento</figcaption>
+                    <ol class="fluxo">
+                        <li class="etapa etapa-larga"><strong>Recepção</strong><span>Cadastro do paciente e boletim A4 impresso</span></li>
+                        <li class="etapa etapa-larga etapa-ligada"><strong>FastAPI + PostgreSQL</strong><span>Servidor do hospital, com auditoria de cada escrita</span></li>
+                        <li class="etapa etapa-alta etapa-ligada"><strong>Painel gerencial</strong><span>Dia, plantão e mês, movimento por hora e saúde do backup</span></li>
+                        <li class="etapa etapa-ligada"><strong>BPA local + Firebird</strong><span>No notebook do faturamento, funciona até sem rede</span></li>
+                        <li class="etapa etapa-ligada etapa-final"><strong>Arquivo BPA-I</strong><span>Pronto para o faturamento do SUS</span></li>
+                    </ol>
+                </figure>
+
+                <div class="galeria" hidden>
+                    <a class="ampliar" hidden href="imagens/hmpcf-desktop.webp" data-grupo="hmpcf" data-legenda="HMPCF: sistema no computador da recepção" data-alt="Tela do HMPCF no computador"></a>
+                    <a class="ampliar" hidden href="imagens/hmpcf-mobile.webp" data-grupo="hmpcf" data-legenda="HMPCF: consulta da diretoria no celular" data-alt="Tela do HMPCF no celular"></a>
+                    <a class="ampliar" hidden href="imagens/hmpcf-relatorio.webp" data-grupo="hmpcf" data-legenda="HMPCF: relatório em PDF" data-alt="Página do relatório em PDF do HMPCF"></a>
+                </div>
+            </article>
+
+            <!-- Cartões: mesma ordem interna em todos (print, status, título,
+                 texto, resultados, stack, nota, links). -->
+            <ul class="grade-projetos">
+
+                <!-- NÃO usar o print 12-admin: mostra telefone e endereço que
+                     podem ser do bar real. -->
+                <li class="cartao">
+                    <a class="ampliar" href="imagens/barrioerp-mesas.webp" data-grupo="barrioerp" data-legenda="BarrioERP: mapa de mesas">
+                        <img src="imagens/barrioerp-mesas.webp" width="1440" height="900" loading="lazy" alt="Mapa de mesas do BarrioERP: vinte mesas com status de livre, ocupada ou aguardando conta.">
+                    </a>
+                    <p class="legenda">Mapa de mesas <a class="ampliar-texto" href="imagens/barrioerp-comanda.webp" data-grupo="barrioerp" data-legenda="BarrioERP: comanda aberta">Ver comanda</a></p>
+                    <p class="status">SaaS multi-tenant</p>
+                    <h3 class="titulo-projeto">BarrioERP</h3>
+                    <p class="descricao">ERP para restaurantes em que vários estabelecimentos usam a mesma instalação e cada um só enxerga os próprios dados.</p>
+                    <ul class="resultados">
+                        <li>Isolamento dos dados de cada estabelecimento no back-end.</li>
+                        <li>Permissões por função (RBAC).</li>
+                        <li>Optimistic locking nas comandas, para edições simultâneas não corromperem valores.</li>
+                    </ul>
+                    <p class="stack">FastAPI, SQLAlchemy 2.0, PostgreSQL, React, TypeScript, Docker</p>
+                    <!-- Repositório privado: link do GitHub daria 404. -->
+                    <p class="nota">Código privado, demonstração sob pedido. A mesma arquitetura está aberta no <a href="#chapa-delivery">Chapa Delivery</a>.</p>
                 </li>
 
+                <li class="cartao">
+                    <a class="ampliar" href="imagens/cotrip-quadro.webp" data-grupo="cotrip" data-legenda="CoTrip: quadro de viagens">
+                        <img src="imagens/cotrip-quadro.webp" width="1440" height="1000" loading="lazy" alt="Quadro do CoTrip: linha do tempo por ano com cartões de viagem, status e orçamento estimado.">
+                    </a>
+                    <p class="legenda">Quadro de viagens <a class="ampliar-texto" href="imagens/cotrip-compartilhar.webp" data-grupo="cotrip" data-legenda="CoTrip: convite de membros">Ver convite</a></p>
+                    <p class="status"><span class="ponto ponto-ativo" aria-hidden="true"></span>Ao vivo</p>
+                    <h3 class="titulo-projeto">CoTrip</h3>
+                    <p class="descricao">Quadro para planejar viagens em grupo, da ideia à viagem feita, com época, orçamento por pessoa e anotações.</p>
+                    <ul class="resultados">
+                        <li>Contas próprias e quadros compartilhados por convite.</li>
+                        <li>Isolamento entre quadros validado no servidor a cada requisição.</li>
+                        <li>Publicado na Vercel, com conta de demonstração aberta.</li>
+                    </ul>
+                    <p class="stack">Next.js 15, TypeScript, React 19, Prisma, PostgreSQL, Auth.js, Zod</p>
+                    <!-- Conta semeada no banco de produção. Se eu limpar o banco,
+                         apagar este trecho junto. -->
+                    <div class="nota demo">Entre sem cadastro:
+                        <button type="button" class="copiavel" data-copiar="demo@cotrip.app" aria-label="Copiar demo@cotrip.app"><code>demo@cotrip.app</code><span class="troca"><span><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg></span><span aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></span></button>
+                        <button type="button" class="copiavel" data-copiar="demo1234" aria-label="Copiar demo1234"><code>demo1234</code><span class="troca"><span><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg></span><span aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></span></button>
+                    </div>
+                    <div class="links-projeto">
+                        <a href="https://cotrip-chi.vercel.app" target="_blank" rel="noopener noreferrer">Ver ao vivo</a>
+                        <a href="https://github.com/fabiogomes95/cotrip" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+                    </div>
+                </li>
+
+                <!-- O id é o destino do link na nota do BarrioERP. -->
+                <li class="cartao" id="chapa-delivery">
+                    <p class="status">Protótipo</p>
+                    <h3 class="titulo-projeto">Chapa Delivery</h3>
+                    <p class="descricao">Delivery próprio para hamburgueria: o cliente pede pelo celular, paga com Pix e acompanha o pedido em tempo real.</p>
+                    <ul class="resultados">
+                        <li>Preço sempre recalculado no back-end, garantido por teste.</li>
+                        <li>Pix confirmado na API do gateway, nunca só pelo webhook.</li>
+                        <li>Painel da cozinha em tempo real, com controle de concorrência entre atendentes.</li>
+                    </ul>
+                    <p class="stack">FastAPI, PostgreSQL, Alembic, React 19, TypeScript, Tailwind CSS, SSE, Mercado Pago, pytest</p>
+                    <div class="links-projeto">
+                        <a href="https://github.com/fabiogomes95/chapa-delivery" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+                    </div>
+                </li>
+
+                <!-- Em uso na recepção do CadÚnico desde 10/12/2026. -->
+                <li class="cartao">
+                    <p class="status"><span class="ponto ponto-ativo" aria-hidden="true"></span>Em produção</p>
+                    <h3 class="titulo-projeto">Controle de Atendimentos do Cadastro Único</h3>
+                    <p class="descricao">Aplicativo desktop que substitui a planilha do Word na recepção do Cadastro Único de Extremoz/RN, com histórico por pessoa e relatórios em Excel.</p>
+                    <ul class="resultados">
+                        <li>Funciona offline, com o banco em um único arquivo.</li>
+                        <li>Gravação atômica e backup diário, para não perder dados se faltar energia.</li>
+                        <li>Trava de instância única, para uma janela não sobrescrever a outra.</li>
+                    </ul>
+                    <p class="stack">Electron, JavaScript, SQLite, sql.js, Excel/CSV</p>
+                    <div class="links-projeto">
+                        <a href="https://github.com/fabiogomes95/cadunico-extremoz" target="_blank" rel="noopener noreferrer">Ver no GitHub</a>
+                    </div>
+                </li>
+            </ul>
+
+            <h3 class="subtitulo">Outros projetos e estudos</h3>
+            <ul class="lista-projetos">
+                <!-- releases/latest abre sempre a versão mais nova. -->
+                <li class="linha-projeto">
+                    <h4>io.legenda</h4>
+                    <p>Baixa e sincroniza legendas no Linux</p>
+                    <p class="stack">Rust, Tauri, React</p>
+                    <div class="links-projeto">
+                        <a class="ampliar-texto" href="imagens/iolegenda-episodios.webp" data-grupo="iolegenda" data-legenda="io.legenda: sincronia de cada episódio">Ver tela</a>
+                        <a href="https://github.com/fabiogomes95/iolegenda/releases/latest" target="_blank" rel="noopener noreferrer">Baixar</a>
+                        <a href="https://github.com/fabiogomes95/iolegenda" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </li>
+                <li class="linha-projeto">
+                    <h4>Luma Control</h4>
+                    <p>Tela inicial de TVs LG, em desenvolvimento</p>
+                    <p class="stack">Rust, Tauri, React</p>
+                    <div class="links-projeto">
+                        <a href="https://github.com/fabiogomes95/luma-control" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </li>
+                <!-- O app gratuito do Streamlit hiberna: abrir antes de divulgar. -->
+                <li class="linha-projeto">
+                    <h4>Análise Preditiva de Evasão Acadêmica</h4>
+                    <p>Projeto em grupo; fiz a engenharia de dados</p>
+                    <p class="stack">Python, Pandas, Streamlit</p>
+                    <div class="links-projeto">
+                        <a href="https://senac-pi-grupo03-2026.streamlit.app/" target="_blank" rel="noopener noreferrer">Dashboard</a>
+                        <a href="https://github.com/Senac-EAD-PTI-Grupo/senac-pi-grupo03-2026" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </li>
+                <li class="linha-projeto">
+                    <h4>Sheet2Zap MVP</h4>
+                    <p>Catálogo em planilha, com pedido pelo WhatsApp</p>
+                    <p class="stack">Flask, Google Sheets</p>
+                    <div class="links-projeto">
+                        <a href="https://github.com/fabiogomes95/Sheet2Zap-MVP" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </li>
+                <li class="linha-projeto">
+                    <h4>Sanji.Fit</h4>
+                    <p>Landing page responsiva, trabalho de disciplina</p>
+                    <p class="stack">HTML, CSS</p>
+                    <div class="links-projeto">
+                        <a href="https://fabiogomes95.github.io/landing-page-sanji-fit/" target="_blank" rel="noopener noreferrer">Ao vivo</a>
+                        <a href="https://github.com/fabiogomes95/landing-page-sanji-fit" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </li>
+                <li class="linha-projeto">
+                    <h4>Driver POS80 para Arch Linux</h4>
+                    <p>Pacote para impressora térmica Zijiang</p>
+                    <p class="stack">PKGBUILD, CUPS</p>
+                    <div class="links-projeto">
+                        <a href="https://github.com/fabiogomes95/zijiang-pos80-aur-driver" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Só colocar aqui o que eu consigo sustentar numa entrevista. -->
+        <section id="experiencia" class="secao">
+            <h2 class="titulo-secao">Experiência</h2>
+            <ol class="linha-tempo">
                 <li class="item-tempo">
-                    <h3 class="cargo-tempo">Técnico de Manutenção e Suporte em Informática</h3>
-                    <p class="empresa-tempo">Prefeitura Municipal de Extremoz — Extremoz/RN</p>
-                    <p class="periodo-tempo">março de 2021 — abril de 2025</p>
-                    <p class="descricao-tempo">
-                        Suporte técnico e infraestrutura nas unidades da prefeitura: manutenção
-                        e configuração de estações de trabalho, instalação e manutenção de redes
-                        locais e atendimento ao usuário nas demandas técnicas do dia a dia.
-                    </p>
+                    <p class="periodo">2025 — atual</p>
+                    <div>
+                        <h3 class="titulo-projeto">Supervisor de Setor de Informática e Tecnologia</h3>
+                        <p class="descricao">Prefeitura Municipal de Extremoz, RN</p>
+                        <ul class="resultados">
+                            <li>Automatizei o faturamento ambulatorial do SUS, que antes era montado manualmente.</li>
+                            <li>Eliminei o passivo de digitação manual de dezenas de milhares de registros.</li>
+                            <li>Entreguei um painel em tempo real para a gestão do hospital.</li>
+                            <li>Troquei as planilhas da recepção por um sistema web.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="item-tempo">
+                    <p class="periodo">2021 — 2025</p>
+                    <div>
+                        <h3 class="titulo-projeto">Técnico de Manutenção e Suporte em Informática</h3>
+                        <p class="descricao">Prefeitura Municipal de Extremoz, RN</p>
+                        <ul class="resultados">
+                            <li>Manutenção e configuração das estações de trabalho das unidades da prefeitura.</li>
+                            <li>Instalação e manutenção de redes locais.</li>
+                            <li>Atendimento aos usuários nas demandas técnicas do dia a dia.</li>
+                        </ul>
+                    </div>
+                </li>
+                <li class="item-tempo">
+                    <p class="periodo">2025 — 2027</p>
+                    <div>
+                        <h3 class="titulo-projeto">Análise e Desenvolvimento de Sistemas</h3>
+                        <p class="descricao">Centro Universitário Senac, tecnólogo em curso</p>
+                    </div>
                 </li>
             </ol>
         </section>
 
-        <section id="habilidades" class="secao-habilidades">
-            <h2 class="titulo-secao">Habilidades e Ferramentas</h2>
+        <section id="habilidades" class="secao">
+            <h2 class="titulo-secao">Stack</h2>
+            <dl class="matriz">
+                <div><dt>Back-end &amp; Dados</dt><dd>Python, FastAPI, Flask, SQLAlchemy, Alembic, PostgreSQL, Pandas</dd></div>
+                <div><dt>Front-end</dt><dd>TypeScript, React, Next.js, Tailwind CSS</dd></div>
+                <div><dt>Infraestrutura &amp; Qualidade</dt><dd>Linux, Docker, Git, GitHub Actions, pytest</dd></div>
+                <div><dt>Fluxo com IA</dt><dd>Claude, NotebookLM</dd></div>
+            </dl>
+        </section>
 
-            <!-- Essa div é o container da grade. O CSS transforma ELA em grid
-                 e cada filho direto vira uma célula sozinho.
-                 Pra somar uma categoria: copiar um bloco inteiro abaixo. O grid
-                 se reorganiza sozinho, não preciso mexer em CSS nenhum. -->
-            <div class="grade-habilidades">
-                <!-- Categoria 1 — as outras seguem o mesmo molde: h3 + ul -->
-                <div class="categoria-habilidade">
-                    <h3 class="titulo-categoria">Back-end & Lógica</h3>
-                    <ul class="lista-habilidades">
-                        <li>Python (FastAPI, Flask)</li>
-                        <li>Pandas & Análise de Dados</li>
-                        <li>Scripts de Automação</li>
-                    </ul>
-                </div>
-
-                <!-- Categoria 2 -->
-                <div class="categoria-habilidade">
-                    <h3 class="titulo-categoria">Front-end</h3>
-                    <ul class="lista-habilidades">
-                        <!-- Só o que está entregue nos projetos acima
-                             (CoTrip: Next.js + TS; BarrioERP: React + TS). -->
-                        <li>TypeScript &amp; JavaScript (ES6+)</li>
-                        <li>React &amp; Next.js</li>
-                        <li>HTML5, CSS3 &amp; TailwindCSS</li>
-                    </ul>
-                </div>
-
-                <!-- Categoria 3 -->
-                <div class="categoria-habilidade">
-                    <h3 class="titulo-categoria">Infraestrutura & SO</h3>
-                    <ul class="lista-habilidades">
-                        <li>GNU/Linux (Uso avançado/Desktop)</li>
-                        <li>Docker & Banco de Dados (PostgreSQL)</li>
-                        <li>Git & GitHub Actions</li>
-                    </ul>
-                </div>
-
-                <!-- Categoria 4 — meu diferencial, manter em destaque -->
-                <div class="categoria-habilidade">
-                    <h3 class="titulo-categoria">AI Coding & Workflow</h3>
-                    <ul class="lista-habilidades">
-                        <li>Claude (AI Pair Programming)</li>
-                        <li>NotebookLM (Análise e estruturação)</li>
-                        <li>VS Code</li>
-                    </ul>
+        <section id="contato" class="secao contato">
+            <div>
+                <h2 class="titulo-secao">Contato</h2>
+                <p class="descricao">Aberto a oportunidades em back-end, Python e automação.</p>
+                <div class="acoes">
+                    <a href="mailto:fabiogsilva@disroot.org" class="botao" data-copiar="fabiogsilva@disroot.org"><span class="troca"><span><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></svg></span><span aria-hidden="true"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></span><span class="troca"><span>Copiar e-mail</span><span aria-hidden="true">Copiado!</span></span></a>
+                    <a href="https://www.linkedin.com/in/fabiogsilva95/" target="_blank" rel="noopener noreferrer" class="botao">LinkedIn</a>
+                    <a href="https://github.com/fabiogomes95" target="_blank" rel="noopener noreferrer" class="botao">GitHub</a>
+                    <a href="curriculo-fabio-gomes.pdf" download class="botao"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></svg>Currículo (PDF)</a>
                 </div>
             </div>
-        </section>
 
-        <section id="projetos" class="secao-projetos">
-            <h2 class="titulo-secao">Projetos</h2>
-
-            <!-- A seção tem DOIS níveis de propósito:
-                   1. "Em destaque": sistemas reais (produção, ao vivo, SaaS,
-                      dados). Cartão largo, selo, prints, lista de destaques.
-                   2. "Outros projetos e estudos": exercícios de curso e MVPs.
-                      Grade compacta, sem selo, peso visual menor.
-                 Motivo: com tudo no mesmo tamanho, a landing page de curso
-                 "valia" o mesmo que o sistema do hospital. Agora não.
-                 Como os subtítulos são <h3>, os títulos dos cartões viraram
-                 <h4> (hierarquia de títulos não pode pular nível). O visual
-                 vem da classe .titulo-projeto, então a troca não muda nada. -->
-            <h3 class="subtitulo-projetos">Em destaque</h3>
-
-            <!-- Usei <ul> e não um monte de <div> porque isso É uma lista de
-                 itens equivalentes. Leitor de tela anuncia "lista com 6 itens". -->
-            <ul class="grade-projetos">
-
-                <!-- ============ HMPCF ============ -->
-                <li class="cartao-projeto cartao-destaque">
-                    <span class="selo-destaque">Em produção</span>
-                    <h4 class="titulo-projeto">HMPCF Automation System</h4>
-                    <p class="descricao-projeto">
-                        Sistema interno em produção no Hospital Municipal Pres. Café Filho, em
-                        Extremoz/RN. Reúne recepção digital, painel gerencial e faturamento
-                        ambulatorial do SUS em uma única aplicação, com menu por perfil
-                        (recepção, faturamento e TI) e usada diariamente pela equipe do hospital.
-                    </p>
-                    <!-- Lista de impacto: é o que o recrutador lê primeiro.
-                         Regra pra escrever item novo: começar com VERBO no
-                         passado e dizer o resultado, não a tecnologia (ela já
-                         está nas tags). Tudo aqui conferido no README do repo. -->
-                    <ul class="destaques-projeto">
-                        <li>Automatizou a geração do arquivo BPA-I do faturamento ambulatorial, validado byte a byte contra o layout do DATASUS.</li>
-                        <li>Eliminou o passivo de digitação manual de dezenas de milhares de registros.</li>
-                        <li>Entregou um painel gerencial em tempo real, incluindo a saúde dos backups para a TI.</li>
-                        <li>Garantiu rastreabilidade e recuperação: toda escrita é auditada e o backup noturno é criptografado, com restauração testada.</li>
-                        <li>Manteve a qualidade com testes em pytest rodando a cada push no GitHub Actions.</li>
-                    </ul>
-
-                    <!-- PRINTS DO HMPCF: mesma estrutura do CoTrip, pronta pra usar.
-                         Deixei comentada porque cartão com "imagem em breve" num
-                         portfólio passa impressão de coisa inacabada.
-                         Pra ativar:
-                           1. Tirar os prints e ANONIMIZAR (nome de paciente, CPF,
-                              CNS, prontuário: borrar ou usar dados fictícios).
-                              Sistema de hospital, isso não é opcional.
-                           2. Converter pra .webp com 1440px de largura e salvar em
-                              imagens/hmpcf-painel.webp e imagens/hmpcf-recepcao.webp
-                           3. Conferir o height real da imagem e ajustar abaixo.
-                           4. Tirar a abertura e o fechamento deste comentário.
-                           5. Fazer o mesmo no en/index.html (lá o caminho é ../imagens/).
-                    <div class="prints-projeto">
-                        <img src="imagens/hmpcf-painel.webp" width="1440" height="900" loading="lazy"
-                             alt="Painel gerencial do HMPCF com os atendimentos do dia em tempo real.">
-                        <img src="imagens/hmpcf-recepcao.webp" width="1440" height="900" loading="lazy"
-                             alt="Tela da recepção digital do HMPCF com a ficha de atendimento.">
-                    </div>
-                    -->
-
-                    <!-- Stack conferida no README do repositório em 09/12/2026.
-                         O Streamlit e o Docker SAÍRAM: o sistema antigo em Streamlit
-                         foi aposentado em 12/11/2026 (tag legado-streamlit) e o
-                         servidor roda como serviço do Windows, sem Docker.
-                         Firebird = banco do BPA Magnético, nos notebooks do faturamento. -->
-                    <ul class="tags-projeto">
-                        <li>FastAPI</li>
-                        <li>PostgreSQL 16</li>
-                        <li>Alembic</li>
-                        <li>React</li>
-                        <li>Vite</li>
-                        <li>Firebird</li>
-                        <li>pytest</li>
-                        <li>GitHub Actions</li>
-                        <li>BPA/SUS</li>
-                    </ul>
-                    <!-- Todo link externo leva target="_blank" + rel="noopener noreferrer".
-                         O rel é trava de segurança: sem ele a página aberta consegue
-                         mexer na minha aba original (window.opener). -->
-                    <div class="acoes-projeto">
-                        <a href="https://github.com/fabiogomes95/HMPCF-Automation-System" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
-                    </div>
-                </li>
-
-                <!-- ============ CoTrip ============ -->
-                <li class="cartao-projeto cartao-destaque">
-                    <span class="selo-destaque">Ao vivo</span>
-                    <h4 class="titulo-projeto">CoTrip: quadro de viagens compartilhado</h4>
-                    <p class="descricao-projeto">
-                        Aplicação full-stack para planejar viagens em grupo. Cada viagem percorre um
-                        fluxo de status (Ideia → Planejando → Reservado → Feita), com época, orçamento
-                        por pessoa e anotações.
-                    </p>
-                    <ul class="destaques-projeto">
-                        <li>Contas próprias e quadros compartilhados por convite.</li>
-                        <li>Isolamento multi-tenant validado no servidor a cada requisição.</li>
-                        <li>Publicado na Vercel com conta de demonstração aberta.</li>
-                    </ul>
-                    <!-- Prints em .webp, 1440px de largura: ~50 KB cada, contra ~350 KB
-                         do PNG original. O width/height declarado reserva o espaço antes
-                         da imagem chegar, então a página não "pula" durante o load. -->
-                    <div class="prints-projeto">
-                        <img src="imagens/cotrip-quadro.webp" width="1440" height="1000" loading="lazy"
-                             alt="Quadro do CoTrip: linha do tempo por ano com cartões de viagem, status e orçamento estimado.">
-                        <img src="imagens/cotrip-compartilhar.webp" width="1440" height="1000" loading="lazy"
-                             alt="Janela de compartilhamento do quadro, listando os membros e o campo para convidar alguém por email.">
-                    </div>
-                    <ul class="tags-projeto">
-                        <li>Next.js 15</li>
-                        <li>TypeScript</li>
-                        <li>React 19</li>
-                        <li>Prisma</li>
-                        <li>PostgreSQL</li>
-                        <li>Auth.js</li>
-                        <li>Zod</li>
-                    </ul>
-                    <div class="acoes-projeto">
-                        <a href="https://cotrip-chi.vercel.app" target="_blank" rel="noopener noreferrer" class="botao-demo">Ver ao vivo</a>
-                        <a href="https://github.com/fabiogomes95/cotrip" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
-                    </div>
-                    <!-- Conta de demonstração semeada no banco de produção. Se um dia
-                         eu limpar esse banco, apagar esta linha junto. -->
-                    <p class="nota-demo">Entre sem cadastro: <code>demo@cotrip.app</code> · senha <code>demo1234</code></p>
-                </li>
-
-                <!-- ============ BarrioERP ============ -->
-                <li class="cartao-projeto cartao-destaque">
-                    <span class="selo-destaque">SaaS Multi-tenant</span>
-                    <h4 class="titulo-projeto">BarrioERP</h4>
-                    <p class="descricao-projeto">
-                        ERP para gestão de restaurantes no modelo SaaS: vários estabelecimentos na
-                        mesma instalação, cada um enxergando apenas os próprios dados. Back-end
-                        assíncrono em FastAPI e PostgreSQL, front-end em React, tudo em Docker.
-                    </p>
-                    <ul class="destaques-projeto">
-                        <li>Isolamento multi-tenant: os dados de cada estabelecimento ficam separados no back-end.</li>
-                        <li>Controle de acesso por papéis (RBAC), com permissões definidas por função.</li>
-                        <li>Optimistic locking nas comandas, evitando que duas edições simultâneas corrompam valores.</li>
-                    </ul>
-
-                    <!-- Prints tirados de ~/Documentos/BarrioERP-prints/desktop-escuro
-                         (02-mesas e 04-comanda), convertidos pra .webp. Escolhi o tema
-                         escuro porque conversa com o fundo do site. Dados fictícios.
-                         NÃO usar o 12-admin: mostra telefone e endereço que podem
-                         ser do bar real. -->
-                    <div class="prints-projeto">
-                        <img src="imagens/barrioerp-mesas.webp" width="1440" height="900" loading="lazy"
-                             alt="Mapa de mesas do BarrioERP: vinte mesas com status de livre, ocupada ou aguardando conta.">
-                        <img src="imagens/barrioerp-comanda.webp" width="1440" height="900" loading="lazy"
-                             alt="Comanda aberta no BarrioERP com os itens pedidos, o status de cada um na cozinha e o total com taxa de serviço.">
-                    </div>
-
-                    <ul class="tags-projeto">
-                        <li>FastAPI</li>
-                        <li>SQLAlchemy 2.0</li>
-                        <li>PostgreSQL</li>
-                        <li>React</li>
-                        <li>TypeScript</li>
-                        <li>Docker</li>
-                        <li>RBAC</li>
-                    </ul>
-                    <!-- Repositório PRIVADO: botão do GitHub daria 404 pra quem não
-                         sou eu. No lugar, aviso discreto e ponte pro Chapa Delivery,
-                         que é público e usa a mesma arquitetura.
-                         Se um dia eu abrir o repo, voltar o botão (copiar do HMPCF). -->
-                    <p class="nota-demo">Código em repositório privado, com demonstração sob pedido. A mesma arquitetura está aberta no <a href="#chapa-delivery" class="link-nota">Chapa Delivery</a>.</p>
-                </li>
-
-                <!-- ============ Chapa Delivery ============ -->
-                <!-- O id existe pro link da nota do BarrioERP ter destino. -->
-                <li class="cartao-projeto cartao-destaque" id="chapa-delivery">
-                    <span class="selo-destaque">Protótipo</span>
-                    <h4 class="titulo-projeto">Chapa Delivery</h4>
-                    <p class="descricao-projeto">
-                        Delivery próprio para hamburgueria: o cliente monta o pedido pelo celular, paga
-                        com Pix e acompanha o status em tempo real, enquanto a loja recebe tudo num
-                        painel com alerta sonoro e comanda impressa. Derivado do BarrioERP, com a mesma
-                        arquitetura em camadas e código aberto.
-                    </p>
-                    <ul class="destaques-projeto">
-                        <li>Preço sempre recalculado no back-end: o navegador envia só ids e quantidades, garantido por teste.</li>
-                        <li>Pix confirmado consultando a API do gateway, nunca só pelo webhook, que também tem a assinatura validada.</li>
-                        <li>Painel da cozinha em tempo real via SSE e LISTEN/NOTIFY do PostgreSQL.</li>
-                        <li>Controle de concorrência para que dois atendentes não sobrescrevam o mesmo pedido.</li>
-                    </ul>
-                    <ul class="tags-projeto">
-                        <li>FastAPI</li>
-                        <li>PostgreSQL</li>
-                        <li>Alembic</li>
-                        <li>React 19</li>
-                        <li>TypeScript</li>
-                        <li>TailwindCSS</li>
-                        <li>SSE</li>
-                        <li>Mercado Pago</li>
-                        <li>pytest</li>
-                    </ul>
-                    <div class="acoes-projeto">
-                        <a href="https://github.com/fabiogomes95/chapa-delivery" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
-                    </div>
-                </li>
-
-                <!-- ============ CadÚnico ============ -->
-                <!-- Entrou em uso na recepção do CadÚnico em 10/12/2026. -->
-                <li class="cartao-projeto cartao-destaque">
-                    <span class="selo-destaque">Em produção</span>
-                    <h4 class="titulo-projeto">Controle de Atendimentos do Cadastro Único</h4>
-                    <p class="descricao-projeto">
-                        Aplicativo desktop que substitui a planilha do Word usada na recepção do
-                        Cadastro Único de Extremoz/RN. Registra cada atendimento, mostra o histórico
-                        da pessoa no ano e gera relatórios por período e tipo, com exportação para Excel.
-                    </p>
-                    <ul class="destaques-projeto">
-                        <li>Funciona totalmente offline, com banco SQLite em arquivo único no computador da recepção.</li>
-                        <li>Gravação atômica e backup automático diário, para não perder dados numa queda de energia.</li>
-                        <li>Trava de instância única, impedindo que duas janelas sobrescrevam o mesmo banco.</li>
-                    </ul>
-                    <ul class="tags-projeto">
-                        <li>Electron</li>
-                        <li>JavaScript</li>
-                        <li>SQLite</li>
-                        <li>sql.js</li>
-                        <li>Excel/CSV</li>
-                    </ul>
-                    <div class="acoes-projeto">
-                        <a href="https://github.com/fabiogomes95/cadunico-extremoz" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
-                    </div>
-                </li>
-
-                <!-- ============ Evasão acadêmica ============ -->
-                <li class="cartao-projeto cartao-destaque">
-                    <span class="selo-destaque">Ciência de Dados</span>
-                    <h4 class="titulo-projeto">Análise Preditiva de Evasão Acadêmica</h4>
-                    <p class="descricao-projeto">
-                        Projeto em grupo para identificar padrões de abandono universitário. Fiquei com
-                        a engenharia de dados: extração, limpeza e tratamento da base com Python e
-                        Pandas, alimentando um dashboard interativo em Streamlit.
-                    </p>
-                    <ul class="tags-projeto">
-                        <li>Python</li>
-                        <li>Pandas</li>
-                        <li>Jupyter</li>
-                        <li>Streamlit</li>
-                    </ul>
-                    <!-- App gratuito do Streamlit Community Cloud hiberna depois
-                         de alguns dias sem acesso: quem clica vê uma tela de
-                         "acordando" por ~30s antes do dashboard. Abrir o link de
-                         vez em quando mantém ele desperto. -->
-                    <div class="acoes-projeto">
-                        <a href="https://senac-pi-grupo03-2026.streamlit.app/" target="_blank" rel="noopener noreferrer" class="botao-demo">Ver dashboard</a>
-                        <a href="https://github.com/Senac-EAD-PTI-Grupo/senac-pi-grupo03-2026" target="_blank" rel="noopener noreferrer" class="botao-projeto">Ver no GitHub</a>
-                    </div>
-                </li>
-            </ul>
-
-            <!-- Segundo nível: estudos. Mesma classe .cartao-projeto (pra animação
-                 de entrada do script.js continuar pegando), mais o modificador
-                 .cartao-compacto que encolhe padding, fonte e botões.
-                 Pra promover um estudo a destaque: mover o <li> pra lista de cima,
-                 trocar .cartao-compacto por .cartao-destaque e pôr um selo. -->
-            <h3 class="subtitulo-projetos">Outros projetos e estudos</h3>
-            <p class="intro-estudos">Exercícios de curso e MVPs, mantidos aqui como registro de evolução.</p>
-
-            <ul class="grade-projetos grade-estudos">
-                <li class="cartao-projeto cartao-compacto">
-                    <h4 class="titulo-projeto">Sheet2Zap MVP</h4>
-                    <p class="descricao-projeto">
-                        Catálogo que lê os produtos de uma planilha do Google Sheets e envia o pedido
-                        formatado para o WhatsApp da lojista. Sem banco nem painel admin.
-                    </p>
-                    <!-- Não é "Google Sheets API": a planilha é publicada como CSV
-                         e o app lê direto. Conferido no README. -->
-                    <ul class="tags-projeto">
-                        <li>Flask</li>
-                        <li>Google Sheets</li>
-                        <li>WhatsApp</li>
-                    </ul>
-                    <div class="acoes-projeto">
-                        <a href="https://github.com/fabiogomes95/Sheet2Zap-MVP" target="_blank" rel="noopener noreferrer" class="botao-projeto">GitHub</a>
-                    </div>
-                </li>
-
-                <li class="cartao-projeto cartao-compacto">
-                    <h4 class="titulo-projeto">Sanji.Fit</h4>
-                    <p class="descricao-projeto">
-                        Landing page responsiva feita na disciplina de desenvolvimento web, com HTML
-                        semântico e CSS puro, sem bibliotecas.
-                    </p>
-                    <ul class="tags-projeto">
-                        <li>HTML5</li>
-                        <li>CSS3</li>
-                        <li>Flexbox</li>
-                    </ul>
-                    <div class="acoes-projeto">
-                        <a href="https://fabiogomes95.github.io/landing-page-sanji-fit/" target="_blank" rel="noopener noreferrer" class="botao-demo">Ao vivo</a>
-                        <a href="https://github.com/fabiogomes95/landing-page-sanji-fit" target="_blank" rel="noopener noreferrer" class="botao-projeto">GitHub</a>
-                    </div>
-                </li>
-
-                <li class="cartao-projeto cartao-compacto">
-                    <h4 class="titulo-projeto">Driver POS80 para Arch Linux</h4>
-                    <p class="descricao-projeto">
-                        Pacote AUR que adapta o driver CUPS da impressora térmica Zijiang do modelo
-                        POS58 para o POS80.
-                    </p>
-                    <ul class="tags-projeto">
-                        <li>Arch Linux</li>
-                        <li>PKGBUILD</li>
-                        <li>CUPS</li>
-                    </ul>
-                    <div class="acoes-projeto">
-                        <a href="https://github.com/fabiogomes95/zijiang-pos80-aur-driver" target="_blank" rel="noopener noreferrer" class="botao-projeto">GitHub</a>
-                    </div>
-                </li>
-            </ul>
-        </section>
-
-        <section id="contato" class="secao-contato">
-            <h2 class="titulo-secao">Contato</h2>
-            <p class="texto-contato">
-                Aberto a oportunidades em desenvolvimento back-end, Python e automação.
-                Entre em contato pelo formulário abaixo ou pelos canais diretos no rodapé.
-            </p>
-
-            <!-- Segunda chance de baixar o currículo: quem rolou até aqui está
-                 interessado, e nem todo mundo viu o botão lá no topo. -->
-            <a href="curriculo-fabio-gomes.pdf" download class="botao-curriculo botao-curriculo-contato">
-                Baixar currículo (PDF)
-            </a>
-
-            <!--
-                O action aponta pro Formspree (site estático não processa envio sozinho).
-                Se eu trocar de conta/formulário, é só mudar o ID no final da URL.
-
-                Importante: este form funciona SEM JavaScript. O navegador envia
-                sozinho e o Formspree mostra a página de obrigado dele.
-                O script.js só melhora isso: intercepta o envio e mostra o retorno
-                aqui mesmo, sem sair do site. Se o JS quebrar, o form continua vivo.
-            -->
-            <form class="formulario-contato" id="formulario-contato"
-                  action="https://formspree.io/f/mvkoqzdr" method="POST">
-
-                <div class="campo-formulario">
-                    <!-- O "for" do label tem que bater com o "id" do input.
-                         É isso que faz clicar no texto focar o campo, e é assim
-                         que leitor de tela sabe qual rótulo é de qual campo. -->
+            <!-- Funciona sem JavaScript: o navegador envia direto ao Formspree.
+                 O script.js só mostra o retorno aqui mesmo, sem sair da página.
+                 O name="email" vira o Responder-Para: não renomear. -->
+            <form class="formulario" id="formulario-contato" action="https://formspree.io/f/mvkoqzdr" method="POST">
+                <div class="campo">
                     <label for="campo-nome">Nome</label>
-                    <input type="text" id="campo-nome" name="nome" required>
+                    <input type="text" id="campo-nome" name="nome" autocomplete="name" required>
                 </div>
-
-                <div class="campo-formulario">
+                <div class="campo">
                     <label for="campo-email">E-mail</label>
-                    <!-- type="email" faz o navegador validar o formato sozinho e
-                         abre o teclado com @ no celular.
-                         O name="email" o Formspree reconhece e usa como Responder-Para,
-                         então eu respondo direto na minha caixa. Não renomear. -->
-                    <input type="email" id="campo-email" name="email" required>
+                    <input type="email" id="campo-email" name="email" autocomplete="email" required>
                 </div>
-
-                <div class="campo-formulario">
+                <div class="campo campo-largo">
                     <label for="campo-mensagem">Mensagem</label>
-                    <textarea id="campo-mensagem" name="mensagem" rows="6" required></textarea>
+                    <textarea id="campo-mensagem" name="mensagem" rows="4" required></textarea>
                 </div>
-
-                <!-- Assunto do e-mail que chega pra mim. Sem isso vem um genérico. -->
                 <input type="hidden" name="_subject" value="Novo contato pelo portfólio">
-
-                <!-- Armadilha antispam ("honeypot"): campo escondido por CSS.
-                     Humano não vê, então nunca preenche. Robô de spam preenche
-                     tudo que encontra — e aí o Formspree descarta o envio.
-                     O nome _gotcha é reconhecido por eles, não inventar outro. -->
-                <input type="text" name="_gotcha" class="campo-armadilha" tabindex="-1" autocomplete="off">
-
-                <button type="submit" class="botao-enviar">Enviar mensagem</button>
-
-                <!-- role="status" faz o leitor de tela anunciar o texto quando ele
-                     muda, sem roubar o foco de onde a pessoa está. -->
+                <!-- Armadilha antispam do Formspree: só robô preenche. -->
+                <input type="text" name="_gotcha" class="campo-armadilha" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <button type="submit" class="botao botao-enviar">Enviar mensagem</button>
                 <p class="retorno-formulario" id="retorno-formulario" role="status"></p>
             </form>
         </section>
-
     </main>
 
-    <footer class="rodape-principal">
-        <p>Desenvolvido por Fábio Gomes.</p>
-        <div class="links-contato">
-            <a href="https://github.com/fabiogomes95" target="_blank" rel="noopener noreferrer" class="link-rodape">GitHub</a>
-            <a href="https://www.linkedin.com/in/fabiogsilva95/" target="_blank" rel="noopener noreferrer" class="link-rodape">LinkedIn</a>
-            <!-- mailto não leva target="_blank" — só abriria uma aba em branco à toa. -->
-            <a href="mailto:fabiogsilva@disroot.org" class="link-rodape">E-mail</a>
-        </div>
+    <footer class="rodape">
+        <p class="largura">Desenvolvido por Fábio Gomes, em HTML, CSS e JavaScript puro.</p>
     </footer>
 
-    <!-- Voltar ao topo. É um link comum pra #topo, então funciona mesmo sem JS
-         (o script só cuida de escondê-lo quando já estou no topo).
-         O aria-label existe porque o conteúdo é só uma seta: leitor de tela
-         anunciaria "seta pra cima", que não diz nada. -->
-    <a href="#topo" class="botao-topo" id="botao-topo" aria-label="Voltar ao topo">↑</a>
+    <!-- Lightbox. <dialog> nativo: Esc, foco preso e retorno do foco vêm do
+         navegador. O script.js só troca a imagem e a legenda. -->
+    <dialog class="lightbox" id="lightbox" aria-label="Imagem ampliada">
+        <figure>
+            <img alt="">
+            <figcaption>
+                <span class="lightbox-legenda"></span>
+                <span class="lightbox-acoes">
+                    <button type="button" class="botao botao-icone" data-passo="-1" aria-label="Imagem anterior"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                    <button type="button" class="botao botao-icone" data-passo="1" aria-label="Próxima imagem"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                    <button type="button" class="botao botao-icone" data-fechar aria-label="Fechar"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+                </span>
+            </figcaption>
+        </figure>
+    </dialog>
 
-    <!-- "defer" = baixa o script junto com o HTML mas só roda no fim.
-         Sem ele o JS rodaria antes das seções existirem e não acharia nada.
-         Se eu adicionar outro script, manter o defer também. -->
+    <!-- Anuncia "Copiado!" pra leitor de tela. -->
+    <p class="so-leitor" id="aviso-copia" role="status"></p>
+
     <script src="script.js" defer></script>
-
 </body>
 </html>

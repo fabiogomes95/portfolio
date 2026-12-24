@@ -30,8 +30,9 @@ atualização de terceiro nem carrega script de outro domínio.
 
 | | |
 |---|---|
-| Layout | CSS Grid e Flexbox, responsivo sem media query nas grades (`auto-fit` + `minmax`) |
-| Interatividade | `IntersectionObserver` para o menu ativo e a revelação ao rolar |
+| Layout | CSS Grid e Flexbox |
+| Interatividade | Menu ativo com `IntersectionObserver`, lightbox com `<dialog>` nativo e botões de copiar |
+| Tipografia | Geist e Geist Mono, hospedadas no próprio site |
 | Formulário | Formspree via `fetch`, com aprimoramento progressivo |
 | Hospedagem | GitHub Pages |
 | Idiomas | Duas páginas HTML reais (pt-BR e en) ligadas por `hreflang`, em vez de troca de textos por JavaScript — assim cada idioma é indexado separadamente pelo Google |
@@ -43,8 +44,11 @@ atualização de terceiro nem carrega script de outro domínio.
 ├── index.html                  # página em português (é a raiz do site)
 ├── en/
 │   └── index.html              # página em inglês — mesmo conteúdo, traduzido
-├── style.css                   # estilos, em 15 seções comentadas — serve às duas
-├── script.js                   # menu ativo, revelação ao rolar, formulário — idem
+├── style.css                   # estilos, com todas as cores em tokens no topo
+├── script.js                   # menu, copiar, lightbox, galeria e formulário
+├── fontes/                     # Geist e Geist Mono (.woff2) e a licença OFL
+├── imagens/                    # prints dos projetos (.webp)
+├── DESIGN.md                   # paleta, tipografia e regras do layout
 ├── og-banner-1200x630.png      # imagem do card ao compartilhar o link
 ├── curriculo-fabio-gomes.pdf   # currículo em português (usado pela raiz)
 ├── cv-fabio-gomes.pdf          # CV em inglês (usado pela /en/)
@@ -56,8 +60,8 @@ Tudo na raiz de propósito: o GitHub Pages serve a partir dela, então `index.ht
 arquivos só acrescentaria caminho sem ganho nenhum.
 
 O CSS e o JavaScript são **um só para os dois idiomas**. O script lê o
-`<html lang>` para decidir em que língua responder no formulário, e localiza o
-cabeçalho por classe em vez de id, já que o id muda entre as versões.
+`<html lang>` para decidir em que língua responder no formulário, e localiza as
+seções pelos links do menu, já que os ids mudam entre as versões.
 
 ## Decisões que valem nota
 
@@ -66,9 +70,12 @@ no HTML, então envia normalmente sem JavaScript. O script apenas intercepta o
 envio para mostrar o retorno na própria página. Se o JS falhar, o formulário
 continua funcionando.
 
-**A classe que esconde os elementos é aplicada pelo JavaScript, nunca escrita
-no HTML.** Se ela estivesse na marcação e o script não carregasse, o site
-abriria em branco. Do jeito atual, sem JS tudo simplesmente aparece.
+**O conteúdo não depende de JavaScript.** Sem ele, as imagens abrem como link, o
+botão de e-mail vira `mailto:` e nada fica escondido.
+
+**Prints do HMPCF sem editar HTML.** O script procura `hmpcf-desktop.webp`,
+`hmpcf-mobile.webp` e `hmpcf-relatorio.webp` em `imagens/` e monta a galeria com
+os que existirem. Só entram prints com dados fictícios.
 
 **Acessibilidade.** Link para pular a navegação, foco visível pelo teclado
 (`:focus-visible`), rótulos associados aos campos do formulário e respeito a

@@ -1,234 +1,17 @@
 /* =========================================================================
-   PORTFÓLIO — Fábio Gomes
-   Único trabalho deste arquivo: acender o link certo do menu conforme a
-   seção que está na tela.
+   PORTFÓLIO: Fábio Gomes
+   Serve às duas páginas (PT e EN). O site funciona sem este arquivo: aqui só
+   há melhorias por cima do HTML.
 
-   LEMBRETE: a rolagem suave NÃO está aqui. É CSS (scroll-behavior: smooth,
-   lá no style.css). Não perder tempo procurando neste arquivo.
+     1. Textos por idioma        4. Lightbox
+     2. Menu                     5. Galeria do HMPCF
+     3. Copiar                   6. Formulário
    ========================================================================= */
 
-// Modo rigoroso: erro que passaria calado (tipo variável não declarada) vira
-// erro de verdade. Sempre ligar isso.
 "use strict";
 
 
-/* -------------------------------------------------------------------------
-   1. Pegar os elementos
-   ------------------------------------------------------------------------- */
-
-// Todos os <a class="menu-link"> do menu.
-// Devolve uma NodeList, não um array de verdade — tem forEach, mas não tem
-// map nem filter. Se eu precisar deles, converter com Array.from() antes.
-const linksDoMenu = document.querySelectorAll(".menu-link");
-
-// Descubro a seção de cada link a partir do próprio href.
-// getAttribute("href") devolve a string "#sobre", e "#sobre" já é um seletor
-// CSS válido — dá pra jogar direto no querySelector. Sai de graça.
-//
-// Vantagem: se eu adicionar uma seção nova no HTML e o link dela no menu,
-// este arquivo funciona sozinho. Nada pra editar aqui.
-const secoes = [];
-linksDoMenu.forEach(function (link) {
-    const alvo = document.querySelector(link.getAttribute("href"));
-
-    // Proteção: se eu apagar uma seção do HTML e esquecer o link no menu,
-    // querySelector devolve null e sem esse if o script inteiro quebraria.
-    if (alvo) {
-        secoes.push(alvo);
-    }
-});
-
-
-/* -------------------------------------------------------------------------
-   2. Acender um link e apagar os outros
-   ------------------------------------------------------------------------- */
-
-function destacarLink(idDaSecao) {
-    linksDoMenu.forEach(function (link) {
-        // classList.toggle com 2 argumentos: se a condição for true adiciona a
-        // classe, se for false remove. Uma linha só já apaga todos e acende o
-        // certo — não preciso de dois laços.
-        const ehEsteLink = link.getAttribute("href") === "#" + idDaSecao;
-        link.classList.toggle("ativo", ehEsteLink);
-    });
-}
-
-
-/* -------------------------------------------------------------------------
-   3. O observador
-   -------------------------------------------------------------------------
-   Jeito antigo: escutar o evento de scroll e calcular a posição de cada seção.
-   Dispara centenas de vezes por segundo e trava a página. Não fazer isso.
-
-   IntersectionObserver: registro as seções uma vez e o NAVEGADOR me avisa
-   quando alguma entra na área de interesse. O trabalho pesado sai do meu JS.
-   ------------------------------------------------------------------------- */
-
-const observador = new IntersectionObserver(
-    // Função que o navegador chama quando o estado de alguma seção muda.
-    function (entradas) {
-        entradas.forEach(function (entrada) {
-            if (entrada.isIntersecting) {
-                // entrada.target é a <section> observada
-                destacarLink(entrada.target.id);
-            }
-        });
-    },
-
-    {
-        // rootMargin com valores negativos ENCOLHE a área observada.
-        // Ordem igual à do CSS: topo, direita, baixo, esquerda.
-        //   -20% em cima  -> ignora a faixa que fica atrás do menu
-        //   -70% embaixo  -> ignora o resto da tela
-        // Sobra uma faixa fina logo abaixo do menu; a seção que cruzar ela é
-        // a "que estou lendo". Sem esse recorte, 2 ou 3 seções aparecem juntas
-        // e o menu acende vários links ao mesmo tempo.
-        //
-        // AJUSTE AQUI se o destaque parecer adiantado ou atrasado.
-        rootMargin: "-20% 0px -70% 0px",
-
-        // 0 = avisa assim que 1 pixel entrar na faixa
-        threshold: 0
-    }
-);
-
-// Registra as seções. Daqui pra frente é o navegador que trabalha.
-secoes.forEach(function (secao) {
-    observador.observe(secao);
-});
-
-
-/* -------------------------------------------------------------------------
-   3b. Altura do menu -> espaço reservado na rolagem
-   -------------------------------------------------------------------------
-   O CSS tem scroll-padding-top fixo (5rem no desktop, 8rem no celular), mas
-   isso é chute: a altura real do menu muda conforme os links quebram linha.
-   Quando eu errava pra menos, o título da seção parava CORTADO atrás do menu.
-
-   Aqui eu meço a altura de verdade e sobrescrevo. Assim funciona em qualquer
-   largura de tela, e continua certo se eu adicionar links no menu depois.
-   ------------------------------------------------------------------------- */
-
-const menu = document.querySelector(".menu-navegacao");
-
-function ajustarEspacoDaRolagem() {
-    if (!menu) {
-        return;
-    }
-    // offsetHeight = altura real renderizada, em pixels, já com padding e borda.
-    // Somo 16px de folga pra o título não encostar na borda do menu.
-    document.documentElement.style.scrollPaddingTop = (menu.offsetHeight + 16) + "px";
-}
-
-ajustarEspacoDaRolagem();
-
-// Recalcula ao girar o celular ou redimensionar a janela — nesses momentos o
-// menu pode passar de uma linha pra duas, mudando de altura.
-window.addEventListener("resize", ajustarEspacoDaRolagem);
-
-
-/* -------------------------------------------------------------------------
-   3c. Botão "voltar ao topo"
-   -------------------------------------------------------------------------
-   O botão nasce visível no CSS e o JS adiciona a classe "oculto" quando o
-   cabeçalho está na tela — porque ali ele não teria função nenhuma.
-   Mesma proteção da animação: se este trecho falhar, o botão apenas fica
-   sempre visível. Como é um <a href="#topo">, continua funcionando.
-   ------------------------------------------------------------------------- */
-
-const botaoTopo = document.getElementById("botao-topo");
-
-// Procuro o cabeçalho pela CLASSE, não pelo id. O id muda entre as versões
-// do site (#topo em português, #top em inglês) — a classe é a mesma nas duas,
-// então este arquivo serve aos dois idiomas sem nenhum "if".
-const cabecalho = document.querySelector(".cabecalho-principal");
-
-if (botaoTopo && cabecalho) {
-    const observadorTopo = new IntersectionObserver(function (entradas) {
-        entradas.forEach(function (entrada) {
-            // Cabeçalho visível -> estou no topo -> esconde o botão.
-            botaoTopo.classList.toggle("oculto", entrada.isIntersecting);
-        });
-    });
-
-    observadorTopo.observe(cabecalho);
-}
-
-
-/* -------------------------------------------------------------------------
-   4. Revelação dos elementos ao rolar
-   -------------------------------------------------------------------------
-   Mesma ferramenta da seção 3 (IntersectionObserver), outro uso: em vez de
-   acender link do menu, faz o elemento aparecer subindo quando entra na tela.
-
-   REGRA DE OURO deste trecho: a classe "revelar" (que esconde) é colocada
-   AQUI PELO JS, nunca escrita no HTML. Se estivesse no HTML e este arquivo
-   falhasse, o site abriria em branco. Assim, sem JS tudo aparece normal.
-   ------------------------------------------------------------------------- */
-
-// Quem tem "reduzir movimento" ligado no sistema não recebe animação nenhuma:
-// nem chego a esconder os elementos. O CSS também barra, mas é melhor nem
-// começar do que animar e desfazer.
-const prefereMenosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-if (!prefereMenosMovimento) {
-
-    // O que vai animar. Pra incluir algo novo, é só somar o seletor aqui.
-    const alvos = document.querySelectorAll(
-        ".titulo-secao, .texto-sobre, .item-tempo, .categoria-habilidade, .cartao-projeto, .texto-contato, .formulario-contato"
-    );
-
-    const observadorRevelacao = new IntersectionObserver(
-        function (entradas) {
-            entradas.forEach(function (entrada) {
-                if (!entrada.isIntersecting) {
-                    return;
-                }
-
-                entrada.target.classList.add("visivel");
-
-                // Para de observar depois que apareceu. Sem isto o elemento
-                // sumiria e reapareceria toda vez que eu rolasse pra cima e
-                // pra baixo — cansativo e meio brega.
-                observadorRevelacao.unobserve(entrada.target);
-            });
-        },
-        {
-            // -10% embaixo: o elemento só anima quando já entrou um pouco na
-            // tela de verdade, não no instante em que encosta na borda.
-            rootMargin: "0px 0px -10% 0px",
-            threshold: 0
-        }
-    );
-
-    alvos.forEach(function (alvo, indice) {
-        alvo.classList.add("revelar");
-
-        // Escadinha: cada elemento entra 60ms depois do anterior, em grupos
-        // de 3. O "% 3" impede que o item 20 espere 1,2 segundo — sem ele o
-        // atraso cresce sem parar e o fim da página fica lento.
-        alvo.style.transitionDelay = (indice % 3) * 60 + "ms";
-
-        observadorRevelacao.observe(alvo);
-    });
-}
-
-
-/* -------------------------------------------------------------------------
-   5. Formulário de contato (Formspree)
-   -------------------------------------------------------------------------
-   O form JÁ FUNCIONA sem nada disto aqui: tem action e method no HTML, então
-   o navegador envia sozinho e o Formspree mostra a página de obrigado dele.
-
-   O que este trecho faz é melhorar: intercepta o envio, manda por trás dos
-   panos e mostra o retorno na própria página. A pessoa não sai do portfólio.
-
-   Isso se chama aprimoramento progressivo: se este JS quebrar ou não carregar,
-   o formulário continua enviando do jeito tradicional. Nunca fica quebrado.
-   ------------------------------------------------------------------------- */
-
-const formulario = document.getElementById("formulario-contato");
-const retorno = document.getElementById("retorno-formulario");
+/* ===== 1. Textos por idioma ===== */
 
 /* As mensagens de retorno precisam sair no idioma da página. Em vez de duplicar
    o script, leio o <html lang="..."> e escolho o conjunto de textos.
@@ -241,18 +24,210 @@ const TEXTOS = {
         sucesso: "Mensagem enviada. Respondo assim que puder.",
         recusado: "Não consegui enviar agora.",
         alternativa: " Se preferir, me chame em fabiogsilva@disroot.org.",
-        semConexao: "Falha de conexão. Tente de novo ou me chame em fabiogsilva@disroot.org."
+        semConexao: "Falha de conexão. Tente de novo ou me chame em fabiogsilva@disroot.org.",
+        copiado: "Copiado!"
     },
     en: {
         enviando: "Sending...",
         sucesso: "Message sent. I'll get back to you as soon as I can.",
         recusado: "I couldn't send it right now.",
         alternativa: " You can also reach me at fabiogsilva@disroot.org.",
-        semConexao: "Connection failed. Please try again or email me at fabiogsilva@disroot.org."
+        semConexao: "Connection failed. Please try again or email me at fabiogsilva@disroot.org.",
+        copiado: "Copied!"
     }
 };
 
 const t = TEXTOS[idioma];
+
+
+/* ===== 2. Menu ===== */
+
+const menu = document.querySelector(".menu-navegacao");
+const linksDoMenu = document.querySelectorAll(".menu-link");
+const rodape = document.querySelector(".rodape");
+
+// O href "#projetos" já é um seletor válido: a seção de cada link sai dele.
+const secoes = Array.from(linksDoMenu)
+    .map(function (link) { return document.querySelector(link.getAttribute("href")); })
+    .filter(Boolean);
+
+const naTela = new Set();
+
+function acenderLink() {
+    // No fim da página a última seção pode ser curta demais pra chegar à
+    // faixa de leitura; por isso o rodapé visível também a acende.
+    const atual = naTela.has(rodape)
+        ? secoes[secoes.length - 1]
+        : secoes.find(function (secao) { return naTela.has(secao); });
+
+    linksDoMenu.forEach(function (link) {
+        const ativo = Boolean(atual) && link.getAttribute("href") === "#" + atual.id;
+        link.classList.toggle("ativo", ativo);
+    });
+}
+
+function registrar(entradas) {
+    entradas.forEach(function (entrada) {
+        if (entrada.isIntersecting) {
+            naTela.add(entrada.target);
+        } else {
+            naTela.delete(entrada.target);
+        }
+    });
+    acenderLink();
+}
+
+// Margens negativas deixam só uma faixa logo abaixo do menu: a seção que
+// passa por ela é a que está sendo lida.
+const observadorSecoes = new IntersectionObserver(registrar, { rootMargin: "-20% 0px -70% 0px" });
+secoes.forEach(function (secao) { observadorSecoes.observe(secao); });
+new IntersectionObserver(registrar, { threshold: 0.9 }).observe(rodape);
+
+// O menu tem uma ou duas linhas conforme a tela. Medir evita que o título da
+// seção pare escondido atrás dele.
+function ajustarEspacoDaRolagem() {
+    document.documentElement.style.scrollPaddingTop = (menu.offsetHeight + 24) + "px";
+}
+
+ajustarEspacoDaRolagem();
+window.addEventListener("resize", ajustarEspacoDaRolagem);
+
+
+/* ===== 3. Copiar (e-mail e conta de demonstração) ===== */
+
+const avisoCopia = document.getElementById("aviso-copia");
+
+document.querySelectorAll("[data-copiar]").forEach(function (elemento) {
+    let relogio;
+
+    // Sem JavaScript o e-mail é um link mailto. Com ele, vira botão: o papel e
+    // a barra de espaço precisam acompanhar.
+    if (elemento.tagName === "A") {
+        elemento.setAttribute("role", "button");
+        elemento.addEventListener("keydown", function (evento) {
+            if (evento.key === " ") {
+                evento.preventDefault();
+                elemento.click();
+            }
+        });
+    }
+
+    elemento.addEventListener("click", async function (evento) {
+        evento.preventDefault();
+
+        try {
+            await navigator.clipboard.writeText(elemento.dataset.copiar);
+        } catch (erro) {
+            // Navegador bloqueou: abre o e-mail, ou seleciona o texto pra
+            // pessoa copiar na mão.
+            if (elemento.href) {
+                window.location.href = elemento.href;
+            } else {
+                window.getSelection().selectAllChildren(elemento.querySelector("code"));
+            }
+            return;
+        }
+
+        elemento.classList.add("copiado");
+        avisoCopia.textContent = t.copiado;
+
+        clearTimeout(relogio);
+        relogio = setTimeout(function () {
+            elemento.classList.remove("copiado");
+            avisoCopia.textContent = "";
+        }, 2000);
+    });
+});
+
+
+/* ===== 4. Lightbox ===== */
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImagem = lightbox.querySelector("img");
+const lightboxLegenda = lightbox.querySelector(".lightbox-legenda");
+const botoesDePasso = lightbox.querySelectorAll("[data-passo]");
+
+let grupo = [];
+let posicao = 0;
+
+function mostrarImagem(nova) {
+    // O "+ length" faz o -1 dar a volta e cair na última.
+    posicao = (nova + grupo.length) % grupo.length;
+    const link = grupo[posicao];
+    const miniatura = link.querySelector("img");
+
+    lightboxImagem.src = link.href;
+    lightboxImagem.alt = miniatura ? miniatura.alt : link.dataset.legenda;
+    lightboxLegenda.textContent = link.dataset.legenda;
+}
+
+document.querySelectorAll("[data-grupo]").forEach(function (link) {
+    link.addEventListener("click", function (evento) {
+        // Ctrl, Cmd ou Shift + clique: a pessoa quer abrir em outra aba.
+        if (evento.ctrlKey || evento.metaKey || evento.shiftKey) {
+            return;
+        }
+        evento.preventDefault();
+
+        grupo = Array.from(document.querySelectorAll('[data-grupo="' + link.dataset.grupo + '"]:not([hidden])'));
+        botoesDePasso.forEach(function (botao) { botao.hidden = grupo.length < 2; });
+        mostrarImagem(grupo.indexOf(link));
+        lightbox.showModal();
+    });
+});
+
+botoesDePasso.forEach(function (botao) {
+    botao.addEventListener("click", function () {
+        mostrarImagem(posicao + Number(botao.dataset.passo));
+    });
+});
+
+lightbox.addEventListener("keydown", function (evento) {
+    if (grupo.length < 2) {
+        return;
+    }
+    if (evento.key === "ArrowLeft") { mostrarImagem(posicao - 1); }
+    if (evento.key === "ArrowRight") { mostrarImagem(posicao + 1); }
+});
+
+// O <dialog> já cuida do Esc e de devolver o foco. Falta o clique fora: tudo
+// que não for a imagem nem a barra da legenda fecha.
+lightbox.addEventListener("click", function (evento) {
+    const dentro = evento.target.closest("img, figcaption");
+    if (!dentro || evento.target.closest("[data-fechar]")) {
+        lightbox.close();
+    }
+});
+
+
+/* ===== 5. Galeria do HMPCF =====
+   Procura os três prints na pasta imagens/. Os que existirem aparecem; se não
+   houver nenhum, a arquitetura continua ocupando a coluna da direita.
+   Enquanto faltarem, o console mostra 404 pra cada um: é esperado. */
+
+const ancora = document.getElementById("hmpcf");
+const galeria = ancora.querySelector(".galeria");
+
+galeria.querySelectorAll(".ampliar").forEach(function (link) {
+    const imagem = new Image();
+    imagem.alt = link.dataset.alt;
+
+    imagem.addEventListener("load", function () {
+        link.append(imagem);
+        link.hidden = false;
+        galeria.hidden = false;
+        ancora.classList.add("com-prints");
+    });
+    imagem.src = link.href;
+});
+
+
+/* ===== 6. Formulário (Formspree) =====
+   O form já envia sozinho pelo HTML. Aqui eu só intercepto pra mostrar o
+   retorno na própria página. */
+
+const formulario = document.getElementById("formulario-contato");
+const retorno = document.getElementById("retorno-formulario");
 
 // Só ligo o comportamento se os dois existirem — assim este arquivo continua
 // funcionando em qualquer página que não tenha o formulário.

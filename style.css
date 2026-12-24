@@ -1,1144 +1,1024 @@
 /* =========================================================================
-   PORTFÓLIO — Fábio Gomes
-   Tema escuro do Zoro: verde #10b981 é o destaque, vermelho #dc2626 é o
-   detalhe, fundo #0c130e quase preto.
+   PORTFÓLIO: Fábio Gomes
+   As decisões visuais estão no DESIGN.md. Serve às duas páginas (PT e EN).
 
-   Se eu for trocar o tema, as cores estão espalhadas — considerar migrar
-   pra variáveis CSS (:root { --verde: #10b981 }) antes de mexer.
-
-   MAPA DO ARQUIVO
-     1. Reset e rolagem
-     2. Body
-     3. Menu fixo
-     4. Foco pelo teclado
-     5. Cabeçalho
-     6. Estrutura central e títulos
-     7. Sobre Mim
-     8. Experiência (linha do tempo)
-     9. Habilidades
-    10. Projetos
-    11. Contato
-    12. Rodapé
-    13. Botão "voltar ao topo"
-    14. Animação de revelação no scroll
-    15. Telas pequenas
+   MAPA
+     1. Fontes e tokens     6. Projetos
+     2. Base                7. Experiência e stack
+     3. Menu                8. Contato
+     4. Topo                9. Lightbox
+     5. Botões e links     10. Telas menores
    ========================================================================= */
 
 
-/* =========================================
-   1. Reset e rolagem
-   ========================================= */
+/* ===== 1. Fontes e tokens ===== */
 
-* {
+@font-face {
+    font-family: "Geist";
+    src: url("fontes/geist.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Geist Mono";
+    src: url("fontes/geist-mono.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+/* Toda cor do site mora aqui. Pra mudar o tema, é só este bloco. */
+:root {
+    color-scheme: dark;
+
+    --cor-fundo: #151617;
+    --cor-superficie: #1c1e1f;
+    --cor-elevada: #25282a;
+    --cor-borda: #303436;
+    --cor-controle: #6f777a;
+    --cor-texto: #eceded;
+    --cor-texto-2: #b1b6b8;
+    --cor-texto-3: #8f9699;
+    --cor-acento: #86b8c6;
+    --cor-acento-hover: #a3ccd7;
+    --cor-status: #4db07f;   /* só no ponto de "Em produção" e "Ao vivo" */
+    --cor-erro: #f0958c;
+    --cor-veu: rgb(12 13 13 / 0.92);
+
+    --fonte: "Geist", system-ui, sans-serif;
+    --fonte-mono: "Geist Mono", ui-monospace, monospace;
+
+    --raio: 6px;
+    --raio-maior: 8px;
+    --entre-secoes: 128px;
+    --saida: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+
+/* ===== 2. Base ===== */
+
+*, *::before, *::after {
     margin: 0;
     padding: 0;
-    /* border-box: largura passa a INCLUIR padding e borda.
-       Sem isso, width 100px + padding 20px viram 140px na tela e todo
-       cálculo de layout fica errado. */
     box-sizing: border-box;
 }
 
 html {
-    /* Rolagem suave ao clicar nos links do menu.
-       Não preciso de JS pra isso — se um dia eu achar um tutorial mandando
-       instalar biblioteca pra scroll suave, é essa linha aqui que resolve. */
     scroll-behavior: smooth;
-
-    /* NÃO TIRAR. O menu é fixo e cobre o topo; sem isso o título da seção
-       para escondido atrás dele quando clico no link.
-       Se eu mudar a altura do menu, ajustar esse valor junto (sempre um
-       pouco maior que a altura dele). */
-    scroll-padding-top: 5rem;
+    /* Altura do menu fixo. O script.js mede e corrige este valor. */
+    scroll-padding-top: 88px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--cor-controle) var(--cor-fundo);
 }
 
-/* Quem ligou "reduzir movimento" no sistema (enxaqueca, vertigem) recebe o
-   salto direto em vez da animação. Site continua funcionando igual. */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
+html, body {
+    overflow-x: clip;
 }
-
-
-/* =========================================
-   2. Body
-   ========================================= */
 
 body {
-    /* Se a primeira fonte não existir na máquina, cai pra próxima.
-       A última é a rede de segurança. */
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-
-    background-color: #0c130e;
-    color: #e2e8f0;
-
-    /* Sem unidade de propósito: cada elemento calcula a partir do próprio
-       tamanho de fonte. É o jeito recomendado — com "px" aqui, título grande
-       ficaria com as linhas espremidas. */
+    font-family: var(--fonte);
+    font-size: 16px;
     line-height: 1.6;
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+    -webkit-font-smoothing: antialiased;
+}
+
+ul, ol {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* O atributo hidden perderia pra qualquer display declarado depois. */
+[hidden]:not(dialog) {
+    display: none;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 600;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+}
+
+a {
+    color: var(--cor-acento);
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+    outline: 2px solid var(--cor-acento);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+.largura {
+    width: 100%;
+    max-width: calc(1120px + 64px);
+    margin-inline: auto;
+    padding-inline: 32px;
+}
+
+.link-pular {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    padding: 12px 16px;
+    color: var(--cor-fundo);
+    background-color: var(--cor-acento);
+    transform: translateY(-120%);
+}
+
+.link-pular:focus {
+    transform: none;
+}
+
+.so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.icone {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Tudo que é metadado: período, status, stack e legenda. */
+.disponibilidade, .status, .stack, .legenda, .periodo, .matriz dd {
+    font-family: var(--fonte-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    color: var(--cor-texto-3);
+}
+
+.disponibilidade {
+    display: flex;
+    align-items: baseline;
+}
+
+.ponto {
+    flex: none;
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    border-radius: 50%;
+    vertical-align: 1px;
+    background-color: var(--cor-texto-2);
+}
+
+.ponto-ativo {
+    background-color: var(--cor-status);
 }
 
 
-/* =========================================
-   3. Menu fixo
-   ========================================= */
+/* ===== 3. Menu ===== */
 
 .menu-navegacao {
-    /* sticky = rola junto até encostar no topo, aí gruda.
-       (fixed grudaria desde o início e deixaria um buraco no layout) */
     position: sticky;
     top: 0;
+    z-index: 10;
+    background-color: var(--cor-fundo);
+    border-bottom: 1px solid var(--cor-borda);
+}
 
-    /* Sem z-index os cartões de projeto passam POR CIMA do menu ao rolar.
-       Já me pegou uma vez. */
-    z-index: 100;
-
+.menu-interno {
     display: flex;
-    justify-content: space-between; /* nome na esquerda, links na direita */
     align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;                /* no celular quebra linha em vez de espremer */
-
-    padding: 1rem 2rem;
-
-    /* O 0.85 de opacidade + blur dão o efeito de vidro fosco.
-       Se eu deixar opaco (sem rgba), perde a graça. */
-    background-color: rgba(8, 13, 10, 0.85);
-    backdrop-filter: blur(8px);
-
-    border-bottom: 1px solid #233328;
+    gap: 32px;
+    min-height: 64px;
 }
 
 .menu-logo {
-    color: #10b981;
-    font-weight: bold;
-    font-size: 1.1rem;
+    margin-right: auto;
+    padding-block: 8px;
+    font-weight: 600;
+    color: var(--cor-texto);
     text-decoration: none;
 }
 
 .menu-lista {
     display: flex;
-    /* Sem este wrap os links estouram a tela no celular em vez de quebrar
-       linha. Foi o que cortou o "Contato" quando o menu foi pra 5 itens. */
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem 1.5rem; /* 0.5rem entre linhas, 1.5rem entre os links */
-    list-style: none;
+    gap: 24px;
 }
 
 .menu-link {
-    color: #94a3b8;
+    display: block;
+    padding-block: 8px;
+    font-size: 15px;
+    color: var(--cor-texto-2);
     text-decoration: none;
-    font-size: 0.95rem;
-    padding: 0.3rem 0;
-
-    /* Borda transparente já reservando o espaço. Se ela só nascesse no hover,
-       o texto pularia 2px toda vez que o mouse passasse. */
-    border-bottom: 2px solid transparent;
-    transition: color 0.2s ease, border-color 0.2s ease;
+    transition: color 150ms ease;
 }
 
-.menu-link:hover {
-    color: #10b981;
-    border-bottom-color: #10b981;
-}
-
-/* Quem põe e tira essa classe "ativo" é o script.js, conforme a seção que
-   está na tela. Aqui eu só digo como ela fica.
-   Divisão: JS decide QUANDO, CSS decide COMO. Não misturar. */
+/* O script.js decide QUANDO; aqui eu só digo COMO fica. */
 .menu-link.ativo {
-    color: #10b981;
-    border-bottom-color: #10b981;
+    color: var(--cor-texto);
+    text-decoration: underline;
+    text-decoration-color: var(--cor-acento);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
 }
 
-/* Botão de troca de idioma (PT / EN). Visual diferente dos outros links
-   de propósito: ele não navega dentro da página, troca de página inteira.
-   Parecer igual aos demais faria a pessoa esperar uma rolagem. */
 .menu-idioma {
-    display: inline-block;
-    padding: 0.15rem 0.55rem;
-
-    font-size: 0.8rem;
-    font-weight: bold;
-    letter-spacing: 0.05em;
-    text-decoration: none;
-
-    color: #94a3b8;
-    border: 1px solid #233328;
-    border-radius: 4px;
-
-    transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.menu-idioma:hover {
-    color: #10b981;
-    border-color: #10b981;
-}
-
-.menu-idioma:focus-visible {
-    outline: 2px solid #10b981;
-    outline-offset: 3px;
-}
-
-
-/* =========================================
-   4. Foco pelo teclado
-   ========================================= */
-
-/* Link "pular para o conteúdo".
-   Fica escondido ACIMA da área visível (top negativo) em vez de display:none,
-   porque elemento com display:none não recebe foco — e aí o link nunca
-   apareceria pra quem precisa dele. Ao ganhar foco pelo Tab, desce pra tela. */
-.link-pular {
-    position: absolute;
-    top: -100px;
-    left: 0;
-    z-index: 200; /* acima do menu, que é 100 */
-
-    background-color: #10b981;
-    color: #0c130e;
-    font-weight: bold;
-    text-decoration: none;
-    padding: 0.8rem 1.2rem;
-    border-radius: 0 0 4px 0;
-
-    transition: top 0.2s ease;
-}
-
-/* Aqui é :focus mesmo, não :focus-visible — este link SÓ existe pro teclado. */
-.link-pular:focus {
-    top: 0;
-}
-
-/* Pra quem navega de Tab, sem mouse. O :focus-visible só aparece no teclado,
-   não no clique — por isso dá pra estilizar sem ficar feio.
-   Nunca usar "outline: none" sem colocar outro indicador no lugar. */
-.menu-link:focus-visible,
-.menu-logo:focus-visible,
-.botao-projeto:focus-visible,
-.link-rodape:focus-visible {
-    outline: 2px solid #10b981;
-    outline-offset: 3px;
-    border-radius: 2px;
-}
-
-
-/* =========================================
-   5. Cabeçalho
-   ========================================= */
-
-.cabecalho-principal {
-    text-align: center;
-    padding: 4rem 1rem;
-    background-color: #080d0a;        /* mais escuro que o body, pra separar */
-    border-bottom: 3px solid #10b981; /* o verde imitando corte de espada */
-}
-
-.titulo-site {
-    color: #10b981;
-    font-size: 2.8rem; /* diminui no celular, lá na seção 15 */
-    margin-bottom: 0.5rem;
-}
-
-.subtitulo-site {
-    color: #94a3b8; /* cinza prateado, tipo o aço das espadas */
-    font-size: 1.2rem;
-}
-
-/* Botão de download do currículo. Aparece 2x: cabeçalho e seção de contato. */
-.botao-curriculo {
-    display: inline-block;
-    margin-top: 1.8rem;
-    padding: 0.7rem 1.5rem;
-
-    font-weight: bold;
-    font-size: 0.95rem;
-    text-decoration: none;
-
-    color: #10b981;
-    background-color: transparent;
-    border: 1px solid #10b981;
-    border-radius: 4px;
-
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-/* No hover ele "enche": fundo verde, texto escuro. Contraste invertido. */
-.botao-curriculo:hover {
-    background-color: #10b981;
-    color: #0c130e;
-}
-
-.botao-curriculo:focus-visible {
-    outline: 2px solid #10b981;
-    outline-offset: 3px;
-}
-
-/* Ícone de seta pra baixo, criado só com CSS (sem imagem, sem biblioteca).
-   Deixa claro que o link baixa um arquivo em vez de abrir uma página. */
-.botao-curriculo::before {
-    content: "↓";
-    margin-right: 0.5rem;
-    font-weight: bold;
-}
-
-/* Na seção de contato o botão fica logo abaixo de um parágrafo, então precisa
-   de menos espaço em cima e um pouco embaixo, antes do formulário. */
-.botao-curriculo-contato {
-    margin-top: 0;
-    margin-bottom: 2rem;
-}
-
-
-/* =========================================
-   6. Estrutura central e títulos
-   ========================================= */
-
-.conteudo-principal {
-    /* Trava a largura. Sem isso, em tela grande a linha de texto fica enorme
-       e o olho se perde ao pular pra linha de baixo. */
-    max-width: 1000px;
-
-    /* margin 0 auto = o jeito de centralizar bloco com largura definida.
-       O "auto" divide o espaço que sobra igual dos dois lados. */
-    margin: 0 auto;
-
-    padding: 3rem 2rem;
-}
-
-.titulo-secao {
-    font-size: 2rem;
-    color: #e2e8f0;
-    margin-bottom: 1.5rem;
-    border-left: 4px solid #dc2626; /* o vermelho do haramaki */
-    padding-left: 10px;
-}
-
-
-/* =========================================
-   7. Sobre Mim
-   ========================================= */
-
-.secao-sobre {
-    margin-bottom: 4rem;
-}
-
-/* Isso aqui substitui o <br> que eu tinha no HTML.
-   Espaço entre parágrafos é aparência = CSS. */
-.texto-sobre p {
-    margin-bottom: 1rem;
-}
-
-
-/* =========================================
-   8. Experiência (linha do tempo)
-   ========================================= */
-
-.secao-experiencia {
-    margin-bottom: 4rem;
-}
-
-.linha-tempo {
-    list-style: none;
-
-    /* A linha vertical contínua é só uma borda esquerda na <ol>.
-       Não precisa de imagem nem de pseudo-elemento pra isso. */
-    border-left: 2px solid #233328;
-    padding-left: 1.8rem;
-    margin-left: 0.5rem;
-}
-
-.item-tempo {
-    /* position relative pra bolinha (::before) se posicionar em relação
-       a ESTE item, e não à página inteira. */
-    position: relative;
-}
-
-/* Espaço entre um cargo e o próximo — mas não sobra depois do último. */
-.item-tempo:not(:last-child) {
-    margin-bottom: 2.5rem;
-}
-
-/* A bolinha em cima da linha. O left negativo a puxa pra fora do padding,
-   centralizando-a sobre a borda: metade da largura (11px/2) + metade da
-   borda (2px/2) além dos 1.8rem de padding-left. */
-.item-tempo::before {
-    content: "";
-    position: absolute;
-    left: calc(-1.8rem - 6px);
-    top: 0.5rem;
-
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-
-    background-color: #0c130e; /* fundo da página, pra "furar" a linha */
-    border: 2px solid #10b981;
-}
-
-/* O cargo atual ganha bolinha preenchida, pra saltar aos olhos qual é o de hoje. */
-.item-tempo:first-child::before {
-    background-color: #10b981;
-}
-
-.cargo-tempo {
-    color: #f8fafc;
-    font-size: 1.15rem;
-    margin-bottom: 0.2rem;
-}
-
-.empresa-tempo {
-    color: #10b981;
-    font-size: 0.95rem;
-}
-
-.periodo-tempo {
-    color: #94a3b8;
-    font-size: 0.85rem;
-    font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-    margin-bottom: 0.7rem;
-}
-
-.descricao-tempo {
-    color: #94a3b8;
-    font-size: 0.95rem;
-    max-width: 65ch; /* mesma trava de leitura dos cartões em destaque */
-}
-
-/* Resultados do cargo. Mesmo marcador "▹" das Habilidades, pra página
-   inteira falar a mesma língua visual. */
-.impactos-tempo,
-.destaques-projeto {
-    list-style: none;
-    margin-top: 0.8rem;
-    max-width: 65ch;
-}
-
-.impactos-tempo li,
-.destaques-projeto li {
-    color: #cbd5e1;      /* um tom mais claro que a descrição: é o que importa */
-    font-size: 0.95rem;
-    margin-bottom: 0.4rem;
-
-    /* Mesmo truque da lista de habilidades: a segunda linha alinha com o
-       texto, não embaixo do marcador. */
     display: flex;
-    align-items: flex-start;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--fonte-mono);
+    font-size: 13px;
+    color: var(--cor-texto-3);
 }
 
-.impactos-tempo li::before,
-.destaques-projeto li::before {
-    content: "▹";
-    color: #10b981;
-    margin-right: 8px;
-    font-weight: bold;
-    flex-shrink: 0;      /* o marcador nunca encolhe quando a linha aperta */
+.menu-idioma a, .menu-idioma [aria-current] {
+    padding: 8px 4px;
 }
 
-
-/* =========================================
-   9. Habilidades
-   ========================================= */
-
-.secao-habilidades {
-    margin-bottom: 4rem;
+.menu-idioma a {
+    color: var(--cor-texto-2);
+    text-decoration: none;
 }
 
-.grade-habilidades {
-    display: grid;
-    /* Mesma receita do grid de projetos (seção 9), só que com coluna menor,
-       porque cartão de habilidade tem bem menos texto. */
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.5rem;
-}
-
-.categoria-habilidade {
-    background-color: #0f1712;
-    border: 1px solid #18221b;
-    border-radius: 8px;
-    padding: 1.5rem;
-}
-
-.titulo-categoria {
-    color: #e2e8f0;
-    font-size: 1.1rem;
-    margin-bottom: 1rem;
-    border-bottom: 1px solid #233328;
-    padding-bottom: 0.5rem;
-}
-
-.lista-habilidades {
-    list-style: none; /* tiro a bolinha padrão; faço a minha no ::before */
-}
-
-.lista-habilidades li {
-    color: #94a3b8;
-    font-size: 0.95rem;
-    margin-bottom: 0.5rem;
-
-    /* O flex aqui é pra quando o item ocupa duas linhas: a segunda linha fica
-       alinhada com a primeira letra, e não embaixo do marcador. */
-    display: flex;
-    align-items: flex-start;
-}
-
-/* ::before inventa um pedacinho antes do conteúdo, sem existir no HTML.
-   O "content" é obrigatório — sem ele nada aparece. */
-.lista-habilidades li::before {
-    content: "▹";
-    color: #10b981;
-    margin-right: 8px;
-    font-weight: bold;
+.menu-idioma [aria-current] {
+    font-weight: 600;
+    color: var(--cor-texto);
 }
 
 
-/* =========================================
-   10. Projetos
-   ========================================= */
+/* ===== 4. Topo ===== */
 
-/* Mesmo respiro das outras seções, senão os projetos grudam no Contato. */
-.secao-projetos {
-    margin-bottom: 4rem;
+.topo {
+    padding-block: 88px 96px;
 }
 
-.grade-projetos {
-    display: grid;
-
-    /* A linha mais importante do arquivo. Lendo de dentro pra fora:
-         minmax(300px, 1fr) -> coluna com no mínimo 300px, no máximo 1 fração
-                               do espaço livre
-         auto-fit           -> cria quantas colunas couberem
-       Resultado: 3 cartões lado a lado no monitor, 2 no tablet, 1 empilhado
-       no celular — TUDO SEM MEDIA QUERY. Não substituir isso por breakpoints
-       manuais, essa linha já resolve. */
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-
-    gap: 2rem;
-    list-style: none; /* a grade é uma <ul> */
+.nome {
+    margin-top: 24px;
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: -0.035em;
 }
 
-.cartao-projeto {
-    background-color: #151f18;
-    border: 1px solid #233328;
-    border-radius: 8px;
-    padding: 1.8rem;
-
-    /* A transition fica AQUI, no estado normal, e não no :hover.
-       Assim a animação vale nos dois sentidos: ao entrar e ao sair o mouse.
-       Se eu mover pro :hover, a saída fica seca. */
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+.posicionamento {
+    margin-top: 16px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
 }
 
-.cartao-projeto:hover {
-    /* Y negativo sobe (o eixo cresce pra baixo na tela).
-       Uso transform e não margin porque transform roda na placa de vídeo,
-       sem forçar o navegador a recalcular o layout inteiro. Fica bem mais fluido. */
-    transform: translateY(-5px);
-
-    border-color: #10b981;
-    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.15);
+.resumo {
+    max-width: 760px;
+    margin-top: 16px;
+    color: var(--cor-texto-2);
+    text-wrap: pretty;
 }
 
-.titulo-projeto {
-    color: #f8fafc;
-    font-size: 1.3rem;
-    margin-bottom: 1rem;
-}
-
-.descricao-projeto {
-    color: #94a3b8;
-    font-size: 1rem;
-}
-
-/* ---- Subtítulos dos dois níveis da seção ----
-   "Em destaque" e "Outros projetos e estudos". Discretos de propósito:
-   são rótulos de grupo, não concorrem com o "Projetos" (h2) acima. */
-.subtitulo-projetos {
-    color: #94a3b8;
-    font-size: 0.85rem;
-    font-weight: bold;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 1.2rem;
-}
-
-/* O segundo subtítulo precisa de distância da grade de cima,
-   senão parece legenda do último cartão em destaque. */
-.grade-projetos + .subtitulo-projetos {
-    margin-top: 3.5rem;
-}
-
-/* ---- Cartões em destaque (todos os da primeira lista) ----
-   Ocupam a largura inteira, um embaixo do outro.
-   Pra promover/rebaixar um projeto: só adicionar ou tirar a classe
-   "cartao-destaque" no <li> do HTML. Nada mais precisa mudar. */
-.cartao-destaque {
-    /* "1 / -1" = da primeira até a ÚLTIMA linha de coluna da grade, seja
-       quantas forem. Como o auto-fit muda o número de colunas conforme a tela,
-       não dá pra fixar um número aqui — o -1 resolve sozinho. */
-    grid-column: 1 / -1;
-
-    border-color: #2d5c46;  /* borda mais viva que a dos cartões normais */
-    padding: 2.2rem;        /* mais respiro interno = parece mais importante */
-}
-
-.selo-destaque {
-    display: inline-block;
-    margin-bottom: 0.9rem;
-
-    font-size: 0.7rem;
-    font-weight: bold;
-    letter-spacing: 0.1em;  /* espaçar letras dá ar de etiqueta, não de frase */
-    text-transform: uppercase;
-
-    color: #10b981;
-    /* Verde com 12% de opacidade: fundo colorido sem brigar com o texto branco. */
-    background-color: rgba(16, 185, 129, 0.12);
-    border: 1px solid rgba(16, 185, 129, 0.35);
-    border-radius: 999px;
-    padding: 0.25rem 0.75rem;
-}
-
-/* Lista de destaques dentro do cartão: respiro maior que na linha do tempo. */
-.destaques-projeto {
-    margin-top: 1rem;
-}
-
-/* O título do destaque cresce, pra hierarquia ficar óbvia à distância. */
-.cartao-destaque .titulo-projeto {
-    font-size: 1.6rem;
-}
-
-.cartao-destaque .descricao-projeto {
-    /* Limita a linha mesmo o cartão sendo largo. Sem isso, no monitor grande
-       o texto atravessa 1000px e fica cansativo de ler. */
-    max-width: 65ch;
-}
-
-/* Chips de tecnologia. Ficam entre a descrição e o botão.
-   O flex-wrap é essencial: com muitas tags elas quebram pra linha de baixo
-   em vez de estourar a largura do cartão. */
-.tags-projeto {
+.acoes {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.45rem;
-    list-style: none;
-    margin-top: 1.2rem;
+    gap: 12px;
+    margin-top: 32px;
 }
 
-.tags-projeto li {
-    font-size: 0.75rem;
-    /* Fonte monoespaçada dá cara de "termo técnico" e separa visualmente
-       das frases da descrição. */
-    font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
-    color: #94a3b8;
 
-    background-color: #0c130e; /* mesmo fundo da página: o chip "afunda" no cartão */
-    border: 1px solid #233328;
-    border-radius: 999px;      /* valor exagerado = pílula perfeita em qualquer altura */
-    padding: 0.25rem 0.7rem;
+/* ===== 5. Botões e links ===== */
 
-    /* white-space nowrap pra tag de duas palavras ("Em produção") não quebrar
-       no meio e virar duas linhas dentro da pílula. */
+.botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px;
+    font: 500 15px/1.4 var(--fonte);
+    color: var(--cor-texto);
+    text-decoration: none;
     white-space: nowrap;
+    background-color: transparent;
+    border: 1px solid var(--cor-controle);
+    border-radius: var(--raio);
+    cursor: pointer;
+    transition: background-color 150ms ease, border-color 150ms ease, transform 120ms var(--saida);
 }
 
-.botao-projeto {
-    /* Link é inline por natureza e ignora largura/altura/margem vertical.
-       inline-block mantém ele na linha mas deixa eu dar tamanho — é o que
-       transforma link em botão. */
-    display: inline-block;
-
-    margin-top: 1.5rem;
-    padding: 0.6rem 1.2rem;
-
-    text-decoration: none;
-    font-weight: bold;
-
-    color: #10b981;
-    border: 1px solid #10b981;
-    border-radius: 4px;
-
-    transition: background-color 0.2s ease, color 0.2s ease;
+.botao:active, .copiavel:active {
+    transform: scale(0.97);
 }
 
-.botao-projeto:hover {
-    background-color: rgba(16, 185, 129, 0.12);
+.botao:focus-visible, .copiavel:focus-visible {
+    border-radius: var(--raio);
 }
 
-/* Caixa dos botões do cartão. Só existe nos projetos que têm demo ao vivo —
-   nos outros o link do GitHub fica solto mesmo, e o resultado é igual.
-   Pra somar uma demo em outro projeto: envolver os dois <a> nesta div. */
-.acoes-projeto {
-    display: flex;
-    flex-wrap: wrap; /* no celular os botões empilham em vez de espremer */
-    gap: 0.8rem;
-    margin-top: 1.5rem;
-}
-
-/* Dentro da caixa quem dá o espaçamento é ela, não os botões. */
-.acoes-projeto .botao-projeto,
-.acoes-projeto .botao-demo {
-    margin-top: 0;
-}
-
-/* Botão preenchido = ação principal. Ver funcionando vale mais que ler o
-   código, então a demo tem mais peso visual que o link do GitHub. */
-.botao-demo {
-    display: inline-block;
-    padding: 0.6rem 1.2rem;
-
-    text-decoration: none;
-    font-weight: bold;
-
-    color: #0c130e;             /* texto escuro sobre verde = contraste bom */
-    background-color: #10b981;
-    border: 1px solid #10b981;
-    border-radius: 4px;
-
-    transition: background-color 0.2s ease;
-}
-
-.botao-demo:hover {
-    background-color: #0ea472;
-}
-
-.botao-demo:focus-visible {
-    outline: 2px solid #10b981;
-    outline-offset: 3px;
-}
-
-/* Seta diagonal indicando "abre em outro lugar". Feita em CSS, sem ícone. */
-.botao-demo::after {
-    content: "↗";
-    margin-left: 0.4rem;
-}
-
-
-/* Prints do projeto. Grade que vira uma coluna só no celular — no desktop
-   as duas imagens ficam lado a lado, no telefone empilham. Sem media query:
-   o auto-fit com minmax já resolve sozinho. */
-.prints-projeto {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1rem;
-    margin-top: 1.5rem;
-}
-
-.prints-projeto img {
-    display: block;      /* tira o vão fantasma que o inline deixa embaixo */
-    width: 100%;
-    height: auto;        /* com o width/height no HTML, mantém a proporção */
-
-    border: 1px solid #233328;
-    border-radius: 6px;
-}
-
-/* ---- Outros projetos e estudos (grade compacta) ----
-   Mesma .cartao-projeto, só que menor em tudo: padding, título, texto,
-   botões. Colunas mais estreitas (240px) = 3 lado a lado no notebook. */
-.intro-estudos {
-    color: #94a3b8;
-    font-size: 0.9rem;
-    margin-top: -0.6rem;   /* cola no subtítulo, que já tem margem embaixo */
-    margin-bottom: 1.2rem;
-}
-
-.grade-estudos {
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.2rem;
-}
-
-.cartao-compacto {
-    padding: 1.3rem;
-    background-color: #111a14;  /* um tom mais apagado que o cartão normal */
-
-    /* Coluna flex pra empurrar os botões pro fim do cartão: assim, em
-       cartões com textos de tamanhos diferentes, os botões ficam alinhados. */
-    display: flex;
-    flex-direction: column;
-}
-
-.cartao-compacto .titulo-projeto {
-    font-size: 1.05rem;
-    margin-bottom: 0.6rem;
-}
-
-.cartao-compacto .descricao-projeto {
-    font-size: 0.9rem;
-}
-
-.cartao-compacto .tags-projeto {
-    margin-top: 0.9rem;
-}
-
-/* margin-top: auto = "ocupe todo o espaço que sobrar acima de mim".
-   É isso que joga os botões pro rodapé do cartão. */
-.cartao-compacto .acoes-projeto {
-    margin-top: auto;
-    padding-top: 1rem;
-}
-
-.cartao-compacto .botao-projeto,
-.cartao-compacto .botao-demo {
-    padding: 0.4rem 0.9rem;
-    font-size: 0.85rem;
-}
-
-/* No compacto o hover sobe menos: é coadjuvante, não precisa pular. */
-.cartao-compacto:hover {
-    transform: translateY(-3px);
-    box-shadow: none;
-}
-
-/* Credenciais da conta de demonstração. Discreto de propósito: é apoio do
-   botão "Ver ao vivo", não concorre com ele. */
-.nota-demo {
-    margin-top: 0.9rem;
-    font-size: 0.9rem;
-    color: #94a3b8;
-}
-
-/* Link dentro da nota (ex.: "Chapa Delivery" na nota do BarrioERP).
-   Sublinhado de propósito: num texto corrido, sem sublinhado ninguém
-   percebe que dá pra clicar. */
-.link-nota {
-    color: #10b981;
-    text-underline-offset: 3px;
-}
-
-.link-nota:hover {
-    color: #34d399;
-}
-
-.nota-demo code {
-    padding: 0.15rem 0.4rem;
-
-    font-size: 0.88rem;
-    color: #cbd5e1;
-    background-color: #0f1712;
-    border: 1px solid #233328;
-    border-radius: 3px;
-}
-
-
-/* =========================================
-   11. Contato
-   ========================================= */
-
-.secao-contato {
-    margin-bottom: 2rem;
-}
-
-.texto-contato {
-    color: #94a3b8;
-    margin-bottom: 2rem;
-    max-width: 55ch;
-}
-
-.formulario-contato {
-    /* Flex em coluna com gap: espaça os campos sem eu ter que ficar
-       colocando margin-bottom em cada um. */
-    display: flex;
-    flex-direction: column;
-    gap: 1.2rem;
-    max-width: 600px; /* form largo demais fica desconfortável de preencher */
-}
-
-.campo-formulario {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-}
-
-.campo-formulario label {
-    font-size: 0.9rem;
-    color: #e2e8f0;
-    font-weight: bold;
-}
-
-.campo-formulario input,
-.campo-formulario textarea {
-    /* Campo de formulário NÃO herda fonte do body por padrão — vem com a fonte
-       feia do sistema. Esse "inherit" é obrigatório, senão destoa do resto. */
-    font-family: inherit;
-    font-size: 1rem;
-
-    color: #e2e8f0;
-    background-color: #0f1712;
-    border: 1px solid #233328;
-    border-radius: 6px;
-    padding: 0.7rem 0.9rem;
-
-    transition: border-color 0.2s ease;
-}
-
-.campo-formulario textarea {
-    /* Só deixo esticar na vertical. O "both" (padrão) permite arrastar pros
-       lados e estourar o layout do site. */
-    resize: vertical;
-    min-height: 120px;
-}
-
-/* Estado de foco: quando estou digitando naquele campo */
-.campo-formulario input:focus,
-.campo-formulario textarea:focus {
-    outline: none; /* removo o padrão SÓ porque coloco a borda verde no lugar */
-    border-color: #10b981;
-}
-
-/* Vermelho quando o navegador reprova o valor (e-mail sem @, por exemplo).
-   ATENÇÃO ao seletor: é :user-invalid, NÃO :invalid.
-   O :invalid pega campo obrigatório vazio já no carregamento da página — o
-   formulário nasceria todo vermelho antes da pessoa digitar qualquer coisa.
-   O :user-invalid só entra depois que a pessoa mexeu no campo e saiu dele.
-   Navegador antigo simplesmente ignora a regra: perde o vermelho, mas a
-   validação continua funcionando normal. */
-.campo-formulario input:user-invalid,
-.campo-formulario textarea:user-invalid {
-    border-color: #dc2626;
-}
-
-/* A armadilha antispam. Escondo sem usar display:none, porque alguns robôs
-   ignoram campo com display:none — assim ele continua "existindo" pra eles. */
-.campo-armadilha {
-    position: absolute;
-    left: -9999px;
-    opacity: 0;
-    height: 0;
-    width: 0;
-}
-
-.botao-enviar {
-    align-self: flex-start; /* não estica o botão na largura toda do form */
-
-    font-family: inherit;
-    font-size: 1rem;
-    font-weight: bold;
-
-    color: #0c130e;            /* texto escuro sobre fundo verde = bom contraste */
-    background-color: #10b981;
-    border: 1px solid #10b981;
-    border-radius: 4px;
-    padding: 0.7rem 1.6rem;
-    cursor: pointer;           /* botão <button> não vira mãozinha sozinho */
-
-    transition: background-color 0.2s ease, opacity 0.2s ease;
-}
-
-.botao-enviar:hover {
-    background-color: #0ea472;
-}
-
-.botao-enviar:focus-visible {
-    outline: 2px solid #10b981;
-    outline-offset: 3px;
-}
-
-/* Enquanto está enviando, o JS desabilita o botão. Sem esse estado visual a
-   pessoa acha que não funcionou e clica de novo, mandando duas mensagens. */
-.botao-enviar:disabled {
+.botao:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
 
-/* Mensagem de retorno. Nasce vazia e sem ocupar espaço; o JS põe o texto
-   e uma das classes de estado abaixo. */
-.retorno-formulario {
-    font-size: 0.95rem;
-    margin: 0;
+.botao-principal {
+    color: var(--cor-fundo);
+    background-color: var(--cor-acento);
+    border-color: var(--cor-acento);
 }
 
-.retorno-formulario.sucesso {
-    color: #10b981;
+.botao-icone {
+    width: 44px;
+    padding: 0;
+}
+
+/* Os dois textos ("Copiar" e "Copiado!") ocupam a mesma célula da grade: a
+   largura é sempre a do maior, então o botão não muda de tamanho. */
+.troca {
+    display: inline-grid;
+    justify-items: center;
+}
+
+.troca .icone {
+    display: block;
+}
+
+.troca > * {
+    grid-area: 1 / 1;
+    transition: opacity 150ms ease;
+}
+
+.troca > :last-child,
+.copiado .troca > :first-child {
+    opacity: 0;
+}
+
+.copiado .troca > :last-child {
+    opacity: 1;
+}
+
+/* E-mail e senha da conta de demonstração do CoTrip */
+.copiavel {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 32px;
+    padding: 4px 8px;
+    font: 400 13px/1.4 var(--fonte-mono);
+    color: var(--cor-texto);
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    cursor: pointer;
+    transition: border-color 150ms ease, transform 120ms var(--saida);
+}
+
+.links-projeto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.links-projeto a {
+    padding-block: 4px;
+}
+
+
+/* ===== 6. Projetos ===== */
+
+.secao {
+    margin-bottom: var(--entre-secoes);
+}
+
+.titulo-secao {
+    margin-bottom: 32px;
+    font-size: 32px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.descricao {
+    color: var(--cor-texto-2);
+    text-wrap: pretty;
+}
+
+.resultados {
+    display: grid;
+    gap: 8px;
+    color: var(--cor-texto);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.resultados li {
+    position: relative;
+    padding-left: 20px;
+    text-wrap: pretty;
+}
+
+/* Traço curto no lugar da bolinha */
+.resultados li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.75em;
+    width: 8px;
+    height: 1px;
+    background-color: var(--cor-texto-3);
+}
+
+/* ---- HMPCF ---- */
+.ancora {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    padding: 48px;
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-maior);
+}
+
+.ancora-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.titulo-ancora {
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+.arquitetura {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.fluxo {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 28px 16px;
+}
+
+.etapa {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--cor-texto-2);
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+}
+
+.etapa strong {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--cor-texto);
+}
+
+.etapa-larga {
+    grid-column: 1 / -1;
+}
+
+.etapa-alta {
+    grid-row: span 2;
+}
+
+/* O fim do caminho é o que o sistema entrega */
+.etapa-final {
+    border-color: var(--cor-acento);
+}
+
+/* Linha que liga cada etapa à anterior: cobre o vão de 28px da grade. */
+.etapa-ligada::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: 1px;
+    height: 28px;
+    background-color: var(--cor-controle);
+}
+
+/* Com prints: galeria na direita e arquitetura deitada embaixo, na largura
+   toda. Quem põe a classe é o script.js, quando acha as imagens. */
+.ancora.com-prints .galeria {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+@media (min-width: 901px) {
+    .com-prints .arquitetura {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .com-prints .fluxo {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px 28px;
+    }
+
+    .com-prints .etapa-larga {
+        grid-column: auto;
+        grid-row: span 2;
+    }
+
+    .com-prints .etapa-alta {
+        grid-column: 3 / -1;
+        grid-row: 1;
+    }
+
+    /* Deitado, a ligação sai da lateral e não de cima */
+    .com-prints .etapa-ligada::before {
+        left: auto;
+        right: 100%;
+        top: 50%;
+        bottom: auto;
+        width: 28px;
+        height: 1px;
+    }
+}
+
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-content: start;
+}
+
+.galeria .ampliar:first-child {
+    grid-column: 1 / -1;
+}
+
+.galeria .ampliar:not(:first-child) img {
+    aspect-ratio: 3 / 4;
+}
+
+/* ---- Imagens que abrem no lightbox ---- */
+.ampliar {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    cursor: zoom-in;
+    transition: border-color 150ms ease;
+}
+
+.ampliar img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+}
+
+.legenda {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* ---- Grade de duas colunas ---- */
+.grade-projetos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.cartao {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-maior);
+}
+
+.cartao .legenda {
+    margin-bottom: 8px;
+}
+
+.titulo-projeto {
+    font-size: 20px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+/* A stack empurra o que vem depois dela pro pé do cartão: os rodapés da
+   mesma linha ficam alinhados mesmo com textos de tamanhos diferentes. */
+.cartao .stack {
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.nota {
+    font-size: 14px;
+    color: var(--cor-texto-2);
+}
+
+.demo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ---- Lista compacta ---- */
+.subtitulo {
+    margin: 64px 0 16px;
+    font-size: 20px;
+    line-height: 1.3;
+}
+
+.linha-projeto {
+    display: grid;
+    grid-template-columns: 296px minmax(0, 1fr) 210px 196px;
+    align-items: baseline;
+    gap: 4px 24px;
+    padding-block: 16px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.linha-projeto:last-child {
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.linha-projeto h4 {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.linha-projeto p:not(.stack) {
+    font-size: 15px;
+    color: var(--cor-texto-2);
+}
+
+.linha-projeto .links-projeto {
+    gap: 4px 16px;
+    justify-content: flex-end;
+    font-size: 14px;
+}
+
+
+/* ===== 7. Experiência e stack ===== */
+
+.item-tempo, .matriz > div {
+    display: grid;
+    grid-template-columns: 272px minmax(0, 1fr);
+    gap: 8px 32px;
+    border-top: 1px solid var(--cor-borda);
+}
+
+.item-tempo {
+    padding-block: 32px;
+}
+
+.item-tempo:last-child {
+    padding-bottom: 0;
+}
+
+.periodo {
+    padding-top: 4px;
+}
+
+.item-tempo .resultados {
+    max-width: 64ch;
+    margin-top: 16px;
+}
+
+.matriz > div {
+    align-items: baseline;
+    padding-block: 16px;
+}
+
+.matriz > div:last-child {
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.matriz dt {
+    font-weight: 500;
+}
+
+.matriz dd {
+    font-size: 14px;
+    color: var(--cor-texto-2);
+}
+
+
+/* ===== 8. Contato ===== */
+
+.contato {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 64px;
+    margin-bottom: 96px;
+}
+
+.contato .titulo-secao {
+    margin-bottom: 16px;
+}
+
+.formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.campo {
+    display: grid;
+    gap: 8px;
+}
+
+.campo-largo, .retorno-formulario {
+    grid-column: 1 / -1;
+}
+
+.campo label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.campo input, .campo textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    /* 16px: menos que isso o iPhone dá zoom ao focar */
+    font: 400 16px/1.5 var(--fonte);
+    color: var(--cor-texto);
+    background-color: var(--cor-superficie);
+    border: 1px solid var(--cor-controle);
+    border-radius: var(--raio);
+}
+
+.campo textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.campo :focus-visible {
+    outline-offset: 0;
+    border-radius: var(--raio);
+}
+
+/* :user-invalid só vale depois que a pessoa mexeu no campo; :invalid
+   deixaria o formulário vermelho já ao abrir a página. */
+.campo :user-invalid {
+    border-color: var(--cor-erro);
+}
+
+.campo-armadilha {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.botao-enviar {
+    justify-self: start;
+}
+
+.retorno-formulario {
+    font-size: 15px;
+    color: var(--cor-texto);
+}
+
+.retorno-formulario:empty {
+    display: none;
 }
 
 .retorno-formulario.erro {
-    color: #dc2626;
+    color: var(--cor-erro);
+}
+
+.rodape {
+    padding-block: 32px;
+    font-size: 14px;
+    color: var(--cor-texto-3);
+    border-top: 1px solid var(--cor-borda);
 }
 
 
-/* =========================================
-   12. Rodapé
-   ========================================= */
+/* ===== 9. Lightbox ===== */
 
-.rodape-principal {
-    text-align: center;
-    padding: 2rem 1rem;
-    background-color: #080d0a;
-    border-top: 3px solid #10b981; /* espelha a borda do cabeçalho, fecha o site */
-}
-
-.links-contato {
-    margin-top: 1rem;
-}
-
-.link-rodape {
-    margin: 0 0.5rem;
-    display: inline-block;
-    color: #10b981;
-    text-decoration: none;
-}
-
-.link-rodape:hover {
-    text-decoration: underline;
-}
-
-
-/* =========================================
-   13. Botão "voltar ao topo"
-   ========================================= */
-
-/* position: fixed gruda na janela e não rola com a página — diferente do
-   sticky do menu, que faz parte do fluxo. */
-.botao-topo {
-    position: fixed;
-    right: 1.5rem;
-    bottom: 1.5rem;
-    z-index: 150; /* acima do conteúdo, abaixo do link de pular (200) */
-
-    /* Flex só pra centralizar a setinha dentro do círculo, na horizontal
-       e na vertical. É a forma mais confiável de centrar um caractere. */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 46px;
-    height: 46px;
-    border-radius: 50%; /* 50% em elemento quadrado = círculo */
-
-    font-size: 1.3rem;
-    font-weight: bold;
-    line-height: 1;
-    text-decoration: none;
-
-    color: #0c130e;
-    background-color: #10b981;
+/* O estado base é o "fechado"; [open] é o aberto e @starting-style é de onde
+   ele parte. O allow-discrete segura o display até a saída terminar.
+   Navegador sem suporte só abre e fecha sem animar. */
+.lightbox {
+    max-width: none;
+    max-height: none;
+    margin: auto;
+    padding: 5px; /* espaço pro contorno de foco não ser cortado */
+    color: var(--cor-texto);
+    background-color: transparent;
     border: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-
-    transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease;
-}
-
-.botao-topo:hover {
-    background-color: #0ea472;
-}
-
-.botao-topo:focus-visible {
-    outline: 2px solid #10b981;
-    outline-offset: 3px;
-}
-
-/* MESMA LÓGICA da classe "revelar": quem esconde é o JS, não o HTML.
-   O botão nasce VISÍVEL e o script adiciona "oculto" quando estou no topo
-   da página (onde ele não teria função). Se o JS falhar, o botão só fica
-   sempre visível — continua funcionando, porque é um link comum pra #topo. */
-.botao-topo.oculto {
     opacity: 0;
-    transform: translateY(12px);
-    pointer-events: none; /* não intercepta cliques enquanto invisível */
+    transform: scale(0.97);
+    transition: opacity 150ms var(--saida), transform 150ms var(--saida),
+                display 150ms allow-discrete, overlay 150ms allow-discrete;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .botao-topo {
-        transition: none;
-    }
-}
-
-
-/* =========================================
-   14. Animação de revelação no scroll
-   ========================================= */
-
-/* CUIDADO AO MEXER AQUI.
-   A classe "revelar" é aplicada pelo script.js, NUNCA escrita no HTML.
-   Motivo: ela deixa o elemento invisível (opacity: 0). Se estivesse no HTML e
-   o JS falhasse ou não carregasse, o site inteiro ficaria em branco.
-   Do jeito atual, sem JS nada recebe a classe e tudo aparece normal. */
-.revelar {
+.lightbox::backdrop {
+    background-color: var(--cor-veu);
     opacity: 0;
-    transform: translateY(20px); /* começa 20px mais baixo e sobe */
-
-    /* Animo só opacity e transform de propósito: são as duas propriedades que
-       a placa de vídeo resolve sozinha, sem obrigar o navegador a recalcular
-       o layout da página. Animar height, top ou margin engasga. */
-    transition: opacity 0.5s ease, transform 0.5s ease;
+    transition: opacity 150ms ease, display 150ms allow-discrete, overlay 150ms allow-discrete;
 }
 
-/* O JS adiciona "visivel" quando o elemento entra na tela. */
-.revelar.visivel {
+.lightbox[open] {
     opacity: 1;
     transform: none;
+    transition-duration: 220ms;
 }
 
-/* Se a pessoa pediu menos movimento no sistema, a animação inteira é
-   desligada — mesmo que o JS já tenha posto as classes, isto vence. */
-@media (prefers-reduced-motion: reduce) {
-    .revelar,
-    .revelar.visivel {
-        opacity: 1;
-        transform: none;
-        transition: none;
+.lightbox[open]::backdrop {
+    opacity: 1;
+}
+
+@starting-style {
+    .lightbox[open] {
+        opacity: 0;
+        transform: scale(0.97);
+    }
+
+    .lightbox[open]::backdrop {
+        opacity: 0;
     }
 }
 
+.lightbox figure {
+    display: grid;
+    gap: 12px;
+}
 
-/* =========================================
-   15. Telas pequenas
-   ========================================= */
+.lightbox img {
+    max-width: min(1440px, calc(100vw - 32px));
+    max-height: calc(100dvh - 112px);
+    margin-inline: auto;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+}
 
-/* As grades já se viram sozinhas (auto-fit), mas tamanho de fonte fixo não.
-   2.8rem é bom no notebook e exagerado no celular.
-   max-width: 600px = aplica quando a tela tiver 600px OU MENOS. */
-@media (max-width: 600px) {
-    .titulo-site {
-        font-size: 2rem;
+.lightbox figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 14px;
+}
+
+.lightbox-acoes {
+    display: flex;
+    gap: 8px;
+}
+
+/* Hover só onde existe mouse: no toque ele ficaria grudado. */
+@media (hover: hover) and (pointer: fine) {
+    a:hover { color: var(--cor-acento-hover); }
+    .menu-logo:hover, .menu-link:hover, .menu-idioma a:hover { color: var(--cor-texto); }
+    .botao:hover { color: var(--cor-texto); background-color: var(--cor-elevada); }
+    .botao-principal:hover { color: var(--cor-fundo); background-color: var(--cor-acento-hover); border-color: var(--cor-acento-hover); }
+    .copiavel:hover, .ampliar:hover { border-color: var(--cor-controle); }
+}
+
+
+/* ===== 10. Telas menores ===== */
+
+@media (max-width: 1060px) {
+    /* Nome e links em cima; descrição e stack embaixo */
+    .linha-projeto {
+        grid-template-columns: minmax(0, 1fr) auto;
     }
 
-    .subtitulo-site {
-        font-size: 1rem;
+    .linha-projeto .links-projeto {
+        grid-area: 1 / 2;
     }
 
-    .titulo-secao {
-        font-size: 1.5rem;
+    .linha-projeto p {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 900px) {
+    .ancora, .contato {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .conteudo-principal {
-        padding: 2rem 1rem;
+    .ancora.com-prints .galeria {
+        grid-column: 1;
+        grid-row: 2;
     }
 
-    /* No celular o menu vira coluna: nome em cima, links embaixo, tudo
-       centralizado. Tentar manter lado a lado com 5 links espremia tudo
-       e cortava o "Contato" fora da tela. */
-    .menu-navegacao {
-        flex-direction: column;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.7rem 1rem;
+    .contato {
+        gap: 48px;
+    }
+
+    .item-tempo, .matriz > div {
+        grid-template-columns: 180px minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    :root {
+        --entre-secoes: 80px;
+    }
+
+    .largura {
+        padding-inline: 20px;
+    }
+
+    /* Menu em duas linhas: nome e idioma, depois os links */
+    .menu-interno {
+        flex-wrap: wrap;
+        gap: 0 16px;
+        padding-block: 4px;
     }
 
     .menu-lista {
-        gap: 0.4rem 1rem;
+        order: 1;
+        width: 100%;
+        gap: 20px;
     }
 
-    .menu-link {
-        font-size: 0.85rem;
+    .topo {
+        padding-block: 48px 64px;
     }
 
-    /* Rede de segurança: com o menu em duas linhas, os 5rem lá de cima não
-       bastam e o título da seção para cortado atrás dele.
-       O script.js mede a altura real do menu e sobrescreve este valor —
-       isto aqui é só o que vale se o JS não carregar. */
+    .nome { font-size: 44px; }
+    .posicionamento { font-size: 20px; }
+    .titulo-secao { font-size: 26px; margin-bottom: 24px; }
+    .titulo-ancora { font-size: 28px; }
+
+    .acoes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .topo .botao-principal, .topo [data-copiar] {
+        grid-column: 1 / -1;
+    }
+
+    .grade-projetos {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ancora {
+        gap: 32px;
+        padding: 24px 20px;
+    }
+
+    .cartao {
+        padding: 20px;
+    }
+
+    .fluxo {
+        grid-auto-rows: auto;
+    }
+
+    .etapa {
+        padding: 12px;
+    }
+
+    .item-tempo, .matriz > div, .formulario {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .links-projeto a {
+        padding-block: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
     html {
-        scroll-padding-top: 8rem;
+        scroll-behavior: auto;
     }
 
-    /* Botão de voltar ao topo um pouco menor e mais perto do canto,
-       pra não cobrir conteúdo em tela pequena. */
-    .botao-topo {
-        right: 1rem;
-        bottom: 1rem;
-        width: 42px;
-        height: 42px;
+    .botao, .copiavel, .lightbox, .lightbox[open], .lightbox::backdrop {
+        transition: none;
+    }
+
+    .botao:active, .copiavel:active, .lightbox {
+        transform: none;
     }
 }
