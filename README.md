@@ -74,9 +74,9 @@ continua funcionando.
 **O conteúdo não depende de JavaScript.** Sem ele, as imagens abrem como link, o
 botão de e-mail vira `mailto:` e nada fica escondido.
 
-**Prints do HMPCF sem editar HTML.** O script procura `hmpcf-desktop.webp`,
-`hmpcf-mobile.webp` e `hmpcf-relatorio.webp` em `imagens/` e monta a galeria com
-os que existirem. Painel, recepção, planilha
+**Galeria do HMPCF tolerante a falta de print.** O `index.html` aponta
+`hmpcf-desktop.webp`, `hmpcf-mobile.webp` e `hmpcf-relatorio.webp`, em `imagens/`,
+e o script mostra só os que carregarem. Painel, recepção, planilha
 e BPA se revezam no quadro principal. Só entram prints com dados fictícios.
 
 **A linha do BPA-I é de verdade.** Saiu do gerador do HMPCF, com paciente inventado,
