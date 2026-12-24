@@ -137,13 +137,24 @@
                         <li class="etapa etapa-ligada"><strong>BPA local + Firebird</strong><span>No notebook do faturamento, funciona até sem rede</span></li>
                         <li class="etapa etapa-ligada etapa-final"><strong>Arquivo BPA-I</strong><span>Pronto para o faturamento do SUS</span></li>
                     </ol>
+
+                    <!-- Linha gerada pelo próprio bpa_gerador.py, com paciente e CNES
+                         inventados. Cada ponto é um espaço em branco. São 351 posições:
+                         mudou o layout, gerar de novo em vez de editar à mão. -->
+                    <details class="linha-bpa">
+                        <summary>Ver uma linha do arquivo BPA-I por dentro</summary>
+                        <div class="linha-bpa-corpo">
+                            <p class="linha-bpa-texto" translate="no"><span style="--i:0" data-campo="Tipo do registro: 03 é paciente individualizado" data-posicao="1–2">03</span><span style="--i:1" data-campo="CNES do hospital" data-posicao="3–9">0000000</span><span style="--i:2" data-campo="Competência: ano e mês do faturamento" data-posicao="10–15">202612</span><span style="--i:3" data-campo="Cartão SUS do profissional" data-posicao="16–30">700000000000001</span><span style="--i:4" data-campo="Ocupação do profissional (CBO)" data-posicao="31–36">225125</span><span style="--i:5" data-campo="Data do atendimento" data-posicao="37–44">20261222</span><span style="--i:6" data-campo="Folha" data-posicao="45–47">001</span><span style="--i:7" data-campo="Linha dentro da folha" data-posicao="48–49">02</span><span style="--i:8" data-campo="Procedimento realizado" data-posicao="50–59">0301060029</span><span style="--i:9" data-campo="Cartão SUS do paciente, sempre em branco" data-posicao="60–74">···············</span><span style="--i:10" data-campo="Sexo" data-posicao="75">F</span><span style="--i:11" data-campo="Município do paciente (IBGE)" data-posicao="76–81">240360</span><span style="--i:12" data-campo="CID, não preenchido" data-posicao="82–85">····</span><span style="--i:13" data-campo="Idade na data do atendimento" data-posicao="86–88">037</span><span style="--i:14" data-campo="Quantidade" data-posicao="89–94">000001</span><span style="--i:15" data-campo="Caráter do atendimento: 02 é urgência" data-posicao="95–96">02</span><span style="--i:16" data-campo="Autorização, não preenchida" data-posicao="97–109">·············</span><span style="--i:17" data-campo="Origem da informação" data-posicao="110–112">BPA</span><span style="--i:18" data-campo="Nome do paciente, sempre com 30 posições" data-posicao="113–142">CAPITOLINA·PADUA··············</span><span style="--i:19" data-campo="Data de nascimento" data-posicao="143–150">19890907</span><span style="--i:20" data-campo="Raça/cor" data-posicao="151–152">03</span><span style="--i:21" data-campo="Etnia, só para indígenas" data-posicao="153–156">····</span><span style="--i:22" data-campo="Nacionalidade" data-posicao="157–159">010</span><span style="--i:23" data-campo="Serviço, equipe e CNPJ, não preenchidos" data-posicao="160–191">································</span><span style="--i:24" data-campo="CEP" data-posicao="192–199">59575000</span><span style="--i:25" data-campo="Tipo de logradouro" data-posicao="200–202">081</span><span style="--i:26" data-campo="Endereço" data-posicao="203–232">RUA·DE·EXEMPLO················</span><span style="--i:27" data-campo="Complemento" data-posicao="233–242">··········</span><span style="--i:28" data-campo="Número" data-posicao="243–247">20···</span><span style="--i:29" data-campo="Bairro" data-posicao="248–277">CENTRO························</span><span style="--i:30" data-campo="Telefone com DDD" data-posicao="278–288">84900006851</span><span style="--i:31" data-campo="E-mail" data-posicao="289–328">········································</span><span style="--i:32" data-campo="Equipe (INE), não preenchida" data-posicao="329–338">··········</span><span style="--i:33" data-campo="CPF do paciente" data-posicao="339–349">00000007919</span><span style="--i:34" data-campo="Situação de rua" data-posicao="350">n</span><span style="--i:35" data-campo="Paciente sem documento" data-posicao="351">n</span></p>
+                            <p class="legenda linha-bpa-campo"><span>351 posições, com dados fictícios. Cada ponto é um espaço em branco.</span></p>
+                        </div>
+                    </details>
                 </figure>
 
-                <div class="galeria" hidden>
+                <div class="galeria" data-vitrine hidden>
                     <a class="ampliar" hidden href="imagens/hmpcf-desktop.webp" data-grupo="hmpcf" data-legenda="HMPCF: painel gerencial, com dados fictícios" data-alt="Painel gerencial do HMPCF: atendimentos de hoje, do plantão e do mês, com gráficos por dia e por hora"></a>
                     <a class="ampliar" hidden href="imagens/hmpcf-mobile.webp" data-grupo="hmpcf" data-legenda="HMPCF: consulta da diretoria no celular, com dados fictícios" data-alt="Tela do HMPCF no celular"></a>
                     <a class="ampliar" hidden href="imagens/hmpcf-relatorio.webp" data-grupo="hmpcf" data-legenda="HMPCF: relatório em PDF, com dados fictícios" data-alt="Página do relatório em PDF do HMPCF"></a>
-                    <p class="legenda">Dados fictícios <span class="mais-telas"><a class="ampliar-texto" href="imagens/hmpcf-recepcao.webp" data-grupo="hmpcf" data-legenda="HMPCF: ficha da recepção, com dados fictícios">Recepção</a> <a class="ampliar-texto" href="imagens/hmpcf-planilha.webp" data-grupo="hmpcf" data-legenda="HMPCF: planilha do plantão, com dados fictícios">Planilha</a> <a class="ampliar-texto" href="imagens/hmpcf-bpa.webp" data-grupo="hmpcf" data-legenda="HMPCF: digitação do BPA, com dados fictícios">BPA</a></span></p>
+                    <p class="legenda"><span class="mais-telas"><a class="ampliar-texto" href="imagens/hmpcf-desktop.webp" data-grupo="hmpcf" data-legenda="HMPCF: painel gerencial, com dados fictícios">Painel</a> <a class="ampliar-texto" href="imagens/hmpcf-recepcao.webp" data-grupo="hmpcf" data-legenda="HMPCF: ficha da recepção, com dados fictícios">Recepção</a> <a class="ampliar-texto" href="imagens/hmpcf-planilha.webp" data-grupo="hmpcf" data-legenda="HMPCF: planilha do plantão, com dados fictícios">Planilha</a> <a class="ampliar-texto" href="imagens/hmpcf-bpa.webp" data-grupo="hmpcf" data-legenda="HMPCF: digitação do BPA, com dados fictícios">BPA</a></span> <span>Dados fictícios</span> <button type="button" class="vitrine-pausa" hidden aria-pressed="false">Pausar</button></p>
                 </div>
             </article>
 
@@ -153,11 +164,11 @@
 
                 <!-- NÃO usar o print 12-admin: mostra telefone e endereço que
                      podem ser do bar real. -->
-                <li class="cartao">
+                <li class="cartao" data-vitrine>
                     <a class="ampliar" href="imagens/barrioerp-mesas.webp" data-grupo="barrioerp" data-legenda="BarrioERP: mapa de mesas">
                         <img src="imagens/barrioerp-mesas.webp" width="1440" height="900" loading="lazy" alt="Mapa de mesas do BarrioERP: vinte mesas, com tempo aberto e valor nas ocupadas e destaque em quem pediu a conta.">
                     </a>
-                    <p class="legenda">Mapa de mesas <span class="mais-telas"><a class="ampliar-texto" href="imagens/barrioerp-comanda.webp" data-grupo="barrioerp" data-legenda="BarrioERP: comanda aberta">Comanda</a> <a class="ampliar-texto" href="imagens/barrioerp-cozinha.webp" data-grupo="barrioerp" data-legenda="BarrioERP: fila da cozinha">Cozinha</a></span></p>
+                    <p class="legenda"><span class="mais-telas"><a class="ampliar-texto" href="imagens/barrioerp-mesas.webp" data-grupo="barrioerp" data-legenda="BarrioERP: mapa de mesas">Mesas</a> <a class="ampliar-texto" href="imagens/barrioerp-comanda.webp" data-grupo="barrioerp" data-legenda="BarrioERP: comanda aberta">Comanda</a> <a class="ampliar-texto" href="imagens/barrioerp-cozinha.webp" data-grupo="barrioerp" data-legenda="BarrioERP: fila da cozinha">Cozinha</a></span> <button type="button" class="vitrine-pausa" hidden aria-pressed="false">Pausar</button></p>
                     <p class="status">Multi-tenant</p>
                     <h3 class="titulo-projeto">BarrioERP</h3>
                     <p class="descricao">Sistema de gestão para bares e restaurantes: mesas, comandas, cozinha, caixa, fiado e estoque. Cada bar tem a própria instalação, com código multi-tenant.</p>
@@ -171,11 +182,11 @@
                     <p class="nota">Código privado, demonstração sob pedido. A mesma arquitetura está aberta no <a href="#chapa-delivery">Chapa Delivery</a>.</p>
                 </li>
 
-                <li class="cartao">
+                <li class="cartao" data-vitrine>
                     <a class="ampliar" href="imagens/cotrip-quadro.webp" data-grupo="cotrip" data-legenda="CoTrip: quadro de viagens">
                         <img src="imagens/cotrip-quadro.webp" width="1440" height="1000" loading="lazy" alt="Quadro do CoTrip: linha do tempo por ano com cartões de viagem, status e orçamento estimado.">
                     </a>
-                    <p class="legenda">Quadro de viagens <a class="ampliar-texto" href="imagens/cotrip-compartilhar.webp" data-grupo="cotrip" data-legenda="CoTrip: convite de membros">Ver convite</a></p>
+                    <p class="legenda"><span class="mais-telas"><a class="ampliar-texto" href="imagens/cotrip-quadro.webp" data-grupo="cotrip" data-legenda="CoTrip: quadro de viagens">Quadro</a> <a class="ampliar-texto" href="imagens/cotrip-compartilhar.webp" data-grupo="cotrip" data-legenda="CoTrip: convite de membros">Convite</a></span> <button type="button" class="vitrine-pausa" hidden aria-pressed="false">Pausar</button></p>
                     <p class="status"><span class="ponto ponto-ativo" aria-hidden="true"></span>Ao vivo</p>
                     <h3 class="titulo-projeto">CoTrip</h3>
                     <p class="descricao">Quadro para planejar viagens em grupo, da ideia à viagem feita, com época, orçamento por pessoa e anotações.</p>

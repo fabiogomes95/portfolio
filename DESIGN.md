@@ -157,7 +157,12 @@ Canais diretos à esquerda (Copiar e-mail, LinkedIn, GitHub, Currículo) e formu
 | Lightbox | `<dialog>` nativo; opacidade e `scale(0.97 → 1)` em 220ms, saída em 150ms; legenda, setas quando há mais de uma imagem |
 | Fechar lightbox | `Esc`, clique fora ou botão; o foco volta para a imagem de origem |
 | Imagens | Hover só clareia a borda |
+| Prints | Revezam no mesmo quadro a cada 4s, um projeto por vez e só na tela. A barra sob o nome é o relógio. Param com o mouse em cima, no botão Pausar ou ao escolher uma tela |
+| Caminho do atendimento | As ligações se desenham uma vez, da Recepção ao Arquivo BPA-I, em cerca de 2s |
+| Linha do BPA-I | Ao abrir, os campos entram na ordem em que o gerador escreve; mouse, toque ou setas mostram o que é cada um |
 | Rolagem | Sem animação de entrada nas seções |
+
+**Regra:** animação só entra se explicar algo do projeto. Nada de seção surgindo, cartão flutuando, texto se digitando, número contando, partícula ou gradiente em movimento.
 
 - Hover só em aparelhos com mouse. `prefers-reduced-motion` remove todo movimento.
 - **Sem JavaScript:** o conteúdo aparece inteiro, as imagens abrem como link, o e-mail vira `mailto:` e o formulário envia normalmente.

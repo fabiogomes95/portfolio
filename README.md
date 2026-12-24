@@ -31,7 +31,7 @@ atualização de terceiro nem carrega script de outro domínio.
 | | |
 |---|---|
 | Layout | CSS Grid e Flexbox |
-| Interatividade | Menu ativo com `IntersectionObserver`, lightbox com `<dialog>` nativo e botões de copiar |
+| Interatividade | Menu ativo com `IntersectionObserver`, lightbox com `<dialog>` nativo, prints que se revezam e botões de copiar |
 | Tipografia | Geist e Geist Mono, hospedadas no próprio site |
 | Formulário | Formspree via `fetch`, com aprimoramento progressivo |
 | Hospedagem | GitHub Pages |
@@ -75,8 +75,11 @@ botão de e-mail vira `mailto:` e nada fica escondido.
 
 **Prints do HMPCF sem editar HTML.** O script procura `hmpcf-desktop.webp`,
 `hmpcf-mobile.webp` e `hmpcf-relatorio.webp` em `imagens/` e monta a galeria com
-os que existirem. Recepção, planilha e BPA são
-links de texto embaixo dela. Só entram prints com dados fictícios.
+os que existirem. Painel, recepção, planilha
+e BPA se revezam no quadro principal. Só entram prints com dados fictícios.
+
+**A linha do BPA-I é de verdade.** Saiu do gerador do HMPCF, com paciente inventado,
+e tem as 351 posições do layout. Se o layout mudar, gerar de novo.
 
 **Acessibilidade.** Link para pular a navegação, foco visível pelo teclado
 (`:focus-visible`), rótulos associados aos campos do formulário e respeito a

@@ -3,9 +3,10 @@
    Serve às duas páginas (PT e EN). O site funciona sem este arquivo: aqui só
    há melhorias por cima do HTML.
 
-     1. Textos por idioma        4. Lightbox
-     2. Menu                     5. Galeria do HMPCF
-     3. Copiar                   6. Formulário
+     1. Textos por idioma        5. Galeria do HMPCF
+     2. Menu                     6. Formulário
+     3. Copiar                   7. Vitrines (prints se revezando)
+     4. Lightbox                 8. Caminho do atendimento e linha do BPA-I
    ========================================================================= */
 
 "use strict";
@@ -25,7 +26,10 @@ const TEXTOS = {
         recusado: "Não consegui enviar agora.",
         alternativa: " Se preferir, me chame em fabiogsilva@disroot.org.",
         semConexao: "Falha de conexão. Tente de novo ou me chame em fabiogsilva@disroot.org.",
-        copiado: "Copiado!"
+        copiado: "Copiado!",
+        pausar: "Pausar",
+        continuar: "Continuar",
+        posicao: "Posição "
     },
     en: {
         enviando: "Sending...",
@@ -33,7 +37,10 @@ const TEXTOS = {
         recusado: "I couldn't send it right now.",
         alternativa: " You can also reach me at fabiogsilva@disroot.org.",
         semConexao: "Connection failed. Please try again or email me at fabiogsilva@disroot.org.",
-        copiado: "Copied!"
+        copiado: "Copied!",
+        pausar: "Pause",
+        continuar: "Resume",
+        posicao: "Position "
     }
 };
 
@@ -163,15 +170,24 @@ function mostrarImagem(nova) {
 
 document.querySelectorAll("[data-grupo]").forEach(function (link) {
     link.addEventListener("click", function (evento) {
+        // Nome de tela dentro de uma vitrine troca o quadro (seção 7).
+        if (evento.defaultPrevented) {
+            return;
+        }
         // Ctrl, Cmd ou Shift + clique: a pessoa quer abrir em outra aba.
         if (evento.ctrlKey || evento.metaKey || evento.shiftKey) {
             return;
         }
         evento.preventDefault();
 
-        grupo = Array.from(document.querySelectorAll('[data-grupo="' + link.dataset.grupo + '"]:not([hidden])'));
+        // O quadro da vitrine repete a imagem de um dos nomes embaixo dele:
+        // fica fora do grupo e abre no print que está à mostra.
+        grupo = Array.from(document.querySelectorAll('[data-grupo="' + link.dataset.grupo + '"]:not([hidden]):not([data-quadro])'));
         botoesDePasso.forEach(function (botao) { botao.hidden = grupo.length < 2; });
-        mostrarImagem(grupo.indexOf(link));
+        const inicial = link.hasAttribute("data-quadro")
+            ? grupo.findIndex(function (outro) { return outro.href === link.href; })
+            : grupo.indexOf(link);
+        mostrarImagem(inicial);
         lightbox.showModal();
     });
 });
@@ -295,3 +311,196 @@ if (formulario && retorno) {
         }
     });
 }
+
+
+/* ===== 7. Vitrines =====
+   Os prints de um projeto se revezam no mesmo quadro. Quem marca o tempo é a
+   barra embaixo do nome (animação "relogio" no CSS): pausar a barra pausa tudo.
+   Só um projeto anda por vez, e só se estiver na tela. */
+
+const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const vitrines = [];
+let naVez = null;
+
+function passarAVez() {
+    const prontas = vitrines.filter(function (v) { return v.naTela && !v.parada; });
+    const seguinte = vitrines.indexOf(naVez) + 1;
+    const proxima = prontas.find(function (v) { return vitrines.indexOf(v) >= seguinte; }) || prontas[0] || null;
+
+    vitrines.forEach(function (v) { v.raiz.classList.remove("na-vez"); });
+    naVez = proxima;
+    if (proxima) {
+        void proxima.raiz.offsetWidth; // força a barra a recomeçar do zero
+        proxima.raiz.classList.add("na-vez");
+    }
+}
+
+document.querySelectorAll("[data-vitrine]").forEach(function (raiz) {
+    const quadro = raiz.querySelector(".ampliar");
+    const nomes = Array.from(raiz.querySelectorAll(".ampliar-texto"));
+    const pausa = raiz.querySelector(".vitrine-pausa");
+    const camadas = [];
+    const vitrine = { raiz: raiz, naTela: false, parada: semMovimento };
+    let atual = 0;
+    let altura = 0;
+
+    function camada(i) {
+        if (!camadas[i]) {
+            camadas[i] = new Image();
+            camadas[i].className = "camada";
+            camadas[i].alt = "";
+            camadas[i].src = nomes[i].href;
+            quadro.append(camadas[i]);
+        }
+        return camadas[i];
+    }
+
+    async function mostrar(i) {
+        atual = i;
+        const nova = camada(i);
+        try {
+            await nova.decode();
+        } catch (erro) {
+            return; // imagem não veio: fica a anterior
+        }
+        if (atual !== i) {
+            return; // trocaram de novo enquanto esta carregava
+        }
+
+        camadas.forEach(function (outra) { if (outra !== nova) { outra.style.zIndex = 0; } });
+        nova.style.zIndex = 1;
+        nova.classList.add("visivel");
+        altura += 1;
+        const vez = altura;
+        setTimeout(function () {
+            // Só some com as de baixo depois que a nova cobriu tudo.
+            if (vez === altura) {
+                camadas.forEach(function (outra) { if (outra !== nova) { outra.classList.remove("visivel"); } });
+            }
+        }, 550);
+
+        quadro.href = nomes[i].href;
+        quadro.dataset.legenda = nomes[i].dataset.legenda;
+        quadro.querySelector("img:not(.camada)").alt = nomes[i].dataset.legenda;
+        nomes.forEach(function (nome, n) { nome.setAttribute("aria-pressed", n === i); });
+    }
+
+    function parar(sim) {
+        vitrine.parada = sim;
+        raiz.classList.toggle("parada", sim);
+        pausa.textContent = sim ? t.continuar : t.pausar;
+        if (sim ? naVez === vitrine : !naVez) {
+            passarAVez();
+        }
+    }
+
+    quadro.setAttribute("data-quadro", "");
+    raiz.classList.add("vitrine");
+    nomes.forEach(function (nome, i) {
+        nome.setAttribute("role", "button");
+        nome.setAttribute("aria-pressed", i === 0);
+        // Captura: roda antes do clique do lightbox.
+        nome.addEventListener("click", function (evento) {
+            if (evento.ctrlKey || evento.metaKey || evento.shiftKey) {
+                return;
+            }
+            evento.preventDefault();
+            mostrar(i);
+            if (!semMovimento) {
+                parar(true); // a pessoa escolheu: não tiro da frente dela
+            }
+        }, true);
+        nome.addEventListener("keydown", function (evento) {
+            if (evento.key === " ") {
+                evento.preventDefault();
+                nome.click();
+            }
+        });
+        nome.addEventListener("animationend", function () {
+            if (lightbox.open || naVez !== vitrine) {
+                return;
+            }
+            mostrar((i + 1) % nomes.length);
+            passarAVez();
+        });
+    });
+
+    if (!semMovimento) {
+        pausa.hidden = false;
+        pausa.removeAttribute("aria-pressed");
+        pausa.addEventListener("click", function () { parar(!vitrine.parada); });
+        vitrines.push(vitrine);
+
+        new IntersectionObserver(function (entradas) {
+            vitrine.naTela = entradas[entradas.length - 1].isIntersecting;
+            if (vitrine.naTela ? !naVez : naVez === vitrine) {
+                passarAVez();
+            }
+        }, { threshold: 0.6 }).observe(quadro);
+    }
+});
+
+// Ampliar uma imagem segura a fila; ao fechar, ela anda de novo.
+lightbox.addEventListener("close", function () { passarAVez(); });
+
+
+/* ===== 8. Caminho do atendimento e linha do BPA-I ===== */
+
+const fluxo = ancora.querySelector(".fluxo");
+
+if (!semMovimento) {
+    fluxo.classList.add("percorrer");
+    const observadorFluxo = new IntersectionObserver(function (entradas) {
+        if (entradas.some(function (entrada) { return entrada.isIntersecting; })) {
+            fluxo.classList.add("correr");
+            observadorFluxo.disconnect(); // uma vez só
+        }
+    }, { threshold: 0.25 }); // baixo de propósito: no celular deitado ele é mais alto que a tela
+    observadorFluxo.observe(fluxo);
+}
+
+const linhaBpa = ancora.querySelector(".linha-bpa");
+const textoBpa = linhaBpa.querySelector(".linha-bpa-texto");
+const campoBpa = linhaBpa.querySelector(".linha-bpa-campo span");
+const campos = Array.from(textoBpa.children);
+let campoAceso = -1;
+
+function acenderCampo(i) {
+    if (i === campoAceso) {
+        return;
+    }
+    if (campoAceso >= 0) {
+        campos[campoAceso].classList.remove("aceso");
+    }
+    campoAceso = i;
+    campos[i].classList.add("aceso");
+    campoBpa.textContent = t.posicao + campos[i].dataset.posicao + ": " + campos[i].dataset.campo;
+}
+
+function campoDoEvento(evento) {
+    const i = campos.indexOf(evento.target);
+    if (i >= 0) {
+        acenderCampo(i);
+    }
+}
+
+textoBpa.addEventListener("pointerover", campoDoEvento);
+textoBpa.addEventListener("click", campoDoEvento);
+
+// Teclado: a linha recebe foco e as setas andam de campo em campo.
+textoBpa.tabIndex = 0;
+campoBpa.setAttribute("aria-live", "polite");
+textoBpa.addEventListener("keydown", function (evento) {
+    const passo = { ArrowRight: 1, ArrowLeft: -1 }[evento.key];
+    if (passo) {
+        evento.preventDefault();
+        acenderCampo((Math.max(campoAceso, passo > 0 ? -1 : 0) + passo + campos.length) % campos.length);
+    }
+});
+
+// Quando o último campo entra, o procedimento acende como exemplo.
+campos[campos.length - 1].addEventListener("animationend", function () {
+    if (campoAceso < 0) {
+        acenderCampo(8);
+    }
+});

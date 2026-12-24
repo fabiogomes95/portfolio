@@ -130,13 +130,24 @@
                         <li class="etapa etapa-ligada"><strong>Local BPA + Firebird</strong><span>On the billing laptop, works even offline</span></li>
                         <li class="etapa etapa-ligada etapa-final"><strong>BPA-I file</strong><span>Ready for SUS billing</span></li>
                     </ol>
+
+                    <!-- Linha gerada pelo próprio bpa_gerador.py, com paciente e CNES
+                         inventados. Cada ponto é um espaço em branco. São 351 posições:
+                         mudou o layout, gerar de novo em vez de editar à mão. -->
+                    <details class="linha-bpa">
+                        <summary>Look inside one line of the BPA-I file</summary>
+                        <div class="linha-bpa-corpo">
+                            <p class="linha-bpa-texto" translate="no"><span style="--i:0" data-campo="Record type: 03 means individual patient" data-posicao="1–2">03</span><span style="--i:1" data-campo="Hospital registry code (CNES)" data-posicao="3–9">0000000</span><span style="--i:2" data-campo="Billing period: year and month" data-posicao="10–15">202612</span><span style="--i:3" data-campo="Professional&#x27;s health card number" data-posicao="16–30">700000000000001</span><span style="--i:4" data-campo="Professional&#x27;s occupation code (CBO)" data-posicao="31–36">225125</span><span style="--i:5" data-campo="Date of the visit" data-posicao="37–44">20261222</span><span style="--i:6" data-campo="Sheet" data-posicao="45–47">001</span><span style="--i:7" data-campo="Row within the sheet" data-posicao="48–49">02</span><span style="--i:8" data-campo="Procedure performed" data-posicao="50–59">0301060029</span><span style="--i:9" data-campo="Patient&#x27;s health card number, always blank" data-posicao="60–74">···············</span><span style="--i:10" data-campo="Sex" data-posicao="75">F</span><span style="--i:11" data-campo="Patient&#x27;s city code (IBGE)" data-posicao="76–81">240360</span><span style="--i:12" data-campo="ICD code, left blank" data-posicao="82–85">····</span><span style="--i:13" data-campo="Age on the date of the visit" data-posicao="86–88">037</span><span style="--i:14" data-campo="Quantity" data-posicao="89–94">000001</span><span style="--i:15" data-campo="Type of care: 02 means urgent" data-posicao="95–96">02</span><span style="--i:16" data-campo="Authorization, left blank" data-posicao="97–109">·············</span><span style="--i:17" data-campo="Source of the data" data-posicao="110–112">BPA</span><span style="--i:18" data-campo="Patient&#x27;s name, always 30 positions" data-posicao="113–142">CAPITOLINA·PADUA··············</span><span style="--i:19" data-campo="Date of birth" data-posicao="143–150">19890907</span><span style="--i:20" data-campo="Race" data-posicao="151–152">03</span><span style="--i:21" data-campo="Ethnic group, Indigenous patients only" data-posicao="153–156">····</span><span style="--i:22" data-campo="Nationality" data-posicao="157–159">010</span><span style="--i:23" data-campo="Service, team and company ID, left blank" data-posicao="160–191">································</span><span style="--i:24" data-campo="Postal code" data-posicao="192–199">59575000</span><span style="--i:25" data-campo="Street type" data-posicao="200–202">081</span><span style="--i:26" data-campo="Street" data-posicao="203–232">RUA·DE·EXEMPLO················</span><span style="--i:27" data-campo="Address line 2" data-posicao="233–242">··········</span><span style="--i:28" data-campo="House number" data-posicao="243–247">20···</span><span style="--i:29" data-campo="Neighborhood" data-posicao="248–277">CENTRO························</span><span style="--i:30" data-campo="Phone with area code" data-posicao="278–288">84900006851</span><span style="--i:31" data-campo="Email" data-posicao="289–328">········································</span><span style="--i:32" data-campo="Team code (INE), left blank" data-posicao="329–338">··········</span><span style="--i:33" data-campo="Patient&#x27;s tax ID (CPF)" data-posicao="339–349">00000007919</span><span style="--i:34" data-campo="Homeless status" data-posicao="350">n</span><span style="--i:35" data-campo="Patient without documents" data-posicao="351">n</span></p>
+                            <p class="legenda linha-bpa-campo"><span>351 positions, with fictional data. Each dot is a blank space.</span></p>
+                        </div>
+                    </details>
                 </figure>
 
-                <div class="galeria" hidden>
+                <div class="galeria" data-vitrine hidden>
                     <a class="ampliar" hidden href="../imagens/hmpcf-desktop.webp" data-grupo="hmpcf" data-legenda="HMPCF: management dashboard, with fictional data" data-alt="HMPCF management dashboard: visits today, this shift and this month, with charts per day and per hour"></a>
                     <a class="ampliar" hidden href="../imagens/hmpcf-mobile.webp" data-grupo="hmpcf" data-legenda="HMPCF: the director's view on a phone, with fictional data" data-alt="HMPCF screen on a phone"></a>
                     <a class="ampliar" hidden href="../imagens/hmpcf-relatorio.webp" data-grupo="hmpcf" data-legenda="HMPCF: PDF report, with fictional data" data-alt="Page of the HMPCF PDF report"></a>
-                    <p class="legenda">Fictional data <span class="mais-telas"><a class="ampliar-texto" href="../imagens/hmpcf-recepcao.webp" data-grupo="hmpcf" data-legenda="HMPCF: reception intake form, with fictional data">Reception</a> <a class="ampliar-texto" href="../imagens/hmpcf-planilha.webp" data-grupo="hmpcf" data-legenda="HMPCF: shift sheet, with fictional data">Shift sheet</a> <a class="ampliar-texto" href="../imagens/hmpcf-bpa.webp" data-grupo="hmpcf" data-legenda="HMPCF: billing entry (BPA), with fictional data">BPA</a></span></p>
+                    <p class="legenda"><span class="mais-telas"><a class="ampliar-texto" href="../imagens/hmpcf-desktop.webp" data-grupo="hmpcf" data-legenda="HMPCF: management dashboard, with fictional data">Dashboard</a> <a class="ampliar-texto" href="../imagens/hmpcf-recepcao.webp" data-grupo="hmpcf" data-legenda="HMPCF: reception intake form, with fictional data">Reception</a> <a class="ampliar-texto" href="../imagens/hmpcf-planilha.webp" data-grupo="hmpcf" data-legenda="HMPCF: shift sheet, with fictional data">Shift sheet</a> <a class="ampliar-texto" href="../imagens/hmpcf-bpa.webp" data-grupo="hmpcf" data-legenda="HMPCF: billing entry (BPA), with fictional data">BPA</a></span> <span>Fictional data</span> <button type="button" class="vitrine-pausa" hidden aria-pressed="false">Pause</button></p>
                 </div>
             </article>
 
@@ -146,11 +157,11 @@
 
                 <!-- NÃO usar o print 12-admin: mostra telefone e endereço que
                      podem ser do bar real. -->
-                <li class="cartao">
+                <li class="cartao" data-vitrine>
                     <a class="ampliar" href="../imagens/barrioerp-mesas.webp" data-grupo="barrioerp" data-legenda="BarrioERP: table map">
                         <img src="../imagens/barrioerp-mesas.webp" width="1440" height="900" loading="lazy" alt="BarrioERP table map: twenty tables, with time open and amount on the occupied ones and a highlight on those waiting for the bill.">
                     </a>
-                    <p class="legenda">Table map <span class="mais-telas"><a class="ampliar-texto" href="../imagens/barrioerp-comanda.webp" data-grupo="barrioerp" data-legenda="BarrioERP: open tab">Open tab</a> <a class="ampliar-texto" href="../imagens/barrioerp-cozinha.webp" data-grupo="barrioerp" data-legenda="BarrioERP: kitchen queue">Kitchen</a></span></p>
+                    <p class="legenda"><span class="mais-telas"><a class="ampliar-texto" href="../imagens/barrioerp-mesas.webp" data-grupo="barrioerp" data-legenda="BarrioERP: table map">Tables</a> <a class="ampliar-texto" href="../imagens/barrioerp-comanda.webp" data-grupo="barrioerp" data-legenda="BarrioERP: open tab">Open tab</a> <a class="ampliar-texto" href="../imagens/barrioerp-cozinha.webp" data-grupo="barrioerp" data-legenda="BarrioERP: kitchen queue">Kitchen</a></span> <button type="button" class="vitrine-pausa" hidden aria-pressed="false">Pause</button></p>
                     <p class="status">Multi-tenant</p>
                     <h3 class="titulo-projeto">BarrioERP</h3>
                     <p class="descricao">Management system for bars and restaurants: tables, tabs, kitchen, cash register, customer credit and stock. Each bar has its own install, on multi-tenant code.</p>
@@ -164,11 +175,11 @@
                     <p class="nota">Private code, demo on request. The same architecture is open in <a href="#chapa-delivery">Chapa Delivery</a>.</p>
                 </li>
 
-                <li class="cartao">
+                <li class="cartao" data-vitrine>
                     <a class="ampliar" href="../imagens/cotrip-quadro.webp" data-grupo="cotrip" data-legenda="CoTrip: trip board">
                         <img src="../imagens/cotrip-quadro.webp" width="1440" height="1000" loading="lazy" alt="CoTrip board: a per-year timeline of trip cards showing status and estimated budget.">
                     </a>
-                    <p class="legenda">Trip board <a class="ampliar-texto" href="../imagens/cotrip-compartilhar.webp" data-grupo="cotrip" data-legenda="CoTrip: inviting members">View invite</a></p>
+                    <p class="legenda"><span class="mais-telas"><a class="ampliar-texto" href="../imagens/cotrip-quadro.webp" data-grupo="cotrip" data-legenda="CoTrip: trip board">Board</a> <a class="ampliar-texto" href="../imagens/cotrip-compartilhar.webp" data-grupo="cotrip" data-legenda="CoTrip: inviting members">Invite</a></span> <button type="button" class="vitrine-pausa" hidden aria-pressed="false">Pause</button></p>
                     <p class="status"><span class="ponto ponto-ativo" aria-hidden="true"></span>Live</p>
                     <h3 class="titulo-projeto">CoTrip</h3>
                     <p class="descricao">A board for planning group trips, from idea to done, with season, per-person budget and notes.</p>

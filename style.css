@@ -575,6 +575,191 @@ a {
     aspect-ratio: 3 / 4;
 }
 
+/* ---- O caminho se desenha ----
+   O script.js põe "percorrer" (tudo pausado no começo) e, quando o diagrama
+   entra na tela, "correr". Sem JavaScript ele já nasce desenhado. --t é a hora
+   em que o atendimento chega na etapa. */
+.percorrer .etapa:nth-child(1) { --t: 0ms; }
+.percorrer .etapa:nth-child(2) { --t: 650ms; }
+.percorrer .etapa:nth-child(3),
+.percorrer .etapa:nth-child(4) { --t: 1300ms; }
+.percorrer .etapa:nth-child(5) { --t: 1950ms; }
+
+.percorrer .etapa > *, .percorrer .etapa::before, .percorrer .etapa::after {
+    animation: 400ms var(--saida) var(--t) both paused;
+}
+
+.percorrer .etapa > * {
+    animation-name: etapa-chega;
+}
+
+.percorrer .etapa::before {
+    animation-name: ligacao;
+    animation-duration: 300ms;
+    animation-delay: calc(var(--t) - 300ms);
+    transform-origin: top left;
+}
+
+/* Contorno que acende na passagem. Só no arquivo final ele fica. */
+.percorrer .etapa::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid var(--cor-acento);
+    border-radius: var(--raio);
+    pointer-events: none;
+    animation-name: passagem;
+    animation-duration: 900ms;
+}
+
+.percorrer .etapa-final {
+    border-color: var(--cor-borda);
+}
+
+.percorrer .etapa-final::after {
+    animation-name: etapa-acende;
+}
+
+.percorrer.correr .etapa > *, .percorrer.correr .etapa::before, .percorrer.correr .etapa::after {
+    animation-play-state: running;
+}
+
+@keyframes etapa-chega { from { opacity: 0.35; } }
+@keyframes ligacao { from { transform: scale(0); } }
+@keyframes etapa-acende { from { opacity: 0; } }
+@keyframes passagem {
+    from, to { opacity: 0; }
+    35% { opacity: 1; }
+}
+
+/* ---- Linha do BPA-I ---- */
+.linha-bpa summary {
+    width: fit-content;
+    padding-block: 8px;
+    font-weight: 500;
+    color: var(--cor-acento);
+    cursor: pointer;
+}
+
+.linha-bpa-corpo {
+    display: grid;
+    gap: 12px;
+    margin-top: 8px;
+    padding: 16px;
+    background-color: var(--cor-fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+}
+
+.linha-bpa-texto {
+    font-family: var(--fonte-mono);
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--cor-texto-3);
+    word-break: break-all;
+}
+
+/* Os campos entram um a um, na ordem em que o gerador escreve. */
+.linha-bpa[open] .linha-bpa-texto span {
+    animation: campo-entra 1ms calc(var(--i) * 45ms) both;
+}
+
+@keyframes campo-entra { from { opacity: 0; } }
+
+.linha-bpa-texto span.aceso {
+    color: var(--cor-fundo);
+    background-color: var(--cor-acento);
+}
+
+.linha-bpa-campo {
+    min-height: 40px;
+    color: var(--cor-texto-2);
+}
+
+/* ---- Vitrine: os prints se revezam no mesmo quadro ----
+   A barra embaixo do nome É o relógio: quando ela enche, o script.js troca o
+   print e passa a vez pro próximo projeto que estiver na tela. */
+.vitrine .ampliar:first-child {
+    position: relative;
+}
+
+.camada {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+}
+
+.camada.visivel {
+    opacity: 1;
+    transition: opacity 500ms ease;
+}
+
+.vitrine .ampliar-texto {
+    position: relative;
+    padding-block: 4px;
+    color: var(--cor-texto-3);
+    text-decoration: none;
+}
+
+.vitrine .ampliar-texto[aria-pressed="true"] {
+    color: var(--cor-texto);
+}
+
+.vitrine .ampliar-texto::before, .vitrine .ampliar-texto::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background-color: var(--cor-borda);
+}
+
+.vitrine .ampliar-texto::after {
+    background-color: var(--cor-acento);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.vitrine .ampliar-texto[aria-pressed="true"]::after {
+    transform: none;
+}
+
+.vitrine.na-vez .ampliar-texto[aria-pressed="true"]::after {
+    animation: relogio 4s linear both;
+}
+
+.vitrine.parada .ampliar-texto::after,
+.vitrine:has(:focus-visible) .ampliar-texto::after {
+    animation-play-state: paused !important;
+}
+
+@keyframes relogio { from { transform: scaleX(0); } }
+
+.vitrine .legenda {
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+}
+
+.vitrine-pausa {
+    margin-left: auto;
+    padding-block: 4px;
+    font: inherit;
+    color: var(--cor-texto-3);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+@media (hover: hover) {
+    .vitrine:hover .ampliar-texto::after {
+        animation-play-state: paused !important;
+    }
+
+    .vitrine .ampliar-texto:hover, .vitrine-pausa:hover {
+        color: var(--cor-texto);
+    }
+}
+
 /* ---- Imagens que abrem no lightbox ---- */
 .ampliar {
     display: block;
@@ -602,8 +787,8 @@ a {
 .mais-telas {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-end;
     gap: 4px 16px;
+    margin-right: auto;
 }
 
 .galeria .legenda {
@@ -1019,6 +1204,14 @@ a {
     .links-projeto a {
         padding-block: 8px;
     }
+
+    .galeria .mais-telas {
+        flex-basis: 100%;
+    }
+
+    .vitrine .ampliar-texto, .vitrine-pausa {
+        padding-block: 8px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1032,5 +1225,13 @@ a {
 
     .botao:active, .copiavel:active, .lightbox {
         transform: none;
+    }
+
+    .linha-bpa[open] .linha-bpa-texto span {
+        animation: none;
+    }
+
+    .camada.visivel {
+        transition: none;
     }
 }
