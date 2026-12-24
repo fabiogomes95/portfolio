@@ -598,6 +598,18 @@ a {
     gap: 16px;
 }
 
+/* Links para as outras telas do mesmo projeto */
+.mais-telas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px 16px;
+}
+
+.galeria .legenda {
+    grid-column: 1 / -1;
+}
+
 /* ---- Grade de duas colunas ---- */
 .grade-projetos {
     display: grid;

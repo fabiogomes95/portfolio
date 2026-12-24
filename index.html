@@ -140,9 +140,10 @@
                 </figure>
 
                 <div class="galeria" hidden>
-                    <a class="ampliar" hidden href="imagens/hmpcf-desktop.webp" data-grupo="hmpcf" data-legenda="HMPCF: sistema no computador da recepção" data-alt="Tela do HMPCF no computador"></a>
-                    <a class="ampliar" hidden href="imagens/hmpcf-mobile.webp" data-grupo="hmpcf" data-legenda="HMPCF: consulta da diretoria no celular" data-alt="Tela do HMPCF no celular"></a>
-                    <a class="ampliar" hidden href="imagens/hmpcf-relatorio.webp" data-grupo="hmpcf" data-legenda="HMPCF: relatório em PDF" data-alt="Página do relatório em PDF do HMPCF"></a>
+                    <a class="ampliar" hidden href="imagens/hmpcf-desktop.webp" data-grupo="hmpcf" data-legenda="HMPCF: painel gerencial, com dados fictícios" data-alt="Painel gerencial do HMPCF: atendimentos de hoje, do plantão e do mês, com gráficos por dia e por hora"></a>
+                    <a class="ampliar" hidden href="imagens/hmpcf-mobile.webp" data-grupo="hmpcf" data-legenda="HMPCF: consulta da diretoria no celular, com dados fictícios" data-alt="Tela do HMPCF no celular"></a>
+                    <a class="ampliar" hidden href="imagens/hmpcf-relatorio.webp" data-grupo="hmpcf" data-legenda="HMPCF: relatório em PDF, com dados fictícios" data-alt="Página do relatório em PDF do HMPCF"></a>
+                    <p class="legenda">Dados fictícios <span class="mais-telas"><a class="ampliar-texto" href="imagens/hmpcf-recepcao.webp" data-grupo="hmpcf" data-legenda="HMPCF: ficha da recepção, com dados fictícios">Recepção</a> <a class="ampliar-texto" href="imagens/hmpcf-planilha.webp" data-grupo="hmpcf" data-legenda="HMPCF: planilha do plantão, com dados fictícios">Planilha</a> <a class="ampliar-texto" href="imagens/hmpcf-bpa.webp" data-grupo="hmpcf" data-legenda="HMPCF: digitação do BPA, com dados fictícios">BPA</a></span></p>
                 </div>
             </article>
 
@@ -154,18 +155,18 @@
                      podem ser do bar real. -->
                 <li class="cartao">
                     <a class="ampliar" href="imagens/barrioerp-mesas.webp" data-grupo="barrioerp" data-legenda="BarrioERP: mapa de mesas">
-                        <img src="imagens/barrioerp-mesas.webp" width="1440" height="900" loading="lazy" alt="Mapa de mesas do BarrioERP: vinte mesas com status de livre, ocupada ou aguardando conta.">
+                        <img src="imagens/barrioerp-mesas.webp" width="1440" height="900" loading="lazy" alt="Mapa de mesas do BarrioERP: vinte mesas, com tempo aberto e valor nas ocupadas e destaque em quem pediu a conta.">
                     </a>
-                    <p class="legenda">Mapa de mesas <a class="ampliar-texto" href="imagens/barrioerp-comanda.webp" data-grupo="barrioerp" data-legenda="BarrioERP: comanda aberta">Ver comanda</a></p>
-                    <p class="status">SaaS multi-tenant</p>
+                    <p class="legenda">Mapa de mesas <span class="mais-telas"><a class="ampliar-texto" href="imagens/barrioerp-comanda.webp" data-grupo="barrioerp" data-legenda="BarrioERP: comanda aberta">Comanda</a> <a class="ampliar-texto" href="imagens/barrioerp-cozinha.webp" data-grupo="barrioerp" data-legenda="BarrioERP: fila da cozinha">Cozinha</a></span></p>
+                    <p class="status">Multi-tenant</p>
                     <h3 class="titulo-projeto">BarrioERP</h3>
-                    <p class="descricao">ERP para restaurantes em que vários estabelecimentos usam a mesma instalação e cada um só enxerga os próprios dados.</p>
+                    <p class="descricao">Sistema de gestão para bares e restaurantes: mesas, comandas, cozinha, caixa, fiado e estoque. Cada bar tem a própria instalação, com código multi-tenant.</p>
                     <ul class="resultados">
                         <li>Isolamento dos dados de cada estabelecimento no back-end.</li>
                         <li>Permissões por função (RBAC).</li>
                         <li>Optimistic locking nas comandas, para edições simultâneas não corromperem valores.</li>
                     </ul>
-                    <p class="stack">FastAPI, SQLAlchemy 2.0, PostgreSQL, React, TypeScript, Docker</p>
+                    <p class="stack">FastAPI, SQLAlchemy 2.1, PostgreSQL, React, TypeScript, Docker</p>
                     <!-- Repositório privado: link do GitHub daria 404. -->
                     <p class="nota">Código privado, demonstração sob pedido. A mesma arquitetura está aberta no <a href="#chapa-delivery">Chapa Delivery</a>.</p>
                 </li>
@@ -239,6 +240,7 @@
                     <div class="links-projeto">
                         <a class="ampliar-texto" href="imagens/iolegenda-episodios.webp" data-grupo="iolegenda" data-legenda="io.legenda: sincronia de cada episódio">Ver tela</a>
                         <a href="https://github.com/fabiogomes95/iolegenda/releases/latest" target="_blank" rel="noopener noreferrer">Baixar</a>
+                        <a href="https://aur.archlinux.org/packages/iolegenda-bin" target="_blank" rel="noopener noreferrer">AUR</a>
                         <a href="https://github.com/fabiogomes95/iolegenda" target="_blank" rel="noopener noreferrer">GitHub</a>
                     </div>
                 </li>
@@ -282,6 +284,7 @@
                     <p>Pacote para impressora térmica Zijiang</p>
                     <p class="stack">PKGBUILD, CUPS</p>
                     <div class="links-projeto">
+                        <a href="https://aur.archlinux.org/packages/pos80-driver" target="_blank" rel="noopener noreferrer">AUR</a>
                         <a href="https://github.com/fabiogomes95/zijiang-pos80-aur-driver" target="_blank" rel="noopener noreferrer">GitHub</a>
                     </div>
                 </li>

@@ -133,9 +133,10 @@
                 </figure>
 
                 <div class="galeria" hidden>
-                    <a class="ampliar" hidden href="../imagens/hmpcf-desktop.webp" data-grupo="hmpcf" data-legenda="HMPCF: the system on the reception computer" data-alt="HMPCF screen on a desktop computer"></a>
-                    <a class="ampliar" hidden href="../imagens/hmpcf-mobile.webp" data-grupo="hmpcf" data-legenda="HMPCF: the director's view on a phone" data-alt="HMPCF screen on a phone"></a>
-                    <a class="ampliar" hidden href="../imagens/hmpcf-relatorio.webp" data-grupo="hmpcf" data-legenda="HMPCF: PDF report" data-alt="Page of the HMPCF PDF report"></a>
+                    <a class="ampliar" hidden href="../imagens/hmpcf-desktop.webp" data-grupo="hmpcf" data-legenda="HMPCF: management dashboard, with fictional data" data-alt="HMPCF management dashboard: visits today, this shift and this month, with charts per day and per hour"></a>
+                    <a class="ampliar" hidden href="../imagens/hmpcf-mobile.webp" data-grupo="hmpcf" data-legenda="HMPCF: the director's view on a phone, with fictional data" data-alt="HMPCF screen on a phone"></a>
+                    <a class="ampliar" hidden href="../imagens/hmpcf-relatorio.webp" data-grupo="hmpcf" data-legenda="HMPCF: PDF report, with fictional data" data-alt="Page of the HMPCF PDF report"></a>
+                    <p class="legenda">Fictional data <span class="mais-telas"><a class="ampliar-texto" href="../imagens/hmpcf-recepcao.webp" data-grupo="hmpcf" data-legenda="HMPCF: reception intake form, with fictional data">Reception</a> <a class="ampliar-texto" href="../imagens/hmpcf-planilha.webp" data-grupo="hmpcf" data-legenda="HMPCF: shift sheet, with fictional data">Shift sheet</a> <a class="ampliar-texto" href="../imagens/hmpcf-bpa.webp" data-grupo="hmpcf" data-legenda="HMPCF: billing entry (BPA), with fictional data">BPA</a></span></p>
                 </div>
             </article>
 
@@ -147,18 +148,18 @@
                      podem ser do bar real. -->
                 <li class="cartao">
                     <a class="ampliar" href="../imagens/barrioerp-mesas.webp" data-grupo="barrioerp" data-legenda="BarrioERP: table map">
-                        <img src="../imagens/barrioerp-mesas.webp" width="1440" height="900" loading="lazy" alt="BarrioERP table map: twenty tables marked as free, occupied or waiting for the bill.">
+                        <img src="../imagens/barrioerp-mesas.webp" width="1440" height="900" loading="lazy" alt="BarrioERP table map: twenty tables, with time open and amount on the occupied ones and a highlight on those waiting for the bill.">
                     </a>
-                    <p class="legenda">Table map <a class="ampliar-texto" href="../imagens/barrioerp-comanda.webp" data-grupo="barrioerp" data-legenda="BarrioERP: open tab">View open tab</a></p>
-                    <p class="status">Multi-tenant SaaS</p>
+                    <p class="legenda">Table map <span class="mais-telas"><a class="ampliar-texto" href="../imagens/barrioerp-comanda.webp" data-grupo="barrioerp" data-legenda="BarrioERP: open tab">Open tab</a> <a class="ampliar-texto" href="../imagens/barrioerp-cozinha.webp" data-grupo="barrioerp" data-legenda="BarrioERP: kitchen queue">Kitchen</a></span></p>
+                    <p class="status">Multi-tenant</p>
                     <h3 class="titulo-projeto">BarrioERP</h3>
-                    <p class="descricao">Restaurant ERP where many businesses share one deployment and each one only sees its own data.</p>
+                    <p class="descricao">Management system for bars and restaurants: tables, tabs, kitchen, cash register, customer credit and stock. Each bar has its own install, on multi-tenant code.</p>
                     <ul class="resultados">
                         <li>Each business's data is isolated on the back-end.</li>
                         <li>Permissions defined per role (RBAC).</li>
                         <li>Optimistic locking on open tabs, so simultaneous edits can't corrupt totals.</li>
                     </ul>
-                    <p class="stack">FastAPI, SQLAlchemy 2.0, PostgreSQL, React, TypeScript, Docker</p>
+                    <p class="stack">FastAPI, SQLAlchemy 2.1, PostgreSQL, React, TypeScript, Docker</p>
                     <!-- Repositório privado: link do GitHub daria 404. -->
                     <p class="nota">Private code, demo on request. The same architecture is open in <a href="#chapa-delivery">Chapa Delivery</a>.</p>
                 </li>
@@ -232,6 +233,7 @@
                     <div class="links-projeto">
                         <a class="ampliar-texto" href="../imagens/iolegenda-episodios.webp" data-grupo="iolegenda" data-legenda="io.legenda: sync status per episode">Screenshot</a>
                         <a href="https://github.com/fabiogomes95/iolegenda/releases/latest" target="_blank" rel="noopener noreferrer">Download</a>
+                        <a href="https://aur.archlinux.org/packages/iolegenda-bin" target="_blank" rel="noopener noreferrer">AUR</a>
                         <a href="https://github.com/fabiogomes95/iolegenda" target="_blank" rel="noopener noreferrer">GitHub</a>
                     </div>
                 </li>
@@ -275,6 +277,7 @@
                     <p>Package for the Zijiang thermal printer</p>
                     <p class="stack">PKGBUILD, CUPS</p>
                     <div class="links-projeto">
+                        <a href="https://aur.archlinux.org/packages/pos80-driver" target="_blank" rel="noopener noreferrer">AUR</a>
                         <a href="https://github.com/fabiogomes95/zijiang-pos80-aur-driver" target="_blank" rel="noopener noreferrer">GitHub</a>
                     </div>
                 </li>
