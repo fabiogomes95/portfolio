@@ -274,7 +274,10 @@ if (formulario && retorno) {
                 // ESSE HEADER É O PULO DO GATO. Sem ele o Formspree responde
                 // com um redirecionamento pra página de obrigado deles.
                 // Com ele, responde em JSON e eu controlo o que aparece.
-                headers: { "Accept": "application/json" }
+                headers: { "Accept": "application/json" },
+
+                // Internet ruim: sem limite, ficaria em "Enviando..." pra sempre.
+                signal: AbortSignal.timeout(20000)
             });
 
             if (resposta.ok) {
@@ -298,7 +301,7 @@ if (formulario && retorno) {
 
         } catch (erro) {
             // Cai aqui quando nem chegou a sair da máquina: internet fora,
-            // DNS falhou, etc. O fetch só dá erro nesses casos — resposta
+            // DNS falhou, passou do tempo, etc. O fetch só dá erro nesses casos — resposta
             // HTTP 4xx/5xx NÃO cai no catch, por isso o if/else acima existe.
             retorno.className = "retorno-formulario erro";
             retorno.textContent = t.semConexao;
@@ -361,13 +364,16 @@ document.querySelectorAll("[data-vitrine]").forEach(function (raiz) {
         try {
             await nova.decode();
         } catch (erro) {
-            return; // imagem não veio: fica a anterior
+            // Imagem não veio: fica a anterior, e a próxima volta tenta de novo
+            nova.remove();
+            camadas[i] = undefined;
+            return;
         }
         if (atual !== i) {
             return; // trocaram de novo enquanto esta carregava
         }
 
-        camadas.forEach(function (outra) { if (outra !== nova) { outra.style.zIndex = 0; } });
+        camadas.forEach(function (outra) { if (outra && outra !== nova) { outra.style.zIndex = 0; } });
         nova.style.zIndex = 1;
         nova.classList.add("visivel");
         altura += 1;
@@ -375,7 +381,7 @@ document.querySelectorAll("[data-vitrine]").forEach(function (raiz) {
         setTimeout(function () {
             // Só some com as de baixo depois que a nova cobriu tudo.
             if (vez === altura) {
-                camadas.forEach(function (outra) { if (outra !== nova) { outra.classList.remove("visivel"); } });
+                camadas.forEach(function (outra) { if (outra && outra !== nova) { outra.classList.remove("visivel"); } });
             }
         }, 550);
 

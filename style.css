@@ -724,12 +724,12 @@ a {
 }
 
 .vitrine.na-vez .ampliar-texto[aria-pressed="true"]::after {
-    animation: relogio 4s linear both;
+    animation: relogio 4s linear both var(--relogio, running);
 }
 
-.vitrine.parada .ampliar-texto::after,
-.vitrine:has(:focus-visible) .ampliar-texto::after {
-    animation-play-state: paused !important;
+.vitrine.parada,
+.vitrine:has(:focus-visible) {
+    --relogio: paused;
 }
 
 @keyframes relogio { from { transform: scaleX(0); } }
@@ -751,8 +751,8 @@ a {
 }
 
 @media (hover: hover) {
-    .vitrine:hover .ampliar-texto::after {
-        animation-play-state: paused !important;
+    .vitrine:hover {
+        --relogio: paused;
     }
 
     .vitrine .ampliar-texto:hover, .vitrine-pausa:hover {
