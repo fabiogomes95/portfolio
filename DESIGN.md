@@ -121,11 +121,12 @@ Cada um traz título, 1 frase, até 3 resultados, stack e links, sempre na mesma
 **Outros projetos e estudos**, uma linha por item, com nome, descrição curta, stack e links:
 
 1. io.legenda, com "Ver tela" abrindo o print
-2. Luma Control
-3. Análise Preditiva de Evasão Acadêmica
-4. Sheet2Zap MVP
-5. Sanji.Fit
-6. Driver POS80 para Arch Linux
+2. KOrreio, com "Ver tela" abrindo o print
+3. Luma Control
+4. Análise Preditiva de Evasão Acadêmica
+5. Sheet2Zap MVP
+6. Sanji.Fit
+7. Driver POS80 para Arch Linux
 
 No celular, cada linha vira duas: nome e links em cima, descrição embaixo.
 
