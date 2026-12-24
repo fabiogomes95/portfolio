@@ -52,6 +52,7 @@ atualização de terceiro nem carrega script de outro domínio.
 ├── og-banner-1200x630.png      # imagem do card ao compartilhar o link
 ├── curriculo-fabio-gomes.pdf   # currículo em português (usado pela raiz)
 ├── cv-fabio-gomes.pdf          # CV em inglês (usado pela /en/)
+├── curriculo/                  # gerar.py cria os quatro PDFs; os -ats são para portais de vagas
 └── README.md
 ```
 

@@ -1,0 +1,38 @@
+/* Usado pelo gerar.py. "visual" tem 2 colunas; "ats", uma, para portais de vagas. */
+@font-face { font-family: "Geist"; src: url("../fontes/geist.woff2") format("woff2"); font-weight: 100 900; }
+@page { size: A4; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --acento: #2c6373; --texto: #17191a; --texto-2: #474d50; --linha: #cdd3d5; }
+body { width: 210mm; min-height: 297mm; margin: 0 auto; padding: 13mm 14mm 11mm; font: 10pt/1.42 "Geist", sans-serif; color: var(--texto); background: #fff; }
+a { color: inherit; text-decoration: none; }
+header { padding-bottom: 10pt; border-bottom: 1.5pt solid var(--acento); }
+h1 { font-size: 25pt; line-height: 1.1; font-weight: 600; letter-spacing: -0.025em; }
+.cargo { margin-top: 3pt; font-size: 12.5pt; font-weight: 500; color: var(--acento); }
+.local { margin-top: 2pt; color: var(--texto-2); }
+.colunas { display: grid; grid-template-columns: 1fr 54mm; gap: 7mm; margin-top: 11pt; }
+section + section { margin-top: 12pt; }
+h2 { margin-bottom: 6pt; padding-bottom: 3pt; font-size: 11pt; font-weight: 600; color: var(--acento); border-bottom: 0.75pt solid var(--linha); }
+h3 { font-size: 10.5pt; line-height: 1.35; font-weight: 600; }
+.meta { color: var(--texto-2); }
+article + article { margin-top: 8pt; }
+ul { margin-top: 2pt; padding-left: 11pt; }
+li { margin-top: 1.5pt; }
+li::marker { color: var(--acento); }
+aside p + h3, aside p + p { margin-top: 5pt; }
+aside .contato p + p { margin-top: 2pt; }
+aside .contato { white-space: nowrap; }
+.situacao { font-weight: 400; }
+
+/* ATS: fonte comum do sistema, sem coluna nem cor, para o texto sair em ordem. */
+.ats { padding: 12mm 16mm 10mm; font: 10pt/1.32 Arial, "Liberation Sans", sans-serif; color: #000; }
+.ats h1 { font-size: 18pt; letter-spacing: 0; }
+.ats .cargo, .ats h2 { color: #000; }
+.ats header { padding-bottom: 0; border: none; }
+.ats section, .ats section + section { margin-top: 7pt; }
+.ats h2 { margin-bottom: 3pt; padding-bottom: 1pt; border-color: #000; }
+.ats h3 { font-size: 10pt; }
+.ats .meta, .ats .local { color: #222; }
+.ats article + article { margin-top: 4pt; }
+.ats ul { margin-top: 0; }
+.ats li { margin-top: 0; }
+.ats li::marker { color: #000; }
